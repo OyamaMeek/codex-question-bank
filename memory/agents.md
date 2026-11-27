@@ -1,5 +1,7 @@
 # 工具
 
+同济高数同步测试卷由单一代理处理，复用 FFmpeg 解码 HEIC、本机 RapidOCR 文字候选、原图逐题核对、KaTeX 公式检查、Tectonic 双版编译及 PyMuPDF 分页与几何验证。使用 PDF 技能。
+
 同济线代同步测试卷由 FFmpeg 解码 HEIC，使用本机 RapidOCR（ONNX Runtime）提取文字，对照原图逐题校订，用 KaTeX 检查公式语法。
 
 同济线代合卷将两份已校对 Markdown 的题面与逐题解析合成单个源稿，采用 Tectonic 0.17.0 和 ctex 编译，用 NumPy 复验关键结果，用 PyMuPDF 核对页序、尺寸、题头位置及留白。
