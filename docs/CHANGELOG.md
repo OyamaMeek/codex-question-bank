@@ -838,6 +838,6 @@
   - `.agent/visual/tongji-calculus-review.md` 及四张对应 PNG。
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交。仅提交记录和本次渲染检查图，保留原有五处文件删除。
+- **Git 提交**：`5d5e9a5a5cd4499bc04ee30590c2e574b1eedfff docs: record Tongji calculus test transcription`，已普通推送至 `origin/main`。仅提交记录和本次渲染检查图，保留原有五处文件删除。
 
 ---
