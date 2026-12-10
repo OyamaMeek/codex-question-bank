@@ -13,7 +13,7 @@
   - `output/高数模拟卷解题手册/` 内的 Markdown、TeX、iPad PDF 和引用插图
   - `README.md`、`memory/` 下的计划、进度、验收和注意事项
 
-- **Git 提交**　待提交
+- **Git 提交**　`b4ada87 docs: expand calculus handbook to all three question banks`，已推送至 `origin/main`。
 
 ---
 
