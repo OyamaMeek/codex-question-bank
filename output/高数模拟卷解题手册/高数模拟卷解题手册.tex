@@ -1,0 +1,1150 @@
+% !TeX program = xelatex
+% 正文与同目录 Markdown 一致。
+\documentclass[UTF8,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[paperwidth=800bp,paperheight=600bp,left=52bp,right=52bp,top=53bp,bottom=49bp,headsep=14bp,footskip=25bp]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={高数模拟卷解题手册},pdfsubject={函数、极限、导数与微分中值定理}}
+\definecolor{Ink}{HTML}{152331}
+\definecolor{Blue}{HTML}{174C76}
+\definecolor{Quiet}{HTML}{465C70}
+\definecolor{Line}{HTML}{C2D4E2}
+\renewcommand{\lim}{\operatorname*{lim}\limits}
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5bp}
+\setlength{\headheight}{24bp}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\CurrentGroup}{}
+\fancyhead[L]{\small\color{Blue}\bfseries 高数模拟卷解题手册}
+\fancyhead[R]{\small\color{Quiet}\CurrentGroup}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Blue}\leaders\hrule height .7bp\hfill}}
+\fancyfoot[L]{\raisebox{10bp}[0pt][0pt]{\small\color{Blue}\hyperlink{contents}{题型目录}\hspace{1.8em}\hyperlink{question-index}{原题索引}}}
+\fancyfoot[R]{\raisebox{10bp}[0pt][0pt]{\small\color{Quiet}\thepage}}
+\newcommand{\ReadingSize}{\fontsize{13}{18.5}\selectfont
+  \setlength{\abovedisplayskip}{6bp}\setlength{\belowdisplayskip}{6bp}
+  \setlength{\abovedisplayshortskip}{5bp}\setlength{\belowdisplayshortskip}{5bp}}
+\newcommand{\Cover}[1]{\thispagestyle{empty}\pdfbookmark[0]{#1}{cover}
+  \vspace*{74bp}{\color{Blue}\rule{92bp}{3bp}}\par\vspace{12bp}
+  {\fontsize{39}{50}\selectfont\bfseries #1\par}\vspace{18bp}\ReadingSize}
+\newcommand{\CoverSubtitle}[1]{{\fontsize{17}{26}\selectfont\color{Blue}#1\par}\vspace{14bp}}
+\newcommand{\Group}[2]{\renewcommand{\CurrentGroup}{#2}\pdfbookmark[0]{#2}{group.#1}}
+\newcommand{\Topic}[2]{\hypertarget{topic-#1}{}\pdfbookmark[1]{#1\space #2}{bookmark.#1}%
+  {\fontsize{23}{32}\selectfont\color{Blue}\bfseries #1\hspace{.7em}#2\par}%
+  {\color{Line}\rule{\linewidth}{.45bp}}\par\vspace{2bp}\ReadingSize}
+\newcommand{\Lead}[1]{\textcolor{Blue}{\bfseries【#1】}\hspace{.25em}}
+\newcommand{\Practice}[1]{\par\vspace{3bp}{\color{Line}\hrule height .4bp}\vspace{4bp}
+  {\fontsize{10.5}{15}\selectfont\color{Quiet}\textbf{回练}\hspace{.7em}#1\par}}
+\newcommand{\IndexHeading}[1]{{\fontsize{24}{32}\selectfont\bfseries\color{Blue}#1\par}\vspace{5bp}}
+\newcommand{\IndexLink}[1]{\hyperlink{topic-#1}{\textcolor{Blue}{#1}}}
+\newcommand{\IndexCell}[2]{\makebox[.1666\linewidth][l]{\textbf{#1}\,\(\to\)\,#2}}
+\newcommand{\IndexRow}[1]{\noindent#1\par}
+\newcommand{\TocItem}[2]{\noindent\hyperlink{topic-#1}{\textcolor{Blue}{#1}\quad #2}\par}
+\newcommand{\TocGroup}[1]{\par\smallskip{\bfseries\color{Blue}#1\par}\smallskip}
+\begin{document}
+\color{Ink}
+\Cover{高数模拟卷解题手册}
+
+\CoverSubtitle{函数、极限与连续 · 一元函数微分学 · 微分中值定理及其应用}
+
+本手册覆盖八套阶段卷及补充练习，共 222 道题，按需要执行的关键步骤整理为 35 个小题型。做题前先读「先想」，写出第一步，再读「提示」和「解法」。做完后用「反思」检查方法的成立条件，再按「回练」回到同类题。综合题可能在多个位置出现。
+
+题号约定：甲1至甲5分别指 27302 阶段模拟卷第一至第五卷，补指该系列的补充练习，乙1至乙3分别指中值定理阶段模拟卷第一至第三卷。甲1-17 指 27302 第一卷第 17 题。
+
+本书复习范围止于微分中值定理及其应用。涉及高阶相消的题型同时给出基于差商或中值定理的做法，便于阶段限时练习。
+
+\clearpage\hypertarget{contents}{}\renewcommand{\CurrentGroup}{目录}
+\pdfbookmark[0]{题型目录}{toc}\IndexHeading{题型目录}
+\fontsize{12}{13}\selectfont\setlength{\parskip}{1bp}
+\noindent\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\setlength{\parskip}{0bp}
+\TocGroup{函数、数列与连续}
+\TocItem{01}{函数性质与分段复合}
+\TocItem{02}{函数方程与平移关系}
+\TocItem{03}{数列收敛、子列与反例}
+\TocItem{04}{连续、间断与接缝参数}
+\TocItem{05}{含参数位置的逐点极限}
+\TocItem{06}{夹逼、振荡与几何估计}
+\TocGroup{极限计算}
+\TocItem{07}{首个非零项、等价无穷小与参数}
+\TocItem{08}{差式未定式与同外层函数相消}
+\TocItem{09}{无穷远主项与渐近线系数}
+\TocItem{10}{幂指极限与对数化}
+\TocItem{11}{求和、连乘与开方的数列极限}
+\TocItem{12}{递推数列的区间、单调与极限}
+\TocGroup{导数、微分与几何应用}
+\TocItem{13}{已知极限反推函数值与导数}
+\TocItem{14}{改变量代换与两个活动点的差商}
+\TocItem{15}{绝对值、尖点与乘子消尖}
+\TocItem{16}{分段函数与逐阶可导}
+\TocItem{17}{链式法则、对数求导与微分}
+\TocItem{18}{连乘零点与乘积指定阶导数}
+\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\setlength{\parskip}{0bp}
+\TocGroup{导数、微分与几何应用（续）}
+\TocItem{19}{高阶导数的递推、系数与对称性}
+\TocItem{20}{隐函数一阶、二阶导数}
+\TocItem{21}{反函数导数与反函数复合}
+\TocItem{22}{参数方程的一阶、二阶导数}
+\TocItem{23}{切线、法线、相切与极坐标}
+\TocItem{24}{相关变化率与单位}
+\TocItem{25}{局部符号、驻点与极值}
+\TocGroup{中值定理、方程与不等式}
+\TocItem{26}{介值、交点和零点的存在与唯一}
+\TocItem{27}{Rolle 定理找零点与反证唯一}
+\TocItem{28}{Lagrange 中值定理、分段割线与中值点}
+\TocItem{29}{Cauchy 中值定理与增量之比}
+\TocItem{30}{带权辅助函数、乘积求导与极限}
+\TocItem{31}{多次 Rolle、二次插值与二阶中值点}
+\TocItem{32}{导数的介值性与内部极值}
+\TocItem{33}{二阶导数界、弦误差与极值点定位}
+\TocItem{34}{单调构造、凸性与不等式}
+\TocItem{35}{不动点、Lipschitz 判断与迭代}
+\vspace{7bp}\hyperlink{question-index}{\textcolor{Blue}{按原卷题号查题型}}
+\end{minipage}\par\setlength{\parskip}{5bp}
+
+\clearpage
+
+\Group{1}{函数、数列与连续}
+
+\Topic{01}{函数性质与分段复合}
+
+\Lead{先想}看到奇偶、周期、有界性或复合函数，能先从定义域、取值范围或某个特殊点缩小判断范围吗？
+
+\Lead{提示}奇偶先查定义域对称，再代入 $-x$。连续周期函数若有周期，在一个周期上有界，因而全局有界。计算复合函数时从最内层推值域，再看下一层在哪一段。
+
+\Lead{例题}甲2-1。判断 $f(x)=|x\sin x|\mathrm e^{\cos x}$ 的奇偶性和有界性。
+
+\Lead{解法}定义域是 $\mathbb R$，$(-x)\sin(-x)=x\sin x$，所以 $f(-x)=f(x)$。取 $x_k=\frac{\pi}{2}+2k\pi$，此时 $\sin x_k=1$、$\cos x_k=0$，得到 $f(x_k)=x_k\to+\infty$。又因 $f(0)=f(\pi)=0$ 而 $f(\frac{\pi}{2})>0$，可排除单调。
+
+\Lead{答案}偶函数，无界，无周期，也不单调。
+
+\Lead{反思}每个三角因子有界时，仍要检查其余因子。补-22 中第一层 $f(x)$ 只取 $0,1$，两值都落在 $|u|\le1$，因此第二层已经恒等于 $1$。甲3-17 求反函数时可先写 $u=\mathrm e^y=x+\sqrt{1+x^2}>0$，再用 $u^{-1}=\sqrt{1+x^2}-x$ 相减得到 $x=\frac{\mathrm e^y-\mathrm e^{-y}}2$。
+
+\Practice{甲1-1，甲2-1，甲3-17，甲4-6，甲5-1，甲5-17，补-22，补-67。}
+
+\clearpage
+
+\Topic{02}{函数方程与平移关系}
+
+\Lead{先想}方程对任意变量成立，但只给某一点的导数。能否把任意点的增量写成那个已知点的增量？
+
+\Lead{提示}先取单位元确定函数值。关系含 $xy$ 时写 $x+h=x(1+\frac hx)$。关系含 $1/x$ 时用 $1/x$ 替换 $x$，得到第二个方程。含 $x+T$ 时可用同一增量证明导数的平移关系。
+
+\Lead{例题}乙3-10。$f(xy)=\frac{f(x)}y+\frac{f(y)}x$，$x,y>0$，$f'(1)=1$，求 $f$。
+
+\Lead{解法}令 $y=1$ 得 $f(1)=0$。两边乘 $xy$，设 $g(u)=uf(u)$，则 $g(xy)=g(x)+g(y)$，且 $g(1)=0,\ g'(1)=1$。固定 $x>0$，令 $h\to0$ 且 $x+h>0$，有
+
+\[
+\frac{g(x+h)-g(x)}h
+=\frac1x\,\frac{g(1+\frac hx)-g(1)}{\frac hx}\longrightarrow\frac1x.
+\]
+
+故 $(g(x)-\ln x)'=0$。在连通区间 $(0,+\infty)$ 上，由 Lagrange 中值定理它是常数，取 $x=1$ 得常数为零。
+
+\Lead{答案}$f(x)=\frac{\ln x}{x}$。代回原式即得所需恒等式。
+
+\Lead{反思}题目只给 $f'(1)$ 时，先证明其他点的差商有极限，之后才能在其他点使用求导公式。遇到 $f(x+T)=kf(x)$，接缝点还需单独核对导数和函数值。
+
+\Practice{甲3-15，甲4-16，甲4-19，甲5-17，补-45，补-59，乙3-10。}
+
+\clearpage
+
+\Topic{03}{数列收敛、子列与反例}
+
+\Lead{先想}题目中的条件说的是「从某一项起全部成立」，还是「有无穷多项成立」？
+
+\Lead{提示}收敛要控制整个尾部。只要求任意邻域中有无穷多项，可逐次选递增的下标，得到收敛子列。判定充分、必要时两方向分开，考察常数列、交替数列和趋零速度可调的数列。
+
+\Lead{例题}甲4-4。若任意 $\varepsilon>0$ 都有无穷多项满足 $|x_n-a|<\varepsilon$，这个条件保证什么？
+
+\Lead{解法}取 $\varepsilon_k=\frac1k$。先选 $n_1$，再从第 $k$ 次满足条件的无穷多个下标中选 $n_k>n_{k-1}$，于是 $|x_{n_k}-a|<\frac1k$。反例取 $x_{2k}=a,\ x_{2k-1}=a+1$，两个子列趋于不同值。
+
+\Lead{答案}保证存在趋于 $a$ 的子列，原数列可以发散。
+
+\Lead{反思}两个收敛数列的极限有严格大小关系时，可取小于两极限间距一半的固定 $\varepsilon$。由 $a_n\to a$ 无法推出误差小于随 $n$ 变化的 $\frac1n$，例如 $a_n=a-\frac2n$。
+
+\Practice{甲1-2，甲2-2，甲2-4，甲2-5，甲3-5，甲4-4，甲4-5，甲5-4，补-4，补-5，补-7。}
+
+\clearpage
+
+\Topic{04}{连续、间断与接缝参数}
+
+\Lead{先想}哪些点需要额外检查？在那个点附近，题目给出的函数值和左右两侧走的是哪一段？
+
+\Lead{提示}写原始定义域，列分母零点、分段接缝和定义域空穴。逐点比较三栏 $f(a^-), f(a^+), f(a)$。同一有限极限与点值一致即连续，有限且同一但缺点值或点值不同为可去，两侧有限而不同为跳跃。至少一侧趋于无穷可记为无穷间断，持续振荡无极限时单独说明；若两侧机制不同就分别报告。
+
+\Lead{例题}乙1-2。找 $\frac{x-x^3}{\sin\pi x}$ 的可去间断点。
+
+\Lead{解法}只检查整数。分子也为零的只有 $-1,0,1$。在整数 $k$ 处写 $h=x-k$，有 $\sin(\pi x)=(-1)^k\sin(\pi h)$。在这三个候选点，分子等于 $(1-3k^2)h+o(h)$，故极限为 $\frac{1-3k^2}{(-1)^k\pi}$。其余整数分子趋于非零、分母趋于零，绝对值发散。
+
+\Lead{答案}$-1,0,1$ 三处可去，对应极限依次为 $\frac2\pi,\frac1\pi,\frac2\pi$。
+
+\Lead{反思}约去公因子后还要保留原式不允许代入的点。看乘积能否消去跳跃，应先把左右极限分别乘上连续因子的同一个点值。看复合能否消去跳跃，应分别把左右输入送入外层函数。
+
+\Practice{甲1-3，甲1-5，甲2-3，甲2-12，甲3-4，甲5-7，补-10，补-20，补-21，补-29，乙1-2。}
+
+\clearpage
+
+\Topic{05}{含参数位置的逐点极限}
+
+\Lead{先想}指数的变量是 $n$ 还是 $x$？先求 $n\to\infty$ 的极限时，哪些 $x$ 要单独代入？
+
+\Lead{提示}固定 $x$，按 $|x|<1,\ |x|=1,\ |x|>1$ 分区。若有 $x^{-n}$，可在 $x\ne0$ 下乘 $x^n$ 化成 $x^{2n}$。得到函数以后，再比较分区边界和接缝处的点值。
+
+\Lead{例题}乙2-2。设 $f(x)=\lim\limits_{n\to\infty}\frac{2x^{2n}-1}{x^{2n}+1}\sin\frac1x$，$x\ne0$。判断间断点。
+
+\Lead{解法}三个区域的系数分别为 $-1,\frac12,2$。在 $x=1$ 处左右极限分别为 $-\sin1,2\sin1$，而点值是 $\frac12\sin1$。在 $x=-1$ 处交换内外区域，仍得到不同的有限左右极限。靠近 $0$ 时是 $-\sin\frac1x$，可取趋于 $0$ 的两串点使它分别取 $1$、$-1$。
+
+\Lead{答案}$x=\pm1$ 为跳跃间断点，$x=0$ 为定义域的振荡缺口。
+
+\Lead{反思}在 $x=\pm1$ 直接取极限，不能用其他分区的结果代入。若乘子在接缝处趋于 $0$，不同的有界系数也可能产生相同左右极限。
+
+\Practice{甲5-2，补-8，补-9，补-73，乙2-2。}
+
+\clearpage
+
+\Topic{06}{夹逼、振荡与几何估计}
+
+\Lead{先想}题目中的振荡因子有多大？前面的系数能压住它吗？若要证明发散，能否找到两串给出不同表现的点？
+
+\Lead{提示}有界因子乘趋零因子时直接取绝对值夹逼。怀疑极限不存在时选能让三角因子取 $0,\pm1$ 的点。已知相邻项绝对比值趋于 $|q|<1$ 时，选固定 $|q|<r<1$，将尾部压在几何数列下。
+
+\Lead{例题}甲3-2。判断 $\frac{\sin(1/x)}{x^2}$ 在 $x\to0$ 时的行为。
+
+\Lead{解法}取 $x_k=\frac1{k\pi}$，原式恒为 $0$。另取 $y_k=\frac1{2k\pi+\frac\pi2}$，原式为 $\frac1{y_k^2}\to+\infty$。两条趋近路径均来自右侧，足以排除右极限。
+
+\Lead{答案}右极限和双侧极限都不存在，绝对值也没有趋于无穷。
+
+\Lead{反思}甲1-19 中 $|x|^p\sin\frac1x$ 在 $0$ 连续要求 $p>0$，除以 $x$ 后可导要求 $p>1$。要检查 $f'$ 连续，需对 $x\ne0$ 求导。占主导的振荡项含 $|x|^{p-2}$，取 $\sin\frac1x=0,\ |\cos\frac1x|=1$ 的点排除 $p\le2$，故要求 $p>2$。
+
+\Practice{甲1-19，甲3-2，甲3-8，甲3-11，甲4-17，甲5-1，补-2，补-6，补-16，补-51，乙3-4。}
+
+\clearpage
+
+\Group{2}{极限计算}
+
+\Topic{07}{首个非零项、等价无穷小与参数}
+
+\Lead{先想}两项各自的一阶近似是否会在相加减后抵消？分母是几次幂，分子至少要算到哪一阶？
+
+\Lead{提示}用 $h=x-a$ 统一趋近变量。把分子改写到目标阶，再逐阶令低阶系数为零，比较目标阶的系数。只说「同阶」时要求比值趋于有限非零常数，「等价」时还要求常数为 $1$。
+
+\Lead{例题}乙3-6。$ax+bx^2+\ln(1+x)\sim\mathrm e^{x^2}-\cos x$，求 $a,b$。
+
+\Lead{解法}右侧为 $\frac32x^2+o(x^2)$。左侧为 $(a+1)x+(b-\frac12)x^2+o(x^2)$。等价要求一次项消失，再令二次项系数相等，所以 $a+1=0$，$b-\frac12=\frac32$。
+
+\Lead{答案}$a=-1,\ b=2$。求 $\ln(1+x)$ 的二阶项时，也可对 $\ln(1+x)-x$ 和 $x^2$ 用 Cauchy 中值定理，导数比为 $-\frac1{2(1+\xi)}\to-\frac12$。
+
+\Lead{反思}得到参数之后代回，确保目标阶系数没有再次变成零。嵌套等价先做内层，例如 $1-\cos(1-\cos x)\sim\frac{x^4}{8}$。
+
+\Practice{甲2-13，甲3-3，甲4-2，甲4-3，甲4-11，甲4-13，甲5-3，甲5-12，甲5-13，甲5-14，补-23，补-24，补-30，补-60，补-72，乙1-1，乙1-9，乙2-4，乙2-5，乙2-9，乙3-3，乙3-6。}
+
+\clearpage
+
+\Topic{08}{差式未定式与同外层函数相消}
+
+\Lead{先想}两个大分式、两个根式或两个指数分别算会遇到什么？合并后能留下哪个真正趋零的因子？
+
+\Lead{提示}分式差先通分，根式差先有理化。同外层可以提出公共因子，例如 $\mathrm e^u-\mathrm e^v=\mathrm e^v(\mathrm e^{u-v}-1)$。对数差先合并成比值，再改成 $\ln(1+w)$。只有在去心邻域内相关分母非零时才作除法。
+
+\Lead{例题}乙3-5。求 $\lim\limits_{x\to0}(\frac{2+x}{\sin x}-\frac2x)$。
+
+\Lead{解法}分拆后通分，得到
+
+\[
+\frac{2+x}{\sin x}-\frac2x
+=\frac{x}{\sin x}+2\,\frac{x-\sin x}{x^2}\,\frac{x}{\sin x}.
+\]
+
+第一因子 $\frac{x}{\sin x}\to1$；$x-\sin x=O(x^3)$，第二项趋零。若不用展开，对 $t-\sin t$ 用 Lagrange，得到 $x(1-\cos\xi)$，$|\xi|\le|x|$，同样是 $O(x^3)$。
+
+\Lead{答案}$1$。
+
+\Lead{反思}可在乘除结构中把非零的一部分换成等价式。加减中若每项首项相同，必须改写或保留更高阶，才能分辨差的大小。
+
+\Practice{甲1-17，甲4-13，甲5-11，补-1，补-25，补-28，补-41，补-53，补-72，乙1-9，乙2-5，乙2-6，乙3-5。}
+
+\clearpage
+
+\Topic{09}{无穷远主项与渐近线系数}
+
+\Lead{先想}如果要用 $ax+b$ 逼近 $F(x)$，先除以 $x$ 能确定什么？正无穷与负无穷的根号化简是否相同？
+
+\Lead{提示}先求 $a=\lim\limits_{x\to+\infty}\frac{F(x)}x$，再求 $b=\lim\limits_{x\to+\infty}[F(x)-ax]$。有理式可长除，根式提出主幂，再对 $u=\frac1x$ 作局部计算。增长比较通常先把表达式除以分母中增长最快的正项。
+
+\Lead{例题}甲1-4。若 $x\arctan x-ax-b\to0$，$x\to+\infty$，求 $a,b$。
+
+\Lead{解法}除以 $x$ 得 $a=\frac\pi2$。当 $x>0$ 时 $\arctan x+\arctan\frac1x=\frac\pi2$，于是
+
+\[
+x\arctan x-\frac{\pi x}{2}
+=-x\arctan\frac1x\longrightarrow-1.
+\]
+
+\Lead{答案}$a=\frac\pi2,\ b=-1$。
+
+\Lead{反思}偶次根提出的是绝对值，$\sqrt{x^2}=|x|$。参数需控制剩余项衰减速度时，可先找 $F(x)\sim c x^{-m}$，$c\ne0$，再按 $p<m,\ p=m,\ p>m$ 判断 $x^pF(x)$。
+
+\Practice{甲1-1，甲1-4，甲2-13，甲3-11，甲4-1，甲4-12，甲4-17，甲5-1，甲5-11，补-16，补-17，补-18，补-26，补-31，补-43，乙2-4。}
+
+\clearpage
+
+\Topic{10}{幂指极限与对数化}
+
+\Lead{先想}底数在趋近过程中是否为正？取对数后，指数乘上什么量？
+
+\Lead{提示}对 $u(x)^{v(x)}$ 检查 $u(x)>0$，写成 $\exp(v(x)\ln u(x))$。底数趋 $1$ 时常用 $\ln(1+w)\sim w$，把乘积的第一非零项算出来。若底数趋 $0$ 或无穷，直接分析对数乘积的符号和大小。
+
+\Lead{例题}乙3-8。求 $\lim\limits_{x\to0}(\frac{\mathrm e^x-1}{\sin x})^{\cot x}$。
+
+\Lead{解法}小的非零 $x$ 下，$\mathrm e^x-1$ 和 $\sin x$ 同号。设 $w=\frac{\mathrm e^x-1-\sin x}{\sin x}$，由分子等于 $\frac{x^2}2+o(x^2)$ 得 $w=\frac x2+o(x)$。取对数后用 $x\cot x\to1$，得到
+
+\[
+\cot x\,\ln(1+w)=(x\cot x)\frac{\ln(1+w)}x\longrightarrow\frac12.
+\]
+
+\Lead{答案}$\mathrm e^{1/2}$。
+
+\Lead{反思}甲4-17 的 $x^{\sin x}$ 只取 $x\to0^+$。对数为 $\sin x\ln x\to0$，指数化后是 $1$。如果还要算幂指表达式减去其极限后的主项，可再次用 $\mathrm e^z-1\sim z$。
+
+\Practice{甲2-22，甲3-13，甲4-17，甲5-20，补-2，补-21，补-30，补-31，补-34，补-41，补-50，乙3-8。}
+
+\clearpage
+
+\Topic{11}{求和、连乘与开方的数列极限}
+
+\Lead{先想}单项是否能裂成相邻项的差？许多项都有 $n$ 时，能否给出对所有 $k$ 同时成立的误差界？
+
+\Lead{提示}裂项就写出首尾余项。和式若有单调分母，先用统一的上、下界把和式夹到可计算的量。正连乘可取对数，确认所有项都小后估计总误差。对于若干非负指数项的 $n$ 次根，提出最大底数，用 $1\le(1+r^n)^{1/n}\le2^{1/n}$。
+
+\Lead{例题}甲2-17 第（1）问。求 $\lim\limits_{n\to\infty}\sum_{k=1}^n\frac{k}{n^2+n+k}$。
+
+\Lead{解法}对每个 $1\le k\le n$，分母介于 $n^2+n$ 与 $n^2+2n$。于是
+
+\[
+\frac{n(n+1)}{2(n^2+2n)}
+\le \sum_{k=1}^n\frac{k}{n^2+n+k}
+\le \frac{n(n+1)}{2(n^2+n)}.
+\]
+
+\Lead{答案}两个界均趋于 $\frac12$，原极限是 $\frac12$。
+
+\Lead{反思}$\prod(1+u_k)$ 取对数后，若 $0\le u_k$ 且 $\sum u_k^2\to0$，可用 $0\le u-\ln(1+u)\le\frac{u^2}2$ 控制总误差。遇到 $\cos(x/2^k)$ 连乘，先用倍角公式写成有限乘积恒等式，再处理分母为零的情形。
+
+\Practice{甲2-11，甲2-17，甲3-12，甲5-17，甲5-18，补-42，补-52，补-53，补-55。}
+
+\clearpage
+
+\Topic{12}{递推数列的区间、单调与极限}
+
+\Lead{先想}下一项会留在原来的区间里吗？用 $x_{n+1}-x_n$、到候选极限的距离或相邻项差，哪一个最容易化简？
+
+\Lead{提示}先证明递推有效和区间不变，再用单调有界、夹逼或误差递推证明收敛。最后对连续的递推式取极限，解出的根还要符合已证明的区间。二阶线性递推可先设 $d_n=x_{n+1}-x_n$。
+
+\Lead{例题}乙3-12。$a_1>2$，$a_{n+1}=a_n-\frac{a_n-3}{a_n-2}$，求极限。
+
+\Lead{解法}先把误差写成
+
+\[
+a_{n+1}-3=\frac{(a_n-3)^2}{a_n-2}.
+\]
+
+只要 $a_n>2$，下一项就满足 $a_{n+1}\ge3$。因此从第二项起，原递推式给出 $a_{n+1}\le a_n$；数列有下界 $3$，故存在极限 $L\ge3$。代入得 $\frac{L-3}{L-2}=0$。
+
+\Lead{答案}$a_n\to3$。
+
+\Lead{反思}甲3-18 的二阶递推转化为 $d_{n+1}=\pm\frac12d_n$，再把差值求和，比直接找 $x_n$ 的单调性更适合。递推中附求幂指极限时，先利用收敛结果确定无穷小，再转回第 10 类。
+
+\Practice{甲1-2，甲2-22，甲3-18，甲3-21，甲4-20，补-3，补-19，补-55，补-56，补-58，乙3-12。}
+
+\clearpage
+
+\Group{3}{导数、微分与几何应用}
+
+\Topic{13}{已知极限反推函数值与导数}
+
+\Lead{先想}原分母趋于零，分子为了使极限有限，最先必须满足什么条件？剩下的式子离差商还差哪一项？
+
+\Lead{提示}把等式写成「分子等于分母乘以已知极限加小量」。先用连续性确定点值。再加减 $f(a)$，把可计算的项移到一边，除以实际增量得到差商。
+
+\Lead{例题}乙1-5。$f$ 在 $1$ 连续，且 $\frac{f(x)-5x+2}{\ln x}\to1$，求 $f(1)$ 和 $f'(1)$。
+
+\Lead{解法}$\ln x\to0$，故 $f(x)-5x+2\to0$，由连续性得 $f(1)=3$。接着写
+
+\[
+\frac{f(x)-3}{x-1}
+=\frac{f(x)-5x+2}{\ln x}\frac{\ln x}{x-1}+5\longrightarrow6.
+\]
+
+\Lead{答案}$f(1)=3,\ f'(1)=6$。
+
+\Lead{反思}若题目仅给差商极限，应确认分子里的常数是否真为 $f(a)$。例如给出 $\frac{f(x)-b}{x-a}\to k$ 只强制 $\lim\limits_{x\to a}f(x)=b$，仍需 $f(a)=b$ 才得到导数。若给的是 $xf(x)$ 二阶信息，应先在 $x\ne0$ 时约一次 $x$，再比对 $f(0)+f'(0)x$。
+
+\Practice{甲1-11，甲1-12，甲2-9，甲4-19，甲5-8，甲5-12，甲5-20，补-10，补-12，补-30，补-54，乙1-5，乙2-1，乙2-10，乙3-9。}
+
+\clearpage
+
+\Topic{14}{改变量代换与两个活动点的差商}
+
+\Lead{先想}两个函数输入分别靠近哪一点？在各自的分子中减去同一个固定点值，会得到什么？
+
+\Lead{提示}从 $f(a+h)=f(a)+f'(a)h+o(h)$ 出发，分别处理 $u(x)-a$ 和 $v(x)-a$。若这两个增量都是 $O(x-a_0)$，误差除以 $x-a_0$ 后趋零。分母恰为 $u-v$ 且比各自增量小得多时，需额外条件，例如 $f'$ 在 $a$ 连续，并用 Lagrange 中值定理。
+
+\Lead{例题}乙3-1。已知 $f$ 连续且 $\frac{f(2x-1)}{x-1}\to2$，求 $\lim\limits_{x\to0}\frac{f((1+\sin x)^2)-f(1+\sin x)}x$。
+
+\Lead{解法}由连续性知 $f(1)=0$。令 $h=2(x-1)$，得 $f'(1)=1$。设 $s=\sin x$，两处增量分别是 $2s+s^2$ 与 $s$。各自写成线性近似后相减，分子为 $s+s^2+o(x)$，再除以 $x$。
+
+\Lead{答案}$1$。
+
+\Lead{反思}固定倍率为零时，该项恒等于点值，直接归零，避免把零倍率写进差商分母。若分母是 $\ln x-\ln a$，可补上 $x-a$，分别使用 $f$ 与 $\ln$ 的差商。
+
+\Practice{甲2-7，甲3-6，甲4-8，甲4-15，甲5-5，甲5-16，补-12，补-28，补-36，补-40，补-44，乙1-8，乙3-1。}
+
+\clearpage
+
+\Topic{15}{绝对值、尖点与乘子消尖}
+
+\Lead{先想}绝对值内部在考察点取零吗？若取零，除以 $h$ 后左右两侧会多出哪个符号？
+
+\Lead{提示}若 $g(a)\ne0$ 且 $g$ 连续，局部符号固定。若 $g(a)=0$ 且可导，$|g(a+h)|=|g'(a)|\,|h|+o(|h|)$。遇到额外乘子，先代回完整差商。有连续乘子时，系数为零通常足以消尖；乘子若未给连续性，就分别求其左右极限。
+
+\Lead{例题}乙1-3。$F(x)=f(x)[1-|\ln(1+x)|]$，$f$ 可导。判断 $F$ 在 $0$ 何时可导。
+
+\Lead{解法}$F(0)=f(0)$。将差商分成 $\frac{f(x)-f(0)}x-f(x)\frac{|\ln(1+x)|}x$。后一项中的绝对值比在右、左分别趋于 $1,-1$，所以 $F'_+(0)=f'(0)-f(0)$，$F'_-(0)=f'(0)+f(0)$。
+
+\Lead{答案}当且仅当 $f(0)=0$ 时可导，此时 $F'(0)=f'(0)$。
+
+\Lead{反思}甲1-8 没给 $f$ 连续，不能直接代入 $f(0)$。因为 $f(0)|\sin0|=0$，可导要求 $f(x)$ 的左右极限有限且互为相反数，$f(0)$ 可任取。补-11 要逐个检查内函数零点的外部乘子。
+
+\Practice{甲1-8，甲2-8，甲2-10，甲3-7，甲3-9，甲3-14，补-11，补-12，补-74，乙1-3，乙1-10，乙2-8，乙3-2。}
+
+\clearpage
+
+\Topic{16}{分段函数与逐阶可导}
+
+\Lead{先想}现在要检查的是原函数连续、导数存在、导数连续，还是二阶导数存在？
+
+\Lead{提示}依次比较点值与左右极限、原函数左右差商、导数的点值与左右极限、导数的左右差商。每一步按定义在同一接缝点计算。开区间的分支导数极限可以经中值定理导出单侧端点导数，但需要原函数在端点连续。
+
+\Lead{例题}甲2-19。左支 $ax^2+b\sin x+c$，右支 $\ln(1+x)$。求 $f'$ 在 $0$ 连续而 $f''(0)$ 不存在的条件。
+
+\Lead{解法}$f$ 若可导先连续，右极限为 $0$，故 $c=0$。左右差商分别趋于 $b,1$，得 $b=1$，并且两支导数的极限都是 $1$。对 $f'$ 再作左右差商，由左侧 $2ax+\cos x$ 得 $2a$，右侧 $\frac1{1+x}$ 得 $-1$。
+
+\Lead{答案}$c=0,\ b=1,\ a\ne-\frac12$。
+
+\Lead{反思}若定义点本身不满足连续条件，即使两侧 $f'$ 的极限一样，也不能断言该点可导。处理 $g(x)=\frac{f(x)}x$ 的延拓时，若已有 $f(0)=0$、二阶展开，则 $g'(0)=\frac12 f''(0)$。继续要求 $g'$ 连续时，还要单独检查 $x\ne0$ 的商法则结果。
+
+\Practice{甲1-19，甲2-6，甲2-16，甲2-19，甲3-14，甲3-19，甲5-7，补-14，补-20，补-21，补-29，补-74，乙1-10，乙2-11，乙3-4。}
+
+\clearpage
+
+\Topic{17}{链式法则、对数求导与微分}
+
+\Lead{先想}整个表达式的最外层是什么？如果底数和指数都随 $x$ 变化，取对数能去掉哪一层？
+
+\Lead{提示}复合函数从外向内逐层乘导数。正底数变指数写 $y=u^v$，则 $y'=y[v'\ln u+\frac{vu'}u]$。对数中若有商或根式，可先用恒等式缩短导数。求微分最后写 $\mathrm dy=y'\,\mathrm dx$。
+
+\Lead{例题}补-32。$y=\ln\frac{\sqrt{1+x^2}-1}{\sqrt{1+x^2}+1}$，$x\ne0$，求 $y'$。
+
+\Lead{解法}记 $r=\sqrt{1+x^2}$，则 $\frac{r-1}{r+1}=\frac{x^2}{(r+1)^2}$。两边取对数后 $y=2\ln|x|-2\ln(r+1)$。因 $r'=\frac xr$，
+
+\[
+y'=\frac2x-\frac{2x}{r(r+1)}
+=\frac2x\left(1-\frac{r-1}{r}\right).
+\]
+
+\Lead{答案}$y'=\frac{2}{x\sqrt{1+x^2}}$。
+
+\Lead{反思}对 $\ln|u|$，只在 $u\ne0$ 处用 $\frac{u'}u$。如果原式允许负的 $x$，将 $\ln(x^2)$ 写成 $2\ln|x|$。对 $x=y^{y^2}$ 取对数后，$x,y$ 都随 $x$ 变化，$\frac1x= y(2\ln y+1)y'$。
+
+\Practice{甲1-7，甲2-18，甲3-1，补-32，补-33，补-34，补-35，补-74。}
+
+\clearpage
+
+\Topic{18}{连乘零点与乘积指定阶导数}
+
+\Lead{先想}在求值点，有多少个因子为零？已知要提取第几阶，有多少项会在代入后自动消失？
+
+\Lead{提示}恰有一个因子在点上为零时，一次乘积求导仅剩对该因子求导的一项。若若干因子都消失，先写成 $(x-a)^mG(x)$，再按所需阶数留下贡献项。多项式因子与一般函数相乘，Leibniz 公式只保留多项式尚未消失的导数。
+
+\Lead{例题}甲1-6。$f(x)=\prod_{k=0}^{20}(x+k)$，判断 $f'(-1),f'(-2)$ 的符号。
+
+\Lead{解法}在 $x=-j$ 时仅因子 $x+j$ 为零，且其导数为 $1$，所以 $f'(-j)=\prod_{k\ne j}(k-j)$。负因子恰为 $k=0,\ldots,j-1$，共 $j$ 个，其他因子严格为正。
+
+\Lead{答案}$f'(-1)<0$，$f'(-2)>0$。
+
+\Lead{反思}两个以上的因子同时为零时，一阶导数直接为零。若 $f(x)=x^2(1+\sin x)$ 要求补-46 的五阶，只有对 $x^2$ 求 $0,1,2$ 次的项会留下，组合系数分别为 $1,5,10$。
+
+\Practice{甲1-6，甲2-14，甲4-14，补-46，补-49。}
+
+\clearpage
+
+\Topic{19}{高阶导数的递推、系数与对称性}
+
+\Lead{先想}求的是任意 $x$ 的高阶导数，还是只求某个点？在该点附近有奇偶性或容易辨认的幂次吗？
+
+\Lead{提示}需要通式时，先求一两阶找规律，再归纳证明。只求点值时，若函数有所需阶的 Taylor 展开，第 $n$ 次幂系数乘 $n!$ 即为 $f^{(n)}(a)$。要求证明无限阶可导时，应通过差商逐阶证明。
+
+\Lead{例题}乙1-6。$f(x)=\ln\sqrt{\frac{1-x}{1+x}}$，求 $f^{(2n+1)}(0)$。
+
+\Lead{解法}先写 $f(x)=\frac12[\ln(1-x)-\ln(1+x)]$，再观察两项反复求导时，各自幂次每次增加 $1$。对 $m\ge1$，
+
+\[
+f^{(m)}(0)=\frac{(m-1)!}{2}\big[-1-(-1)^{m-1}\big].
+\]
+
+第一项始终负，第二项正负交替。令 $m=2n+1$ 即可。
+
+\Lead{答案}$f^{(2n+1)}(0)=-(2n)!$，偶阶导数在 $0$ 为零。
+
+\Lead{反思}甲5-6 的 $f'=f^2$ 可归纳为 $f^{(n)}=n!f^{n+1}$。甲3-19 的平坦函数先在 $x\ne0$ 证明各阶形如 $P(1/x)\mathrm e^{-1/x^2}$，再用指数压过任意多项式的估计验证接缝处差商。
+
+\Practice{甲3-19，甲4-7，甲5-6，补-37，补-46，补-68，乙1-6。}
+
+\clearpage
+
+\Topic{20}{隐函数一阶、二阶导数}
+
+\Lead{先想}题目给的是哪一支？是否已知求值点的 $y$ 坐标？哪个系数乘着 $y'$？
+
+\Lead{提示}先由原方程和分支条件确定 $(x_0,y_0)$。把 $y$ 当 $y(x)$ 对整式求导，整理 $F_x+F_y y'=0$，在 $F_y\ne0$ 处除。二阶再对完整关系求导，之后才把求值点代进去。
+
+\Lead{例题}乙3-7。$xy+\mathrm e^y=x+1$，求 $y''(0)$。
+
+\Lead{解法}原式给 $y(0)=0$。一次求导得 $y+(x+\mathrm e^y)y'=1$，所以 $y'(0)=1$。再求导得到
+
+\[
+(x+\mathrm e^y)y''+2y'+\mathrm e^y(y')^2=0.
+\]
+
+在 $(0,0)$，$y''$ 的系数等于 $1$。
+
+\Lead{答案}$y''(0)=-3$。
+
+\Lead{反思}先求导再代值，避免把 $x,y$ 提前替换成常数。若 $F_y=0$，须从原方程、参数表示或差商另查局部分支和斜率。
+
+\Practice{甲1-14，甲2-18，补-27，补-33，补-35，补-36，补-38，乙3-7。}
+
+\clearpage
+
+\Topic{21}{反函数导数与反函数复合}
+
+\Lead{先想}给出的 $f$ 的自变量与所求反函数的自变量，分别对应原坐标的哪个量？
+
+\Lead{提示}设 $u=f(x)$、$x=g(u)$，先找 $g(u_0)=x_0$，检查 $f'(x_0)\ne0$。由 $f(g(u))=u$ 连续求导。二阶先算出 $g'$，再代入 $f''(g)(g')^2+f'(g)g''=0$。若外面还套有别的函数，最后单独作链式求导。
+
+\Lead{例题}乙1-4。$f(1)=0,\ f'(1)=-\frac12,\ f''(1)=\frac12$，$g=f^{-1}$，$y=g(\cos x)$，求 $y'(\frac\pi2),y''(\frac\pi2)$。
+
+\Lead{解法}$g(0)=1,\ g'(0)=-2$。把 $u=0$ 代入二阶恒等式，得到 $2-\frac12g''(0)=0$。由 $y'=-g'(\cos x)\sin x$ 和 $y''=g''(\cos x)\sin^2x-g'(\cos x)\cos x$，在 $\frac\pi2$ 代值。
+
+\Lead{答案}$y'(\frac\pi2)=2,\ y''(\frac\pi2)=4$。
+
+\Lead{反思}甲1-16 问三阶时，将二阶恒等式再求一次导数，交叉项为 $3f''(g)g'g''$。求 $g''(f(x))$ 可直接用 $-\frac{f''(x)}{[f'(x)]^3}$。
+
+\Practice{甲1-16，甲2-15，甲3-17，补-40，补-76，乙1-4。}
+
+\clearpage
+
+\Topic{22}{参数方程的一阶、二阶导数}
+
+\Lead{先想}所求是对 $x$ 求导还是对参数 $t$ 求导？$x'(t)$ 在目标点非零吗？
+
+\Lead{提示}设 $x=X(t),\ y=Y(t)$。在 $X'(t)\ne0$ 处，先得 $\frac{\mathrm dy}{\mathrm dx}=\frac{Y'}{X'}$，再将这个整体对 $t$ 求导并除以 $X'$。若 $X,Y$ 由绝对值分段，接缝点先用左右差商。
+
+\Lead{例题}乙1-7。$x=\ln t,\ y=\mathrm e^{t^2}$，求 $t=1$ 时 $\frac{\mathrm d^2 y}{\mathrm dx^2}$。
+
+\Lead{解法}$t>0$ 时 $X'=\frac1t\ne0$。第一次除得 $\frac{\mathrm dy}{\mathrm dx}=2t^2\mathrm e^{t^2}$。对它求 $t$ 的导数后，还要除以 $\frac1t$，因此
+
+\[
+\frac{\mathrm d^2y}{\mathrm dx^2}=(4t^2+4t^4)\mathrm e^{t^2}.
+\]
+
+\Lead{答案}$8\mathrm e$。消参为 $y=\exp(\mathrm e^{2x})$ 后也可在 $x=0$ 复算。
+
+\Lead{反思}若 $X'(t_0)=0,\ Y'(t_0)\ne0$，参数速度方向竖直。若两者同为零，应比较最先非零的参数增量，或写成单侧差商，再判断是否有切线或导数。
+
+\Practice{甲1-13，甲1-18，甲2-18，甲5-16，乙1-7，乙1-10。}
+
+\clearpage
+
+\Topic{23}{切线、法线、相切与极坐标}
+
+\Lead{先想}题目给的点是切点还是切线经过的外点？是否有多个参数值或多条分支？
+
+\Lead{提示}先求切点坐标与速度方向。等式 $y-y_0=m(x-x_0)$ 适用于有限斜率，竖直切线写 $x=x_0$。法线与切线垂直，斜率为零时直接使用竖直线。两曲线相切须检查同一点和同一方向。极坐标先写 $x=r\cos\theta,\ y=r\sin\theta$。
+
+\Lead{例题}补-39。$r=\mathrm e^\theta$，求 $\theta=\frac\pi2$ 处的切线。
+
+\Lead{解法}令 $R=\mathrm e^{\pi/2}$，切点为 $(0,R)$。两坐标对 $\theta$ 的导数在该点分别是 $-R,R$，切线斜率为 $-1$。代入点斜式即得。
+
+\Lead{答案}$y=-x+R$。
+
+\Lead{反思}外点 $(p,q)$ 给定时，先把切点 $t$ 留作未知量，解 $(q-Y(t))X'(t)=(p-X(t))Y'(t)$，再检验参数区间和速度非零。甲5-21 的切线与 $x$ 轴交点为 $u(x)=x-\frac{f(x)}{f'(x)}$，用首项 $f(x)\sim\frac12 f''(0)x^2$ 与 $f'(x)\sim f''(0)x$ 得 $\frac{x}{u(x)}\to2$。
+
+\Practice{甲1-9，甲3-16，甲4-15，甲4-19，甲5-21，补-31，补-38，补-39，补-47，补-48，补-69，补-75，乙2-7。}
+
+\clearpage
+
+\Topic{24}{相关变化率与单位}
+
+\Lead{先想}随时间变化的量有哪些？题目给的是物理量本身，还是它每秒或每天的变化量？
+
+\Lead{提示}先把变量写成 $t$ 的函数，建立即时关系，对 $t$ 求导，最后代入所问时刻的数据和单位。距离可以先对平方求导，取导数前确认该时刻距离为正。
+
+\Lead{例题}甲4-18 第（2）问。点 $(x,y)$ 沿 $9y=4x^2$ 运动，$\dot x=30$ 厘米每秒。经过 $(3,4)$ 时，求到原点的距离变化率。
+
+\Lead{解法}由 $9\dot y=8x\dot x$ 得 $\dot y=80$。设 $s^2=x^2+y^2$，则 $s\dot s=x\dot x+y\dot y$。在该点 $s=5$，故 $\dot s=\frac{3\cdot30+4\cdot80}{5}$。
+
+\Lead{答案}$82$ 厘米每秒。
+
+\Lead{反思}球体中 $\dot V=4\pi r^2\dot r$。同一几何关系可用于注气或细胞生长；核算输出单位时，将体积每时间除以面积，得到长度每时间。先代半径再求导会把活动量误变为常数。
+
+\Practice{甲4-18，甲5-15。}
+
+\clearpage
+
+\Topic{25}{局部符号、驻点与极值}
+
+\Lead{先想}题目问的是 $f(a+h)-f(a)$ 的符号、$f'(a)$ 的值，还是邻域内 $f'$ 的符号？这三种数据能否互相推出？
+
+\Lead{提示}先按目标写差值或差商。有 $f(a+h)-f(a)=ch^m+o(h^m)$ 且 $c\ne0$ 时，偶次幂同号并给出严格极值，奇次幂左右异号。要推断邻域单调时，另查邻域的导数符号。
+
+\Lead{例题}乙2-3。$f(x_0)=g(x_0)$ 且 $f'(x_0)<g'(x_0)$，比较交点两侧的大小。
+
+\Lead{解法}令 $D=f-g$。$D(x_0)=0$ 且 $D'(x_0)<0$。对小的非零 $h$，$\frac{D(x_0+h)}h<0$。当 $h<0$，乘 $h$ 反向得 $D>0$；当 $h>0$ 得 $D<0$。
+
+\Lead{答案}交点左侧 $f>g$，右侧 $f<g$。
+
+\Lead{反思}$f'(a)=0$ 只说明是驻点。$\lim\limits_{x\to0}\frac{f(x)}{x^2}=1$ 且 $f(0)=0$ 时，换成 $f(x)-f(0)>0$ 才能判定极小。若仅有 $|f(x)|\le x^2$，也可取 $f(x)=x|x|$ 说明导数为零而没有极值。
+
+\Practice{甲1-9，甲2-9，甲3-8，甲3-9，甲4-6，甲5-8，补-10，补-21，乙2-3，乙3-4。}
+
+\clearpage
+
+\Group{4}{中值定理、方程与不等式}
+
+\Topic{26}{介值、交点和零点的存在与唯一}
+
+\Lead{先想}所求等式能变成哪个连续函数等于零？题目的数值能给出异号或某个区间平均值吗？
+
+\Lead{提示}移项构造 $H$，找到闭区间两端异号，或从一组函数值的平均关系中找一正一负。存在用零点定理。要唯一，再用严格单调或反设有两零点后应用 Rolle 定理。
+
+\Lead{例题}补-57。证明对每个正整数 $n$，$x^n-\cos x=0$ 在 $(0,1)$ 内有唯一实根。
+
+\Lead{解法}设 $H(x)=x^n-\cos x$。$H(0)=-1<0$，$H(1)=1-\cos1>0$，连续性给出开区间内至少一根。又 $H'(x)=nx^{n-1}+\sin x>0$ 在 $(0,1)$ 成立，故严格递增。
+
+\Lead{答案}在 $(0,1)$ 恰有一根。
+
+\Lead{反思}甲1-20 设 $H(t)=f(t+\frac1n)-f(t)$，网格值的和为 $f(1)-f(0)=0$。若某个正下标网格值是零，直接取该点。否则网格中必有一正一负，介值定理给出位于两点之间的零点，即使其中一点是 $0$，零点仍严格大于 $0$。补-15 可先把导数视为 $x^2$ 的二次式以判断正负。
+
+\Practice{甲1-20，甲2-3，甲2-20，甲3-20，甲4-20，补-3，补-15，补-57。}
+
+\clearpage
+
+\Topic{27}{Rolle 定理找零点与反证唯一}
+
+\Lead{先想}有没有两个端点值相等？若目标是 $f'(\xi)=k$，减去哪条直线能使两端相等？
+
+\Lead{提示}对闭区间连续、开区间可导且端点值相等的辅助函数 $H$ 使用 Rolle。若要证明导数零点唯一，假设有两个，转向对 $f'$ 用 Rolle 检验是否迫使 $f''$ 为零。
+
+\Lead{例题}甲1-10。$f(0)=f(1)$，$f$ 二阶可导且 $f''$ 在 $(0,1)$ 从不为零。判断 $f'$ 零点数。
+
+\Lead{解法}对 $f$ 在 $[0,1]$ 用 Rolle，存在 $c\in(0,1)$ 使 $f'(c)=0$。若 $u<v$ 是两个不同零点，$f'$ 在 $[u,v]$ 连续、在 $(u,v)$ 可导，再用 Rolle 就有 $\eta$ 使 $f''(\eta)=0$，与已知矛盾。
+
+\Lead{答案}$f'$ 有且只有一个零点。
+
+\Lead{反思}有驻点的函数仍可能严格单调，例如 $x^3$。由 $f'(\xi)=0$ 无法反推某一指定区间的两个端点值相等。若需连用 Rolle，每次标出新得到的点在哪个开区间。
+
+\Practice{甲1-10，甲2-20，甲3-22，甲4-9，补-57，补-66。}
+
+\clearpage
+
+\Topic{28}{Lagrange 中值定理、分段割线与中值点}
+
+\Lead{先想}等式里有几个导数值？能否把它们分别变成相邻子区间的割线斜率？
+
+\Lead{提示}单个导数配一条割线。两个导数需第一步选切分点，再分别对两个闭子区间应用定理。导数值若含中值点本身，可以先写出 $f'(\xi)$ 的准确等式，然后解出 $\xi$ 或对它估计。
+
+\Lead{例题}甲1-21 第（1）问。$f(0)=0,\ f(1)=1$，证明存在 $0<\xi_1<\xi_2<1$，使 $f'(\xi_1)+f'(\xi_2)=2$。
+
+\Lead{解法}选中点 $\frac12$。$f$ 在两个子区间均满足中值定理条件，分别得到
+
+\[
+f'(\xi_1)=2[f(\frac12)-f(0)],\qquad
+f'(\xi_2)=2[f(1)-f(\frac12)].
+\]
+
+两开子区间不交，因此两点有严格的先后顺序。相加后中间值抵消。
+
+\Lead{答案}存在满足要求的两个点，导数和等于 $2$。
+
+\Lead{反思}若目标是证明有一点 $f'(\xi)>1$，整段割线仅能给出等于 $1$。补-62 先找 $f(c)-c\ne0$，再根据符号从 $[0,c]$ 或 $[c,1]$ 得到严格大于 $1$ 的斜率。
+
+\Practice{甲1-15，甲1-21，甲3-20，甲4-9，甲4-10，甲4-21，甲5-10，补-13，补-18，补-61，补-62。}
+
+\clearpage
+
+\Topic{29}{Cauchy 中值定理与增量之比}
+
+\Lead{先想}分母是不是另一个函数的增量？把分子和分母放在同一区间后，导数比能简多少？
+
+\Lead{提示}找到 $F(x)-F(a)$ 和 $G(x)-G(a)$，检查两函数在端点间连续、内部可导，且 $G'$ 在内部非零。应用 Cauchy 得到同一点 $\xi$ 的导数比。若端点合拢，先写出 $\xi$ 位于两端之间，再用极限。
+
+\Lead{例题}甲1-17 第（1）问。求 $\lim\limits_{x\to0}\frac{\mathrm e^{\tan x}-\mathrm e^x}{x^3}$，只用基本极限和中值定理。
+
+\Lead{解法}分子等于 $\mathrm e^x(\mathrm e^{\tan x-x}-1)$。对 $F(t)=\tan t-t$、$G(t)=t^3$ 在 $0,x$ 之间用 Cauchy，有
+
+\[
+\frac{\tan x-x}{x^3}
+=\frac{\tan^2\xi}{3\xi^2}\longrightarrow\frac13.
+\]
+
+因为 $\xi$ 位于 $0$ 和 $x$ 之间且非零，$G'(\xi)>0$；$\tan x-x$ 在充分小的非零 $x$ 处也非零，故可用 $\frac{\mathrm e^u-1}u\to1$。
+
+\Lead{答案}$\frac13$。
+
+\Lead{反思}不同区间的两个 Lagrange 中值点通常不同。若题目要求同一点的两个导数，优先用 Cauchy。若分母导数在内部有零点，先拆分区间，或使用不含除法的交叉乘积式并另查能否约去因子。
+
+\Practice{甲1-15，甲1-17，甲1-21，甲5-11，补-63，乙1-1，乙1-9，乙2-9，乙2-11，乙3-3。}
+
+\clearpage
+
+\Topic{30}{带权辅助函数、乘积求导与极限}
+
+\Lead{先想}目标式同时含 $f$ 和 $f'$，怎样选一个权函数，把两项当成同一个乘积的导数？
+
+\Lead{提示}对 $f'+pf=0$，找非零权 $w$ 使 $w'=pw$，于是 $(wf)'=w(f'+pf)$。若端点 $f$ 相等且都为零，乘权后仍为零；若端点值非零，要重新核对。
+
+\Lead{例题}甲2-21。$0<a<b,\ f(a)=f(b)=0$。证明分别有内点满足 $2f(\xi)+\xi f'(\xi)=0$ 和 $2\eta f(\eta)-f'(\eta)=0$。
+
+\Lead{解法}第一式可以配成
+
+\[
+(x^2f(x))'=x[2f(x)+xf'(x)],\qquad
+(\mathrm e^{-x^2}f(x))'=\mathrm e^{-x^2}[f'(x)-2xf(x)].
+\]
+
+两辅助函数在端点同为零，且保持闭区间连续、开区间可导。各用一次 Rolle，权因子 $x$ 与 $\mathrm e^{-x^2}$ 在对应内部点非零。
+
+\Lead{答案}分别得到所需的 $\xi,\eta\in(a,b)$。
+
+\Lead{反思}补-71 中 $f'+f\to0$，可设 $H(t)=\mathrm e^t f(t)$，固定足够大的 $A<x$ 对 $H(t)$ 与 $\mathrm e^t$ 用 Cauchy。若 $|f'(t)+f(t)|\le\varepsilon$ 对 $t>A$ 成立，就有 $|f(x)-\mathrm e^{A-x}f(A)|\le\varepsilon(1-\mathrm e^{A-x})$，进而 $f(x)\to0$。
+
+\Practice{甲2-21，甲4-21，补-66，补-71。}
+
+\clearpage
+
+\Topic{31}{多次 Rolle、二次插值与二阶中值点}
+
+\Lead{先想}要控制 $f''$，能否构造一个有三个零点的函数，或者一个同时有函数值和导数为零的点？
+
+\Lead{提示}三点型选直线或二次式匹配三点。极值点型用 $H(t)=f(t)-f(c)-K(t-c)^2$，利用 $H(c)=H'(c)=0$。先在相邻零点之间找 $H'$ 的零点，再在两个导数零点之间找 $H''$ 的零点。
+
+\Lead{例题}乙1-11。$f(0)=0$，$f$ 在 $[-a,a]$ 二阶连续可导。证明存在 $\xi$ 使 $f''(\xi)=\frac{f(a)+f(-a)}{a^2}$。
+
+\Lead{解法}取 $Q(t)=At^2+Bt$，要求 $Q(\pm a)=f(\pm a)$。把两式相加得到 $2Aa^2=f(a)+f(-a)$，相减得到 $B$。于是 $H=f-Q$ 在 $-a,0,a$ 三点为零。分别在 $[-a,0]$、$[0,a]$ 用 Rolle，再对 $H'$ 在所得两点之间用 Rolle，推出 $f''(\xi)=Q''(\xi)=2A$。
+
+\Lead{答案}$f''(\xi)=\frac{f(a)+f(-a)}{a^2}$，$\xi\in(-a,a)$。
+
+\Lead{反思}比较极值点与一个端点时，二次项系数是 $\frac{f(t)-f(c)}{(t-c)^2}$，由 $f'(c)=0$ 补足一个重合条件。多次 Rolle 需要留意开区间，避免把辅助函数的零点误当作原函数的零点。
+
+\Practice{甲2-20，甲3-22，甲5-11，甲5-22，乙1-11，乙1-12，乙2-12，乙3-11。}
+
+\clearpage
+
+\Topic{32}{导数的介值性与内部极值}
+
+\Lead{先想}想让 $f'(\xi)=\mu$，能否把目标变成某个辅助函数在内部极值点的导数为零？
+
+\Lead{提示}设 $G(x)=f(x)-\mu x$。若端点单侧导数异号，通过左右小增量判断端点都无法取得同一种全局极值。连续性保证闭区间取到该极值，Fermat 定理给出内部驻点。这也给出导数的介值性。
+
+\Lead{例题}甲1-22 第（2）问。设 $\mu$ 严格介于 $f'_+(a)$ 和 $f'_-(b)$ 之间，证明 $f'(\xi)=\mu$。
+
+\Lead{解法}若 $G'_+(a)<0<G'_-(b)$，则小 $h>0$ 时 $G(a+h)<G(a)$，且 $G(b-h)<G(b)$，所以两个端点都不能取全局最小。$G$ 连续，必在内部某点 $\xi$ 取到最小值，于是 $G'(\xi)=0$。若 $G'_+(a)>0>G'_-(b)$，同理检查全局最大。
+
+\Lead{答案}存在 $\xi\in(a,b)$ 使 $f'(\xi)=\mu$。
+
+\Lead{反思}从 $b$ 往区间里走时，增量为 $-h$，判断符号容易颠倒。若只给 $f'$ 的两侧极限，需区分「两开侧区间都递增」和「跨过接缝也递增」。
+
+\Practice{甲1-22，甲3-22，补-14，补-66。}
+
+\clearpage
+
+\Topic{33}{二阶导数界、弦误差与极值点定位}
+
+\Lead{先想}要估计的是导数差、函数与弦的差，还是极值位置？相应的距离会出现一次还是平方？
+
+\Lead{提示}导数差用 $|f'(u)-f'(v)|\le M|u-v|$。函数值与弦的差先减掉端点直线，再减去一个两端为零的二次项以匹配目标点。极值位置题向两端分别应用二次增量公式，再用相同的端点值比较。
+
+\Lead{例题}乙1-12。$|f''|\le1$，证明 $f(x)$ 与端点弦 $\ell(x)=(1-x)f(0)+xf(1)$ 的差不超过 $\frac{x(1-x)}2$。
+
+\Lead{解法}固定 $0<x<1$，设 $E(t)=f(t)-\ell(t)$，$K=\frac{E(x)}{x(x-1)}$。令 $H(t)=E(t)-Kt(t-1)$，在 $0,x,1$ 三点取零。按第 31 类反复应用 Rolle，得 $\xi\in(0,1)$ 使 $0=H''(\xi)=f''(\xi)-2K$。
+
+\Lead{答案}$|E(x)|=\frac{|f''(\xi)|}{2}x(1-x)\le\frac{x(1-x)}2$。一般区间将因子换成 $(x-a)(b-x)$。
+
+\Lead{反思}若 $f'(c)=0$，分别在 $[a,c]$ 和 $[c,b]$ 对 $f'$ 使用中值定理，可得到端点导数绝对值之和不超过 $M(b-a)$。定位极值点时，用平方距离比较；乙3-11 的 $\frac13\le c\le\frac23$ 来自两端距离之比介于 $\frac12$ 与 $2$。
+
+\Practice{甲4-22，甲5-22，乙1-12，乙2-12，乙3-11。}
+
+\clearpage
+
+\Topic{34}{单调构造、凸性与不等式}
+
+\Lead{先想}题目要比较的是两个值、两段割线，还是曲线与切线？等号或已知基准在哪？
+
+\Lead{提示}直接比较可作差，正量乘幂可先取对数。构造 $H$ 后先找已知值，再判定 $H'$，必要时继续求导。$f'$ 严格递增时，相邻割线斜率按区间先后递增，因此曲线在弦下、在内部点的切线上方。
+
+\Lead{例题}补-64 第（2）问。若 $\mathrm e<a<b$，证明 $a^b>b^a$。
+
+\Lead{解法}两边为正，取对数后目标是 $b\ln a>a\ln b$，除以 $ab>0$ 得 $\frac{\ln a}{a}>\frac{\ln b}{b}$。令 $H(x)=\frac{\ln x}{x}$，则 $H'(x)=\frac{1-\ln x}{x^2}<0$ 在 $(\mathrm e,+\infty)$ 成立。
+
+\Lead{答案}$H(a)>H(b)$，故 $a^b>b^a$。
+
+\Lead{反思}对凸性证明，把 $z=\lambda x_1+(1-\lambda)x_2$ 放在 $x_1,x_2$ 之间，比较左右割线后交叉相乘，注意两个距离为正。补-65 令 $t=\frac1x$，取对数后乘 $t$，目标为 $H(t)=\ln(1+t)+t\ln(1+\frac t2)-t>0$。有 $H(0)=H'(0)=0$，且 $H''(t)=\frac{t(t^2+5t+5)}{(t+1)^2(t+2)^2}>0$。
+
+\Practice{甲3-10，甲3-21，甲4-10，甲5-10，甲5-18，甲5-19，补-13，补-64，补-65，补-67，补-70。}
+
+\clearpage
+
+\Topic{35}{不动点、Lipschitz 判断与迭代}
+
+\Lead{先想}候选不动点存在吗？能否证明迭代对所有初值都留在区间，而且每一步更接近不动点？
+
+\Lead{提示}先用 $F(x)-x$ 找零点。若有一致常数 $q<1$ 使 $|F'|\le q$，中值定理给出几何误差界。若仅有点态 $|F'|<1$，可借助单调性和边界，或额外证明最大值严格小于 $1$ 后再用几何估计。
+
+\Lead{例题}甲4-20。$a<f(x)<b,\ |f'(x)|<1$，$F(x)=\frac{x+f(x)}2$。证明 $F$ 有唯一不动点，任意 $x_0\in[a,b]$ 的迭代都收敛。
+
+\Lead{解法}$F(a)-a>0$，$F(b)-b<0$，故至少有一个不动点 $x_*$. 而 $(F(x)-x)'=\frac{f'(x)-1}2<0$，故唯一。又 $0<F'<1$，$F$ 严格递增。若 $x_n<x_*$，则 $x_n<F(x_n)<F(x_*)=x_*$；若 $x_n>x_*$，不等式方向交换；等于时已经固定。两侧分别单调有界，极限代入连续的 $F$ 即为 $x_*$。
+
+\Lead{答案}唯一不动点位于 $(a,b)$，所有允许初值都收敛到它。
+
+\Lead{反思}「每一步差距变小」单独使用时仍可能趋向正距离。甲5-9 可用 $|f'|<1$ 排除两个不动点；要保证存在，还需端点异号或别的存在性条件。补-58 的 Newton 迭代用凸性把下一点夹在 $0$ 与当前点之间。
+
+\Practice{甲2-22，甲3-21，甲4-20，甲5-9，补-56，补-58，乙3-12。}
+
+\clearpage\hypertarget{question-index}{}\Group{index}{按原卷题号查题型}\IndexHeading{按原卷题号查题型}\ReadingSize
+
+箭头左边为原卷题号，右边为本手册的小题型编号。多个编号表示可以从不同步骤或小问回练。
+
+\pdfbookmark[1]{27302 第一至第三卷}{index.1}
+
+{\large\bfseries\color{Blue} 27302 第一至第三卷}
+
+\par\fontsize{11.5}{15}\selectfont\setlength{\parskip}{2bp}
+
+\textbf{甲1}
+
+\IndexRow{\IndexCell{1}{\IndexLink{01}、\IndexLink{09}}%
+\IndexCell{2}{\IndexLink{03}、\IndexLink{12}}%
+\IndexCell{3}{\IndexLink{04}}%
+\IndexCell{4}{\IndexLink{09}}%
+\IndexCell{5}{\IndexLink{04}}%
+\IndexCell{6}{\IndexLink{18}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{17}}%
+\IndexCell{8}{\IndexLink{15}}%
+\IndexCell{9}{\IndexLink{23}、\IndexLink{25}}%
+\IndexCell{10}{\IndexLink{27}}%
+\IndexCell{11}{\IndexLink{13}}%
+\IndexCell{12}{\IndexLink{13}}}
+
+\IndexRow{\IndexCell{13}{\IndexLink{22}}%
+\IndexCell{14}{\IndexLink{20}}%
+\IndexCell{15}{\IndexLink{28}、\IndexLink{29}}%
+\IndexCell{16}{\IndexLink{21}}%
+\IndexCell{17}{\IndexLink{08}、\IndexLink{29}}%
+\IndexCell{18}{\IndexLink{22}}}
+
+\IndexRow{\IndexCell{19}{\IndexLink{06}、\IndexLink{16}}%
+\IndexCell{20}{\IndexLink{26}}%
+\IndexCell{21}{\IndexLink{28}、\IndexLink{29}}%
+\IndexCell{22}{\IndexLink{32}}}
+
+\textbf{甲2}
+
+\IndexRow{\IndexCell{1}{\IndexLink{01}}%
+\IndexCell{2}{\IndexLink{03}}%
+\IndexCell{3}{\IndexLink{04}、\IndexLink{26}}%
+\IndexCell{4}{\IndexLink{03}}%
+\IndexCell{5}{\IndexLink{03}}%
+\IndexCell{6}{\IndexLink{16}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{14}}%
+\IndexCell{8}{\IndexLink{15}}%
+\IndexCell{9}{\IndexLink{13}、\IndexLink{25}}%
+\IndexCell{10}{\IndexLink{15}}%
+\IndexCell{11}{\IndexLink{11}}%
+\IndexCell{12}{\IndexLink{04}}}
+
+\IndexRow{\IndexCell{13}{\IndexLink{07}、\IndexLink{09}}%
+\IndexCell{14}{\IndexLink{18}}%
+\IndexCell{15}{\IndexLink{21}}%
+\IndexCell{16}{\IndexLink{16}}%
+\IndexCell{17}{\IndexLink{11}}%
+\IndexCell{18}{\IndexLink{17}、\IndexLink{20}、\IndexLink{22}}}
+
+\IndexRow{\IndexCell{19}{\IndexLink{16}}%
+\IndexCell{20}{\IndexLink{26}、\IndexLink{27}、\IndexLink{31}}%
+\IndexCell{21}{\IndexLink{30}}%
+\IndexCell{22}{\IndexLink{10}、\IndexLink{12}、\IndexLink{35}}}
+
+\textbf{甲3}
+
+\IndexRow{\IndexCell{1}{\IndexLink{17}}%
+\IndexCell{2}{\IndexLink{06}}%
+\IndexCell{3}{\IndexLink{07}}%
+\IndexCell{4}{\IndexLink{04}}%
+\IndexCell{5}{\IndexLink{03}}%
+\IndexCell{6}{\IndexLink{14}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{15}}%
+\IndexCell{8}{\IndexLink{06}、\IndexLink{25}}%
+\IndexCell{9}{\IndexLink{15}、\IndexLink{25}}%
+\IndexCell{10}{\IndexLink{34}}%
+\IndexCell{11}{\IndexLink{06}、\IndexLink{09}}%
+\IndexCell{12}{\IndexLink{11}}}
+
+\IndexRow{\IndexCell{13}{\IndexLink{10}}%
+\IndexCell{14}{\IndexLink{15}、\IndexLink{16}}%
+\IndexCell{15}{\IndexLink{02}}%
+\IndexCell{16}{\IndexLink{23}}%
+\IndexCell{17}{\IndexLink{01}、\IndexLink{21}}%
+\IndexCell{18}{\IndexLink{12}}}
+
+\IndexRow{\IndexCell{19}{\IndexLink{16}、\IndexLink{19}}%
+\IndexCell{20}{\IndexLink{26}、\IndexLink{28}}%
+\IndexCell{21}{\IndexLink{12}、\IndexLink{34}、\IndexLink{35}}%
+\IndexCell{22}{\IndexLink{27}、\IndexLink{31}、\IndexLink{32}}}
+
+\clearpage
+
+\pdfbookmark[1]{27302 第四、第五卷}{index.2}
+
+\IndexHeading{27302 第四、第五卷}
+
+\par\fontsize{11.5}{15}\selectfont\setlength{\parskip}{2bp}
+
+\textbf{甲4}
+
+\IndexRow{\IndexCell{1}{\IndexLink{09}}%
+\IndexCell{2}{\IndexLink{07}}%
+\IndexCell{3}{\IndexLink{07}}%
+\IndexCell{4}{\IndexLink{03}}%
+\IndexCell{5}{\IndexLink{03}}%
+\IndexCell{6}{\IndexLink{01}、\IndexLink{25}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{19}}%
+\IndexCell{8}{\IndexLink{14}}%
+\IndexCell{9}{\IndexLink{27}、\IndexLink{28}}%
+\IndexCell{10}{\IndexLink{28}、\IndexLink{34}}%
+\IndexCell{11}{\IndexLink{07}}%
+\IndexCell{12}{\IndexLink{09}}}
+
+\IndexRow{\IndexCell{13}{\IndexLink{07}、\IndexLink{08}}%
+\IndexCell{14}{\IndexLink{18}}%
+\IndexCell{15}{\IndexLink{14}、\IndexLink{23}}%
+\IndexCell{16}{\IndexLink{02}}%
+\IndexCell{17}{\IndexLink{06}、\IndexLink{09}、\IndexLink{10}}%
+\IndexCell{18}{\IndexLink{24}}}
+
+\IndexRow{\IndexCell{19}{\IndexLink{02}、\IndexLink{13}、\IndexLink{23}}%
+\IndexCell{20}{\IndexLink{12}、\IndexLink{26}、\IndexLink{35}}%
+\IndexCell{21}{\IndexLink{28}、\IndexLink{30}}%
+\IndexCell{22}{\IndexLink{33}}}
+
+\textbf{甲5}
+
+\IndexRow{\IndexCell{1}{\IndexLink{01}、\IndexLink{06}、\IndexLink{09}}%
+\IndexCell{2}{\IndexLink{05}}%
+\IndexCell{3}{\IndexLink{07}}%
+\IndexCell{4}{\IndexLink{03}}%
+\IndexCell{5}{\IndexLink{14}}%
+\IndexCell{6}{\IndexLink{19}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{04}、\IndexLink{16}}%
+\IndexCell{8}{\IndexLink{13}、\IndexLink{25}}%
+\IndexCell{9}{\IndexLink{35}}%
+\IndexCell{10}{\IndexLink{28}、\IndexLink{34}}%
+\IndexCell{11}{\IndexLink{08}、\IndexLink{09}、\IndexLink{29}、\IndexLink{31}}%
+\IndexCell{12}{\IndexLink{07}、\IndexLink{13}}}
+
+\IndexRow{\IndexCell{13}{\IndexLink{07}}%
+\IndexCell{14}{\IndexLink{07}}%
+\IndexCell{15}{\IndexLink{24}}%
+\IndexCell{16}{\IndexLink{14}、\IndexLink{22}}%
+\IndexCell{17}{\IndexLink{01}、\IndexLink{02}、\IndexLink{11}}%
+\IndexCell{18}{\IndexLink{11}、\IndexLink{34}}}
+
+\IndexRow{\IndexCell{19}{\IndexLink{34}}%
+\IndexCell{20}{\IndexLink{10}、\IndexLink{13}}%
+\IndexCell{21}{\IndexLink{23}}%
+\IndexCell{22}{\IndexLink{31}、\IndexLink{33}}}
+
+\clearpage
+
+\pdfbookmark[1]{中值定理阶段三卷}{index.3}
+
+\IndexHeading{中值定理阶段三卷}
+
+\par\fontsize{11.5}{15}\selectfont\setlength{\parskip}{2bp}
+
+\textbf{乙1}
+
+\IndexRow{\IndexCell{1}{\IndexLink{07}、\IndexLink{29}}%
+\IndexCell{2}{\IndexLink{04}}%
+\IndexCell{3}{\IndexLink{15}}%
+\IndexCell{4}{\IndexLink{21}}%
+\IndexCell{5}{\IndexLink{13}}%
+\IndexCell{6}{\IndexLink{19}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{22}}%
+\IndexCell{8}{\IndexLink{14}}%
+\IndexCell{9}{\IndexLink{07}、\IndexLink{08}、\IndexLink{29}}%
+\IndexCell{10}{\IndexLink{15}、\IndexLink{16}、\IndexLink{22}}%
+\IndexCell{11}{\IndexLink{31}}%
+\IndexCell{12}{\IndexLink{31}、\IndexLink{33}}}
+
+\textbf{乙2}
+
+\IndexRow{\IndexCell{1}{\IndexLink{13}}%
+\IndexCell{2}{\IndexLink{05}}%
+\IndexCell{3}{\IndexLink{25}}%
+\IndexCell{4}{\IndexLink{07}、\IndexLink{09}}%
+\IndexCell{5}{\IndexLink{07}、\IndexLink{08}}%
+\IndexCell{6}{\IndexLink{08}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{23}}%
+\IndexCell{8}{\IndexLink{15}}%
+\IndexCell{9}{\IndexLink{07}、\IndexLink{29}}%
+\IndexCell{10}{\IndexLink{13}}%
+\IndexCell{11}{\IndexLink{16}、\IndexLink{29}}%
+\IndexCell{12}{\IndexLink{31}、\IndexLink{33}}}
+
+\textbf{乙3}
+
+\IndexRow{\IndexCell{1}{\IndexLink{14}}%
+\IndexCell{2}{\IndexLink{15}}%
+\IndexCell{3}{\IndexLink{07}、\IndexLink{29}}%
+\IndexCell{4}{\IndexLink{06}、\IndexLink{16}、\IndexLink{25}}%
+\IndexCell{5}{\IndexLink{08}}%
+\IndexCell{6}{\IndexLink{07}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{20}}%
+\IndexCell{8}{\IndexLink{10}}%
+\IndexCell{9}{\IndexLink{13}}%
+\IndexCell{10}{\IndexLink{02}}%
+\IndexCell{11}{\IndexLink{31}、\IndexLink{33}}%
+\IndexCell{12}{\IndexLink{12}、\IndexLink{35}}}
+
+\clearpage
+
+\pdfbookmark[1]{27302 补充练习第 1 至 39 题}{index.4}
+
+\IndexHeading{27302 补充练习第 1 至 39 题}
+
+\par\fontsize{11.5}{15}\selectfont\setlength{\parskip}{2bp}
+
+\textbf{补}
+
+\IndexRow{\IndexCell{1}{\IndexLink{08}}%
+\IndexCell{2}{\IndexLink{06}、\IndexLink{10}}%
+\IndexCell{3}{\IndexLink{12}、\IndexLink{26}}%
+\IndexCell{4}{\IndexLink{03}}%
+\IndexCell{5}{\IndexLink{03}}%
+\IndexCell{6}{\IndexLink{06}}}
+
+\IndexRow{\IndexCell{7}{\IndexLink{03}}%
+\IndexCell{8}{\IndexLink{05}}%
+\IndexCell{9}{\IndexLink{05}}%
+\IndexCell{10}{\IndexLink{04}、\IndexLink{13}、\IndexLink{25}}%
+\IndexCell{11}{\IndexLink{15}}%
+\IndexCell{12}{\IndexLink{13}、\IndexLink{14}、\IndexLink{15}}}
+
+\IndexRow{\IndexCell{13}{\IndexLink{28}、\IndexLink{34}}%
+\IndexCell{14}{\IndexLink{16}、\IndexLink{32}}%
+\IndexCell{15}{\IndexLink{26}}%
+\IndexCell{16}{\IndexLink{06}、\IndexLink{09}}%
+\IndexCell{17}{\IndexLink{09}}%
+\IndexCell{18}{\IndexLink{09}、\IndexLink{28}}}
+
+\IndexRow{\IndexCell{19}{\IndexLink{12}}%
+\IndexCell{20}{\IndexLink{04}、\IndexLink{16}}%
+\IndexCell{21}{\IndexLink{04}、\IndexLink{10}、\IndexLink{16}、\IndexLink{25}}%
+\IndexCell{22}{\IndexLink{01}}%
+\IndexCell{23}{\IndexLink{07}}%
+\IndexCell{24}{\IndexLink{07}}}
+
+\IndexRow{\IndexCell{25}{\IndexLink{08}}%
+\IndexCell{26}{\IndexLink{09}}%
+\IndexCell{27}{\IndexLink{20}}%
+\IndexCell{28}{\IndexLink{08}、\IndexLink{14}}%
+\IndexCell{29}{\IndexLink{04}、\IndexLink{16}}%
+\IndexCell{30}{\IndexLink{07}、\IndexLink{10}、\IndexLink{13}}}
+
+\IndexRow{\IndexCell{31}{\IndexLink{09}、\IndexLink{10}、\IndexLink{23}}%
+\IndexCell{32}{\IndexLink{17}}%
+\IndexCell{33}{\IndexLink{17}、\IndexLink{20}}%
+\IndexCell{34}{\IndexLink{10}、\IndexLink{17}}%
+\IndexCell{35}{\IndexLink{17}、\IndexLink{20}}%
+\IndexCell{36}{\IndexLink{14}、\IndexLink{20}}}
+
+\IndexRow{\IndexCell{37}{\IndexLink{19}}%
+\IndexCell{38}{\IndexLink{20}、\IndexLink{23}}%
+\IndexCell{39}{\IndexLink{23}}}
+
+\clearpage
+
+\pdfbookmark[1]{27302 补充练习第 40 至 76 题}{index.5}
+
+\IndexHeading{27302 补充练习第 40 至 76 题}
+
+\par\fontsize{11.5}{15}\selectfont\setlength{\parskip}{2bp}
+
+\textbf{补}
+
+\IndexRow{\IndexCell{40}{\IndexLink{14}、\IndexLink{21}}%
+\IndexCell{41}{\IndexLink{08}、\IndexLink{10}}%
+\IndexCell{42}{\IndexLink{11}}%
+\IndexCell{43}{\IndexLink{09}}%
+\IndexCell{44}{\IndexLink{14}}%
+\IndexCell{45}{\IndexLink{02}}}
+
+\IndexRow{\IndexCell{46}{\IndexLink{18}、\IndexLink{19}}%
+\IndexCell{47}{\IndexLink{23}}%
+\IndexCell{48}{\IndexLink{23}}%
+\IndexCell{49}{\IndexLink{18}}%
+\IndexCell{50}{\IndexLink{10}}%
+\IndexCell{51}{\IndexLink{06}}}
+
+\IndexRow{\IndexCell{52}{\IndexLink{11}}%
+\IndexCell{53}{\IndexLink{08}、\IndexLink{11}}%
+\IndexCell{54}{\IndexLink{13}}%
+\IndexCell{55}{\IndexLink{11}、\IndexLink{12}}%
+\IndexCell{56}{\IndexLink{12}、\IndexLink{35}}%
+\IndexCell{57}{\IndexLink{26}、\IndexLink{27}}}
+
+\IndexRow{\IndexCell{58}{\IndexLink{12}、\IndexLink{35}}%
+\IndexCell{59}{\IndexLink{02}}%
+\IndexCell{60}{\IndexLink{07}}%
+\IndexCell{61}{\IndexLink{28}}%
+\IndexCell{62}{\IndexLink{28}}%
+\IndexCell{63}{\IndexLink{29}}}
+
+\IndexRow{\IndexCell{64}{\IndexLink{34}}%
+\IndexCell{65}{\IndexLink{34}}%
+\IndexCell{66}{\IndexLink{27}、\IndexLink{30}、\IndexLink{32}}%
+\IndexCell{67}{\IndexLink{01}、\IndexLink{34}}%
+\IndexCell{68}{\IndexLink{19}}%
+\IndexCell{69}{\IndexLink{23}}}
+
+\IndexRow{\IndexCell{70}{\IndexLink{34}}%
+\IndexCell{71}{\IndexLink{30}}%
+\IndexCell{72}{\IndexLink{07}、\IndexLink{08}}%
+\IndexCell{73}{\IndexLink{05}}%
+\IndexCell{74}{\IndexLink{15}、\IndexLink{16}、\IndexLink{17}}%
+\IndexCell{75}{\IndexLink{23}}}
+
+\IndexRow{\IndexCell{76}{\IndexLink{21}}}
+\end{document}
