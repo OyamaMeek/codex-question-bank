@@ -856,6 +856,6 @@
   - `references/数学分析期中1115题目出处.md`，按 `references/` 规则保存在本地。
   - `docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交。
+- **Git 提交**：`06a63639100a76e311c28956e0e7470d1f712e23 docs: record midterm question source research`。
 
 ---
