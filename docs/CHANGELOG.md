@@ -13,7 +13,7 @@
   - `output/高数模拟卷解题手册/iPad/高数模拟卷解题手册.pdf`
   - `README.md`、`memory/` 下的计划、进度、验收和注意事项
 
-- **Git 提交**　待提交
+- **Git 提交**　`eda896e docs: add calculus mock-exam solution handbook`，已推送至 `origin/main`。
 
 ---
 
