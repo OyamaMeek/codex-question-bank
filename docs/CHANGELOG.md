@@ -873,6 +873,6 @@
   - `references/线代/期中/线性代数期中1122题目出处.md`，按 `references/` 规则保存在本地。
   - `docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交。
+- **Git 提交**：`796c10810a441c714a399abd31e2cef98a66affe docs: record linear algebra midterm source research`。
 
 ---
