@@ -1,6 +1,6 @@
 # 工具
 
-工科数分复习卷用数学二逐年 Markdown 核对题源，复用分节真题集的 LaTeX 题面与解析，用 KaTeX、Tectonic 和 PyMuPDF 检查。使用 PDF 技能，按项目要求只做非视觉检查。
+工科数分复习卷用数学二逐年 Markdown 核对题源，复用分节真题集的 LaTeX 题面与解析。使用 frontend-design 与 PDF 技能，采用 KaTeX、Tectonic 和 PyMuPDF 验证公式、分页及页眉文字与线条的距离。
 
 同济高数同步测试卷由单一代理处理，复用 FFmpeg 解码 HEIC、本机 RapidOCR 文字候选、原图逐题核对、KaTeX 公式检查、Tectonic 双版编译及 PyMuPDF 分页与几何验证。使用 PDF 技能。
 

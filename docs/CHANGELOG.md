@@ -948,3 +948,20 @@
 - **Git 提交**：`be2b40ac90abe640ab4ff2022cae951bdbdfff97 feat: assemble six engineering analysis papers from 302 past exams`。
 
 ---
+
+## [2026-12-16 21:03] 工科数分六卷混排及页眉修正
+
+- **需求/问题描述**：
+  > 修复页眉分隔线与文字重叠，按标准试卷的题型组织六套综合卷，混排不同考点。
+
+- **实际实现的功能与改动**：
+  - 将 108 道题按题型跨卷重排，更新卷末复查题号和所有题解跳转。卷名和书签不含专题提示，页眉改用留白分隔。
+  - 先用 PDF 坐标复现压线，再检查两版共 432 页。页眉与文字无压线，距下一行至少 13.2 bp。每卷覆盖 9–13 个教材小节，按原卷号核对 108 道题面与解析。539 个数学表达式、21 项数值复算、23 项仓库测试及分页和导航检查通过。未另行截图。
+
+- **涉及文件**：
+  - `output/工科数分302真题复习卷/` 下六份 Markdown 及 A4、iPad 两份 PDF。
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`、`docs/CHANGELOG.md`。
+
+- **Git 提交**：待提交。
+
+---
