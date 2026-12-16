@@ -962,6 +962,6 @@
   - `output/工科数分302真题复习卷/` 下六份 Markdown 及 A4、iPad 两份 PDF。
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交。
+- **Git 提交**：`36f90e9fc5228f8a54fdb6dbda524bdfe1b1b1d2 fix: mix topics across all six exams and separate page headers`。
 
 ---
