@@ -928,6 +928,6 @@
   - `references/同济线代/261216/` 下的 6 份 Markdown、补图及题图仅保存在本地。
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`f6cf4bbc4ed8f04769f8004e22b2d964b9ba9bca docs: record review of 189 Tongji linear algebra questions`。
 
 ---
