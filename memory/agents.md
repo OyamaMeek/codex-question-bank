@@ -1,5 +1,7 @@
 # 工具
 
+同济线代 261216 合卷使用 PDF 技能、markdown-it-py、ctex、Tectonic 和 PyMuPDF，题面取自已校对的本地 Markdown。
+
 线性代数 302 真题复习卷使用逐年题面、配套解析和前两章已校对题面核对来源。使用 PDF 技能、ctex、Tectonic、SymPy 和 PyMuPDF 编写和验证双版试卷。
 
 同济高数 261212 使用 PDF 技能、markdown-it-py、Tectonic、ctex、KaTeX、mpmath 和 PyMuPDF 转换及检查试卷，交付保存在本地题源目录。
