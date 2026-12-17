@@ -979,6 +979,6 @@
   - 本地 `references/数学/高数/261212/` 下的 `高数261212.tex`、`A4/高数261212.pdf`、`iPad/高数261212.pdf`，按项目规则不纳入 Git。
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`57eefb8f7e2f5ff247e20214a45d8623975165bb docs: record conversion of Tongji calculus 261212 exams`。
 
 ---
