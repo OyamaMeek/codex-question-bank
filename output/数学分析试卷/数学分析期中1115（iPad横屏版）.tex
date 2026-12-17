@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 题源：references/数学分析期中1115.pdf；逐题对照同名 Markdown。
+% 题源：references/数学/工科数分/数学分析期中1115.pdf
 \documentclass[UTF8,zihao=-4,fontset=fandol]{ctexart}
 \ifdefined\QuestionBankAfour
   \usepackage[a4paper,margin=17mm]{geometry}
@@ -11,6 +11,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5bp}
 \setlength{\headheight}{15bp}
+\setlength{\footskip}{20bp}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
@@ -21,14 +22,22 @@
 \newcommand{\dd}{\mathop{}\!\mathrm{d}}
 \newcommand{\blank}{\underline{\hspace{5em}}}
 \newcommand{\choiceblank}{（\hspace{2em}）}
-\newcommand{\Choices}[4]{\par A.~#1\par B.~#2\par C.~#3\par D.~#4\par}
-\newcommand{\Question}[4]{%
+\newcommand{\Choices}[4]{%
+  \par\medskip
+  \makebox[.5\linewidth][l]{A.~#1}B.~#2\par\medskip
+  \makebox[.5\linewidth][l]{C.~#3}D.~#4\par
+}
+\newcommand{\Question}[5]{%
   \clearpage
   \def\CurrentNumber{#1}%
   \pdfbookmark[1]{第 #1 题}{q#1}%
   {\small #2 · 第 #3 小题\hfill #4 分}\par\medskip
-  {\Large\bfseries 第 #1 题}\par\medskip
-  \fontsize{14}{22}\selectfont
+  {\Large\bfseries 第 #1 题}\quad{\small\textcolor{gray}{数学分析期中1115\enspace #5}}\par\medskip
+  \ifdefined\QuestionBankAfour
+    \fontsize{14}{22}\selectfont
+  \else
+    \fontsize{16}{25}\selectfont
+  \fi
 }
 \newcommand{\Solution}{%
   \clearpage
@@ -60,9 +69,9 @@
 \bigskip
 前两部分按实际题型命名，原卷将两部分标题互换。第 4 题的正弦和第 18 题 B 项的对数按题意补入自变量 $x$，原字样见对应解析。
 
-每道题独占一页，下方留作演算。下一页开始本题解析。
+每道题独占一页，下方留作演算。翻页查看解析。星号越多，难度越高。
 
-\Question{1}{一、填空题}{1}{2}
+\Question{1}{一、填空题}{1}{2}{*}
 $\lim\limits_{n\to\infty}\sqrt{n}\bigl(\sqrt{n+3}-\sqrt{n}\bigr)=\blank$。
 
 \Solution
@@ -77,7 +86,7 @@ $\lim\limits_{n\to\infty}\sqrt{n}\bigl(\sqrt{n+3}-\sqrt{n}\bigr)=\blank$。
 因为 $\frac{3}{n}\to0$，而平方根在 $1$ 处连续，最后的分母趋于 $2$。
 \Verify 填 $\boxed{\frac32}$。任意有限的正整数 $n$ 都使分母大于 $2$，所以原式为正且小于这个极限。
 
-\Question{2}{一、填空题}{2}{2}
+\Question{2}{一、填空题}{2}{2}{**}
 $\lim\limits_{n\to\infty}\left(\frac{n+2}{n+3}\right)^{4n}=\blank$。
 
 \Solution
@@ -92,7 +101,7 @@ $\lim\limits_{n\to\infty}\left(\frac{n+2}{n+3}\right)^{4n}=\blank$。
 对数极限来自 $\ln(1+u)$ 在 $u=0$ 处的导数。用指数函数的连续性，将对数的极限还原为原幂的极限。
 \Verify 填 $\boxed{e^{-4}}$。底数在 $0$ 和 $1$ 之间，指数为正，结果也应在 $0$ 和 $1$ 之间。
 
-\Question{3}{一、填空题}{3}{2}
+\Question{3}{一、填空题}{3}{2}{*}
 $\lim\limits_{x\to0}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}=\blank$。
 
 \Solution
@@ -107,7 +116,7 @@ $\lim\limits_{x\to0}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}=\blank$。
 右端的分母趋于 $2$，因此可以直接求商的极限。
 \Verify 填 $\boxed{1}$。把 $x$ 换成 $-x$ 时，原式分子和分母都变号，商保持相同，左右两侧的计算一致。
 
-\Question{4}{一、填空题}{4}{2}
+\Question{4}{一、填空题}{4}{2}{**}
 $\lim\limits_{x\to0}(1+3x)^{\frac{1}{\sin x}}=\blank$。
 
 \Solution
@@ -123,7 +132,7 @@ $\lim\limits_{x\to0}(1+3x)^{\frac{1}{\sin x}}=\blank$。
 指数函数连续，因此可将对数极限还原。
 \Verify 补字后的答案为 $\boxed{e^3}$。在零点附近，$\ln(1+3x)$ 和 $\sin x$ 同号，所以对数为正，这与所得极限一致。
 
-\Question{5}{一、填空题}{5}{2}
+\Question{5}{一、填空题}{5}{2}{***}
 $\lim\limits_{x\to0}\frac{\tan x-\sin x}{\ln(1+x^3)}=\blank$。
 
 \Solution
@@ -145,7 +154,7 @@ $\lim\limits_{x\to0}\frac{\tan x-\sin x}{\ln(1+x^3)}=\blank$。
 最后一个因子趋于 $1$，因为 $\ln(1+u)$ 在 $u=0$ 处的导数为 $1$。
 \Verify 填 $\boxed{\frac12}$。分子和分母在零点附近的首项分别为 $\frac12x^3$ 和 $x^3$，与比值一致。
 
-\Question{6}{一、填空题}{6}{2}
+\Question{6}{一、填空题}{6}{2}{*}
 设
 \[
 f(x)=
@@ -166,7 +175,7 @@ a+x^2, & x>0.
 右段中 $x^2\to0$，故 $\lim\limits_{x\to0^+}f(x)=a$。要求右极限也等于 $f(0)$，得到 $a=1$。
 \Verify 填 $\boxed{1}$。代入后左极限、右极限和函数值都等于 $1$，连续性成立。
 
-\Question{7}{一、填空题}{7}{2}
+\Question{7}{一、填空题}{7}{2}{*}
 设 $y=\ln\sin x$，则 $y'=\blank$。
 
 \Solution
@@ -178,7 +187,7 @@ y'=\frac{1}{\sin x}\cos x=\frac{\cos x}{\sin x}=\cot x.
 \]
 \Verify 填 $\boxed{\cot x}$。在 $x=\frac{\pi}{2}$ 处，$\sin x$ 取局部最大值，所得导数为 $0$，与该点的切线水平一致。
 
-\Question{8}{一、填空题}{8}{2}
+\Question{8}{一、填空题}{8}{2}{**}
 设 $y=y(x)$ 由方程 $xy=e^{x+y}$ 确定，则 $\frac{dy}{dx}=\blank$。
 
 \Solution
@@ -193,7 +202,7 @@ y+xy'=e^{x+y}(1+y'),
 在实数解上有 $x\ne0$，且 $x-e^{x+y}=x(1-y)$。若 $y=1$，原式要求 $x=e^{x+1}>0$；但 $x>0$ 时 $e^{x+1}>1+x>x$，所以这种情况不可能。由于方程左移后对 $y$ 的偏导数 $x-e^{x+y}$ 非零，隐函数定理保证局部可导，也可以除以这个系数。
 \Verify 填 $\boxed{\frac{e^{x+y}-y}{x-e^{x+y}}}$。用 $e^{x+y}=xy$ 也可写成 $\frac{y(x-1)}{x(1-y)}$，乘回分母会恢复求导后的方程。
 
-\Question{9}{一、填空题}{9}{2}
+\Question{9}{一、填空题}{9}{2}{***}
 设
 \[
 \begin{cases}
@@ -215,7 +224,7 @@ y=t^3,
 \]
 \Verify 填 $\boxed{\frac{3}{16t}\quad(t\ne0)}$。在 $t>0$ 的分支，$x$ 随 $t$ 增大，一阶导数也增大，因此二阶导数为正。$t=0$ 处参数求导的分母为零，且两支的二阶导数趋于不同符号的无穷。
 
-\Question{10}{一、填空题}{10}{2}
+\Question{10}{一、填空题}{10}{2}{***}
 设 $f(x)=\frac{1}{x^2-x}$，则 $f^{(n)}(x)=\blank$。
 
 \Solution
@@ -233,7 +242,7 @@ f(x)=\frac{1}{x-1}-\frac{1}{x}.
 该式在 $n=0$ 时给出原函数。再求一次导时乘上 $-(n+1)$，分母的幂增一，因此对一般 $n$ 也成立。
 \Verify 填 $\boxed{(-1)^n n!\left(\frac{1}{(x-1)^{n+1}}-\frac{1}{x^{n+1}}\right)}$。令 $n=1$，通分得 $\frac{1-2x}{(x^2-x)^2}$，与直接求导相同。
 
-\Question{11}{二、选择题}{1}{2}
+\Question{11}{二、选择题}{1}{2}{*}
 数列 $\{a_n\}$ 收敛于 $A$ 是数列 $\{a_n\}$ 有界的\choiceblank。
 
 \Choices{充分必要条件}{充分条件}{必要条件}{无关条件}
@@ -246,7 +255,7 @@ f(x)=\frac{1}{x-1}-\frac{1}{x}.
 取 $a_n=(-1)^n$。每项绝对值均为 $1$，但奇数项与偶数项分别恒为 $-1$ 和 $1$，所以该数列不收敛。
 \Verify 选 \textbf{B}。收敛于 $A$ 足以保证有界，反向有明确反例，因此排除 A 和 C。
 
-\Question{12}{二、选择题}{2}{2}
+\Question{12}{二、选择题}{2}{2}{**}
 当 $x\to0$ 时，$1-\cos 2x$ 是 $x^2$ 的\choiceblank。
 
 \Choices{等价无穷小}{同阶但不等价无穷小}{高阶无穷小}{低阶无穷小}
@@ -263,7 +272,7 @@ f(x)=\frac{1}{x-1}-\frac{1}{x}.
 比值有有限且非零的极限，所以两者同阶。等价还要求比值趋于 $1$，这里得到的是 $2$。
 \Verify 选 \textbf{B}。按等价无穷小的定义，$1-\cos 2x$ 与 $2x^2$ 等价，恰好解释了比值中的系数 $2$。
 
-\Question{13}{二、选择题}{3}{2}
+\Question{13}{二、选择题}{3}{2}{***}
 $\lim\limits_{x\to\frac{\pi}{2}}(\sin x)^{\frac{2}{\cos x}}=$\choiceblank。
 
 \Choices{$e$}{$e^{-2}$}{$e^2$}{$1$}
@@ -280,7 +289,7 @@ $\lim\limits_{x\to\frac{\pi}{2}}(\sin x)^{\frac{2}{\cos x}}=$\choiceblank。
 这里的对数比值趋于 $1$。再用指数函数在 $0$ 处的连续性，原幂趋于 $e^0=1$。
 \Verify 选 \textbf{D}。对数的极限用的是任意趋于零的非零 $u$，所以 $\cos x$ 从两侧趋零都得到同一结果。
 
-\Question{14}{二、选择题}{4}{2}
+\Question{14}{二、选择题}{4}{2}{*}
 $\lim\limits_{x\to\infty}\left(\frac{1+x^2+x^3}{x+x^2+2x^3}\right)=$\choiceblank。
 
 \Choices{$1$}{$\frac{1}{2}$}{$0$}{$\infty$}
@@ -297,7 +306,7 @@ $\lim\limits_{x\to\infty}\left(\frac{1+x^2+x^3}{x+x^2+2x^3}\right)=$\choiceblank
 分母的极限是 $2\ne0$，满足商的极限法则。
 \Verify 选 \textbf{B}。两个最高次项的系数分别为 $1$ 和 $2$，与计算结果吻合。
 
-\Question{15}{二、选择题}{5}{2}
+\Question{15}{二、选择题}{5}{2}{**}
 函数 $f(x)=x\sin\frac{1}{x}$ 在 $x=0$ 处\choiceblank。
 
 \Choices{连续}{可去间断}{跳跃间断}{第二类间断}
@@ -312,7 +321,7 @@ $\lim\limits_{x\to\infty}\left(\frac{1+x^2+x^3}{x+x^2+2x^3}\right)=$\choiceblank
 两端当 $x\to0$ 时都趋于 $0$，所以 $f(x)$ 的两侧极限都等于 $0$。原函数只缺零点处的函数值。
 \Verify 选 \textbf{B}。令 $f(0)=0$ 后，新定义的值等于两侧极限，函数就在 $0$ 处连续。
 
-\Question{16}{二、选择题}{6}{2}
+\Question{16}{二、选择题}{6}{2}{**}
 设
 \[
 f(x)=
@@ -338,7 +347,7 @@ f(x)=
 于是 $a=2$ 且 $-\frac{2}{b}=2$，解得 $b=-1$。
 \Verify 选 \textbf{A}。代回后右极限为 $2$，左极限也为 $2$，和函数值一致。
 
-\Question{17}{二、选择题}{7}{2}
+\Question{17}{二、选择题}{7}{2}{*}
 设 $y=\arctan e^x$，则 $y'=$\choiceblank。
 
 \Choices{$\frac{e^x}{1+e^{2x}}$}{$\frac{1}{1+e^{2x}}$}{$\frac{e^x}{1+e^x}$}{$\frac{2e^x}{1+e^{2x}}$}
@@ -352,7 +361,7 @@ y'=\frac{1}{1+(e^x)^2}\,e^x=\frac{e^x}{1+e^{2x}}.
 \]
 \Verify 选 \textbf{A}。等价形式 $\frac{1}{e^{-x}+e^x}$ 在所有实数上为正，与两层函数都递增一致。
 
-\Question{18}{二、选择题}{8}{2}
+\Question{18}{二、选择题}{8}{2}{*}
 设 $f$ 可导，$y=f(\ln x)$，则 $y'=$\choiceblank。
 
 \Choices{$f'(\ln x)$}{$\frac{f'(\ln x)}{x}$}{$xf'(\ln x)$}{$\frac{f'(\ln x)}{\ln x}$}
@@ -367,7 +376,7 @@ y'=f'(u)\frac{\dd u}{\dd x}=f'(\ln x)\cdot\frac1x.
 代入 $\ln x$ 只完成外层求导，乘上 $\frac1x$ 才得到对原变量 $x$ 的导数。
 \Verify 补字后选 \textbf{B}。例如取 $f(u)=u$，公式给出 $y'=\frac1x$，正是 $\ln x$ 的导数。
 
-\Question{19}{二、选择题}{9}{2}
+\Question{19}{二、选择题}{9}{2}{***}
 当 $x\to0$ 时，变量 $\frac{1}{x^2}\sin\frac{1}{x}$ 是\choiceblank。
 
 \Choices{无穷小}{无穷大}{有界但非无穷小}{无界但非无穷大}
@@ -378,7 +387,7 @@ y'=f'(u)\frac{\dd u}{\dd x}=f'(\ln x)\cdot\frac1x.
 \Derive 令 $x_n=\frac{1}{2\pi n}$ 与 $z_n=\frac{1}{2\pi n+\frac{\pi}{2}}$。二者都趋于 $0$。在 $x_n$ 处，正弦等于 $0$，整个表达式等于 $0$；在 $z_n$ 处，正弦等于 $1$，整个表达式等于 $\bigl(2\pi n+\frac{\pi}{2}\bigr)^2$，趋于 $+\infty$。
 \Verify 选 \textbf{D}。第二列证明每个零点邻域内均无界，第一列说明绝对值无法随着 $x\to0$ 始终增大到任意给定的界。
 
-\Question{20}{二、选择题}{10}{2}
+\Question{20}{二、选择题}{10}{2}{***}
 当 $x\to0$ 时，$\sqrt{1+\tan x}-\sqrt{1+\sin x}$ 与 $cx^3$ 等价，则 $c=$\choiceblank。
 
 \Choices{$\frac{1}{4}$}{$\frac{1}{2}$}{$1$}{$\frac{1}{8}$}
@@ -400,7 +409,7 @@ y'=f'(u)\frac{\dd u}{\dd x}=f'(\ln x)\cdot\frac1x.
 利用 $\frac{\sin x}{x}\to1$ 和 $1-\cos x=2\sin^2\bigl(\frac{x}{2}\bigr)$，前两个因子分别趋于 $1$ 和 $\frac12$，后两个因子分别趋于 $1$ 和 $\frac12$。
 \Verify 选 \textbf{A}，即 $c=\frac14$。将原差除以 $\frac14x^3$，比值趋于 $1$，满足等价的定义。
 
-\Question{21}{三、判断题}{1}{1}
+\Question{21}{三、判断题}{1}{1}{**}
 若 $\lim\limits_{n\to\infty}a_n=A$，则 $\lim\limits_{n\to\infty}|a_n|=|A|$；反之亦然。\choiceblank
 
 \Solution
@@ -409,7 +418,7 @@ y'=f'(u)\frac{\dd u}{\dd x}=f'(\ln x)\cdot\frac1x.
 \Derive 若 $a_n\to A$，则 $0\le\bigl||a_n|-|A|\bigr|\le|a_n-A|\to0$，故 $|a_n|\to|A|$。反过来，取 $A=1$、$a_n=(-1)^n$，则 $|a_n|=1=|A|$，但奇数项为 $-1$、偶数项为 $1$，两个子列的极限不同，$a_n$ 不收敛。
 \Verify 判 \textbf{错}。反例满足反向推理的前提，却得不出 $a_n\to A$，所以整句错误。
 
-\Question{22}{三、判断题}{2}{1}
+\Question{22}{三、判断题}{2}{1}{***}
 无穷多个无穷小量之和仍是无穷小量。\choiceblank
 
 \Solution
@@ -422,7 +431,7 @@ y'=f'(u)\frac{\dd u}{\dd x}=f'(\ln x)\cdot\frac1x.
 这个和在 $x\to0$ 时仍为 $1$。
 \Verify 判 \textbf{错}。固定前 $N$ 项的和是 $1-(1-x^2)^N$，趋于零。取无穷多项时，上面的和给出另一个结果。
 
-\Question{23}{三、判断题}{3}{1}
+\Question{23}{三、判断题}{3}{1}{*}
 若函数 $f$ 在 $x_0$ 处连续，则 $|f|$ 在 $x_0$ 处也连续。\choiceblank
 
 \Solution
@@ -435,7 +444,7 @@ y'=f'(u)\frac{\dd u}{\dd x}=f'(\ln x)\cdot\frac1x.
 当 $x\to x_0$ 时，右边由已知连续性趋于零，故左边的误差也趋于零。
 \Verify 判 \textbf{对}。即使 $f$ 在 $x_0$ 两侧改变符号，这个误差上界也成立。
 
-\Question{24}{三、判断题}{4}{1}
+\Question{24}{三、判断题}{4}{1}{****}
 若函数 $f$ 在 $x_0$ 处可导，则 $f$ 在 $x_0$ 处的某邻域内必连续。\choiceblank
 
 \Solution
@@ -452,7 +461,7 @@ x^2,& x\text{ 为有理数},\\
 $f(0)=0$，对非零 $h$ 有 $\left|\frac{f(h)-f(0)}{h}\right|\le|h|$，故 $f'(0)=0$。任取 $a\ne0$，有理数和无理数都可任意接近 $a$。沿有理数趋于 $a$ 时，函数值趋于 $a^2$；沿无理数趋于 $a$ 时，函数值恒为 $0$。所以 $f$ 在每个 $a\ne0$ 处都不连续。
 \Verify 判 \textbf{错}。任意包含 $0$ 的开区间都有非零点，因此这个例子在 $0$ 可导，却没有题目要求的邻域。
 
-\Question{25}{三、判断题}{5}{1}
+\Question{25}{三、判断题}{5}{1}{*}
 可微的函数必连续。\choiceblank
 
 \Solution
@@ -467,7 +476,7 @@ f(x_0+h)-f(x_0)=Ah+r(h),
 显然 $Ah\to0$。对 $h\ne0$，$r(h)=h\cdot\frac{r(h)}{h}\to0$。两项相加仍趋于零，故 $f(x_0+h)\to f(x_0)$。
 \Verify 判 \textbf{对}。若函数在区间每一点都可微，上述证明可以在区间内逐点应用。
 
-\Question{26}{四、计算题}{1}{5}
+\Question{26}{四、计算题}{1}{5}{**}
 求极限 $\lim\limits_{x\to0}\left(\cot x-\frac{e^{3x}}{\sin x}\right)$。
 
 \Solution
@@ -481,7 +490,7 @@ f(x_0+h)-f(x_0)=Ah+r(h),
 第一个商趋于 $\cos x$ 在 $0$ 处的导数 $0$。第二个商趋于 $e^{3x}$ 在 $0$ 处的导数 $3$。最后一因子由 $\frac{\sin x}{x}\to1$ 得到极限 $1$。
 \Verify 极限为 $\boxed{-3}$。通分后分子的一次项为 $-3x$，分母的一次项为 $x$，也给出相同结果。
 
-\Question{27}{四、计算题}{2}{5}
+\Question{27}{四、计算题}{2}{5}{***}
 求导数 $y=\frac{1}{\sin x\cos x}$ 及 $y=\left(\arccos\frac{1}{x}\right)^2$。
 
 \Solution
@@ -497,7 +506,7 @@ f(x_0+h)-f(x_0)=Ah+r(h),
 \]
 \Verify 第一式用 $\sin x\cos x=\frac12\sin 2x$ 也能得到相同导数。第二式的两个负号分别来自反余弦和倒数，求得的导数为正。
 
-\Question{28}{四、计算题}{3}{5}
+\Question{28}{四、计算题}{3}{5}{**}
 设 $y=f(e^{2x})e^{g(x)}$，其中 $f$、$g$ 均可导，求 $\frac{dy}{dx}$。
 
 \Solution
@@ -516,7 +525,7 @@ v'=e^{g(x)}g'(x).
 \]
 若 $f$ 为常数，第一项消失，退化为常数乘 $e^{g(x)}$ 的导数；若 $g$ 为常数，第二项消失，留下对第一个复合函数的求导。
 
-\Question{29}{四、计算题}{4}{5}
+\Question{29}{四、计算题}{4}{5}{**}
 求下列函数的微分。
 
 （1）$y=\frac{x}{\sqrt{x^2+1}}$；
@@ -539,7 +548,7 @@ y'=(x^2+1)^{-\frac12}-x^2(x^2+1)^{-\frac32}
 \]
 \Verify 第一问在 $x=0$ 处给出 $y'=1$，和差商 $\frac{1}{\sqrt{1+x^2}}$ 在 $0$ 的极限一致。第二问将所得 $\dd y$ 代入 $y\dd x+(x+2y)\dd y$，恰好得到零。
 
-\Question{30}{五、证明题}{1}{10}
+\Question{30}{五、证明题}{1}{10}{*****}
 设函数 $f$ 具有一阶连续导数，$f''(0)$ 存在，且 $f'(0)=0$、$f(0)=0$。令
 \[
 g(x)=

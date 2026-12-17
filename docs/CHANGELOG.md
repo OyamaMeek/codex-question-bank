@@ -1050,3 +1050,21 @@
 - **Git 提交**：`19acfe2de161e22efc58b5ef3da500264acb7b19 docs: record iPad layout for 261216 linear algebra exams`。
 
 ---
+
+## [2026-12-17 14:56] 数学分析 1115 与线性代数 1122 期中卷
+
+- **需求/问题描述**：
+  > 输出两份期中卷的 4:3 横屏 PDF。
+
+- **实际实现的功能与改动**：
+  - 数分卷补充出处、难度并将选项分两栏。线代卷按原题序排版 16 题，配引导式解析。两卷各保留横屏与 A4 两种纸型。
+  - 数分 61 页、线代 33 页。横屏版逐页为 800 × 600 bp。核对 46 道题、52 个选项、题解页序、书签和留白，复算线代计算题。四份编译日志均无缺字或溢出，23 项仓库测试通过。
+
+- **涉及文件**：
+  - `output/数学分析试卷/数学分析期中1115（iPad横屏版）.tex` 及 A4、iPad 成品。
+  - `output/线性代数试卷/线性代数期中1122.tex`、`output/线性代数试卷/线性代数期中1122（A4）.tex` 及 A4、iPad 成品。
+  - `README.md`、`memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
+
+- **Git 提交**：待提交
+
+---

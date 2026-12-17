@@ -1,0 +1,370 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol]{ctexart}
+\ifdefined\QuestionBankAfour
+  \usepackage[a4paper,margin=17mm]{geometry}
+\else
+  \usepackage[paperwidth=800bp,paperheight=600bp,hmargin=48bp,vmargin=40bp]{geometry}
+\fi
+\usepackage{amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5bp}
+\setlength{\headheight}{15bp}
+\setlength{\footskip}{20bp}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\textcolor{gray}{线性代数 H · 2026 年 11 月 22 日期中试卷}}
+\fancyfoot[R]{\footnotesize\thepage}
+\raggedbottom
+\newcommand{\blank}{\underline{\hspace{5em}}}
+\newcommand{\choiceblank}{（\hspace{2em}）}
+\newcommand{\Choices}[4]{\par A.~#1\par B.~#2\par C.~#3\par D.~#4\par}
+\newcommand{\Question}[5]{%
+  \clearpage
+  \def\CurrentNumber{#1}%
+  \pdfbookmark[1]{第 #1 题}{q#1}%
+  {\small #2 · 第 #3 小题\hfill #4 分}\par\medskip
+  {\Large\bfseries 第 #1 题}\quad{\small\textcolor{gray}{线性代数期中1122\enspace #5}}\par\medskip
+  \ifdefined\QuestionBankAfour
+    \fontsize{14}{22}\selectfont
+  \else
+    \fontsize{16}{25}\selectfont
+  \fi
+}
+\newcommand{\Solution}{%
+  \clearpage
+  \fontsize{12}{18}\selectfont
+  {\large\bfseries 第 \CurrentNumber\ 题解析}\par\smallskip
+  \setlength{\abovedisplayskip}{6bp}\setlength{\belowdisplayskip}{6bp}
+}
+\newcommand{\Think}{\par\textbf{先想一想}\quad}
+\newcommand{\Hint}{\par\textbf{提示}\quad}
+\newcommand{\Derive}{\par\textbf{推导}\quad}
+\newcommand{\Answer}{\par\textbf{答案与检查}\quad}
+
+\begin{document}
+\pdfbookmark[0]{线性代数 H 期中试卷}{cover}
+{\Large\bfseries 杭州电子科技大学信息工程学院\par}
+\medskip
+{\Huge\bfseries 线性代数 H 期中试卷\par}
+\medskip
+2026 年 11 月 22 日 · 闭卷
+
+\bigskip
+\textbf{共 16 题，满分 50 分。}
+
+一、单项选择题（第 1 至 3 题）\hfill 每题 3 分，共 9 分\par
+二、填空题（第 4 至 6 题）\hfill 每题 3 分，共 9 分\par
+三、判断题（第 7 至 10 题）\hfill 每题 1 分，共 4 分\par
+三、计算题（第 11 至 14 题）\hfill 每题 5 分，共 20 分\par
+四、证明题（第 15 至 16 题）\hfill 每题 4 分，共 8 分\par
+
+\bigskip
+$A^T$ 表示 $A$ 的转置矩阵，$A^*$ 表示 $A$ 的伴随矩阵。判断题对的打“$\checkmark$”，错的打“$\times$”。
+
+原卷判断题与计算题均标为“三”。书签按全卷连续编号，星号越多，难度越高。
+
+每道题独占一页，下方留作演算。翻页查看解析。
+
+\Question{1}{一、单项选择题}{1}{3}{**}
+对于 $n$ 阶可逆矩阵 $A$、$B$，则下列等式中\textbf{不成立}的是\choiceblank。
+\Choices
+{$|(AB)^{-1}|=|A^{-1}||B^{-1}|$}
+{$|(AB)^{-1}|=\frac{1}{|A^{-1}|}\frac{1}{|B^{-1}|}$}
+{$|(AB)^{-1}|=|A|^{-1}|B|^{-1}$}
+{$|(AB)^{-1}|=\frac{1}{|AB|}$}
+
+\Solution
+\Think 四个选项左边相同。如果 $|A|=2$、$|B|=3$，左边乘以 $6$ 应该等于几？
+\Hint 矩阵与它的逆相乘得到单位矩阵。把这个等式两边取行列式，就能看出取逆对数值的影响。
+\Derive 对任意可逆方阵 $M$，有 $|M||M^{-1}|=|E|=1$，所以 $|M^{-1}|=\frac{1}{|M|}$。由于 $A,B$ 均可逆，以下各分母都非零。
+\[
+|(AB)^{-1}|=\frac{1}{|AB|}=\frac{1}{|A||B|}
+=|A|^{-1}|B|^{-1}=|A^{-1}||B^{-1}|.
+\]
+这依次验证了 D、C、A。B 又对两个逆矩阵的行列式取了倒数，右边变成 $|A||B|$。
+\Answer 选 \textbf{B}。取一阶矩阵 $A=(2),B=(3)$，左边是 $\frac16$，B 的右边是 $6$。
+
+\Question{2}{一、单项选择题}{2}{3}{***}
+设 $A$ 和 $B$ 均为 $n$ 阶方阵，以下命题正确的是\choiceblank。
+\Choices
+{若 $AB=0$，则 $|A|=0$ 或 $|B|=0$}
+{若 $A^2=0$，则 $A=0$}
+{若 $AX=AY$，且 $A\ne 0$，则 $X=Y$}
+{若 $A$ 与 $B$ 均为对称矩阵，则 $AB$ 也为对称矩阵}
+
+\Solution
+\Think 如果 $AB$ 是零矩阵，它的行列式是多少？由这个数能判断 $|A|$ 和 $|B|$ 中至少一个为零吗？
+\Hint 行列式是数，可以使用实数乘积为零的性质。检验剩下的命题时，试试只有一个非零元素的矩阵。
+\Derive $0=|AB|=|A||B|$，所以 A 正确。令
+\[
+N=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+直接相乘得 $N^2=O$，可 $N\ne O$，故 B 错。再取 $A=N,X=N,Y=O$，有 $AX=AY=O$，却有 $X\ne Y$，故 C 错。
+
+两个对称矩阵相乘会怎样？取
+\[
+P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+Q=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+它们都对称，但 $PQ=N$ 的两个非对角元不同，故 D 错。
+\Answer 选 \textbf{A}。这也说明，矩阵非零仍可能没有逆，不能仅凭这一条件消去左因子。
+
+\Question{3}{一、单项选择题}{3}{3}{***}
+设 $n$ 阶方阵 $A,B,C$ 满足 $ABC=E$，则必有\choiceblank。
+\Choices{$CBA=E$}{$BAC=E$}{$CAB=E$}{$ACB=E$}
+
+\Solution
+\Think 把 $AB$ 看成一个整体。它乘 $C$ 得到 $E$，那么 $C$ 乘这个整体会得到什么？
+\Hint 同阶方阵的乘积为单位矩阵时，两者互逆。交换这两个因子时，要保持 $AB$ 内部的次序。
+\Derive 因为 $|AB||C|=1$，所以 $AB$ 可逆。由 $(AB)C=E$ 得 $C=(AB)^{-1}$，于是 $CAB=(AB)^{-1}(AB)=E$。
+
+其余三种次序一定成立吗？令
+\[
+A=\begin{pmatrix}2&0\\0&1\end{pmatrix},\quad
+B=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+C=\begin{pmatrix}\frac12&-1\\0&1\end{pmatrix}.
+\]
+此时 $AB=\begin{pmatrix}2&2\\0&1\end{pmatrix}$，确有 $ABC=E$。但直接相乘得
+\[
+CBA=\begin{pmatrix}1&-\frac12\\0&1\end{pmatrix},\qquad
+BAC=ACB=\begin{pmatrix}1&-1\\0&1\end{pmatrix}.
+\]
+\Answer 选 \textbf{C}。上面三个乘积右上角都非零，排除了 A、B、D。
+
+\Question{4}{二、填空题}{1}{3}{*}
+$n$ 阶排列 $n(n-1)(n-2)\cdots 321$ 的逆序数为 $\blank$。
+
+\Solution
+\Think 第一个数 $n$ 比右边多少个数大？换到第二个数 $n-1$，还能找到多少个更小的数？
+\Hint 前面的数比后面的数大，这一对就构成一个逆序。按前一个数的位置依次计数，可以避免重复。
+\Derive 第一个数贡献 $n-1$ 对，第二个贡献 $n-2$ 对，依次递减，最后一个数贡献 $0$ 对。将这串数正反各写一遍，对应项相加都等于 $n-1$，共 $n$ 项。因此
+\[
+2\big[(n-1)+(n-2)+\cdots+1+0\big]=n(n-1).
+\]
+\Answer 填 $\boxed{\frac{n(n-1)}{2}}$。例如 $321$ 中的逆序为 $(3,2),(3,1),(2,1)$，共 $3$ 对。
+
+\Question{5}{二、填空题}{2}{3}{**}
+设 $A$ 为 $3$ 阶方阵，且 $|A|=2$，则 $|-2A^{-1}|=\blank$。
+
+\Solution
+\Think 给三阶矩阵乘上 $-2$，一共有几行同时乘了 $-2$？
+\Hint 行列式的每一行都可以单独提出公因子。还要用 $AA^{-1}=E$ 确定 $|A^{-1}|$。
+\Derive 因为 $|A|=2\ne0$，所以 $A$ 可逆，且 $2|A^{-1}|=1$。从三行中各提出一个 $-2$，得
+\[
+|-2A^{-1}|=(-2)^3|A^{-1}|=-8\cdot\frac12=-4.
+\]
+\Answer 填 $\boxed{-4}$。将结果乘 $|A|$，得 $-8$，正好等于 $|-2E|$。
+
+\Question{6}{二、填空题}{3}{3}{**}
+设
+\[
+A=\begin{pmatrix}
+1&2&0&0\\2&1&0&0\\0&0&2&0\\0&0&2&2
+\end{pmatrix},
+\]
+则 $|A|=\blank$。
+
+\Solution
+\Think 观察右上角和左下角的四个零。前两行能在哪两列选出非零元素？
+\Hint 前两行只能选前两列，后两行只能选后两列。沿主对角线把矩阵分成两个二阶方块。
+\Derive 对角线以外的两个方块全为零，所以这是分块对角矩阵。其行列式为两个对角块行列式的乘积。
+\[
+|A|=\begin{vmatrix}1&2\\2&1\end{vmatrix}
+\begin{vmatrix}2&0\\2&2\end{vmatrix}
+=(1-4)(4-0)=-12.
+\]
+\Answer 填 $\boxed{-12}$。也可以先沿末列展开，再沿剩余行列式的末列展开，两次都提出 $2$，最后留下左上角的二阶行列式。
+
+\Question{7}{三、判断题}{1}{1}{*}
+设 $A$ 为 $n$ 阶方阵，$\lambda$ 为一个数，则 $|\lambda A|=\lambda|A|$。\choiceblank
+
+\Solution
+\Think 如果 $A$ 是二阶单位矩阵，$\lambda=2$，等号左边的两个对角元分别是多少？
+\Hint 矩阵的每个元素都乘了 $\lambda$，试着数一数从各行一共能提出多少个因子。
+\Derive 每行都能提出一个 $\lambda$，共 $n$ 行，所以 $|\lambda A|=\lambda^n|A|$。对二阶单位矩阵，
+\[
+|2E|=\begin{vmatrix}2&0\\0&2\end{vmatrix}=4,\qquad 2|E|=2.
+\]
+\Answer 判 \textbf{错}。只将其中一行乘以 $\lambda$ 时，行列式才按这一行提出一个因子 $\lambda$。
+
+\Question{8}{三、判断题}{2}{1}{*}
+设 $A$、$B$ 为 $n$ 阶方阵，则 $(AB)^T=B^TA^T$。\choiceblank
+
+\Solution
+\Think 转置后第 $i$ 行第 $j$ 列的数，在原来的 $AB$ 中位于哪一行、哪一列？
+\Hint 转置会交换行、列下标。分别写出等式两边同一位置的元素，就能比较两边。
+\Derive 设 $A=(a_{ij})$、$B=(b_{ij})$。左边的第 $(i,j)$ 个元素为
+\[
+[(AB)^T]_{ij}=(AB)_{ji}=\sum_{k=1}^n a_{jk}b_{ki}.
+\]
+右边对应的元素为
+\[
+(B^TA^T)_{ij}=\sum_{k=1}^n (B^T)_{ik}(A^T)_{kj}
+=\sum_{k=1}^n b_{ki}a_{jk}.
+\]
+\Answer 判 \textbf{对}。每一项中的两个数可以交换乘法次序，故所有对应元素相等。
+
+\Question{9}{三、判断题}{3}{1}{**}
+设 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，则 $A^*=\begin{pmatrix}d&-c\\-b&a\end{pmatrix}$。\choiceblank
+
+\Solution
+\Think 删去第一行和第二列，剩下的是哪个数？它对应的代数余子式在伴随矩阵里应放在哪个位置？
+\Hint 先按原位置写出代数余子式，再把所得矩阵转置。第二步会交换两个非对角元。
+\Derive 第 $(1,2)$ 个代数余子式为 $(-1)^{1+2}c=-c$，第 $(2,1)$ 个为 $-b$。对角位置的符号都是正号，于是
+\[
+(A_{ij})=\begin{pmatrix}d&-c\\-b&a\end{pmatrix},\qquad
+A^*=(A_{ij})^T=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\]
+\Answer 判 \textbf{错}。取 $b=1,c=0$，正确的右上角为 $-1$，题目所给的右上角为 $0$。
+
+\Question{10}{三、判断题}{4}{1}{**}
+设 $A$ 为 $n$ 阶可逆矩阵，则 $(A^T)^{-1}=(A^{-1})^T$。\choiceblank
+
+\Solution
+\Think 如果右边真是 $A^T$ 的逆，把两者按两种次序相乘，都应该得到什么矩阵？
+\Hint 已知 $AA^{-1}=A^{-1}A=E$。对这两条等式取转置，注意乘积中因子的次序。
+\Derive 由乘积的转置公式和 $E^T=E$，得
+\[
+(A^{-1})^TA^T=(AA^{-1})^T=E,\qquad
+A^T(A^{-1})^T=(A^{-1}A)^T=E.
+\]
+\Answer 判 \textbf{对}。两个方向的乘积都是单位矩阵，依逆矩阵的定义，$(A^T)^{-1}=(A^{-1})^T$。
+
+\Question{11}{三、计算题}{1}{5}{**}
+求行列式
+\[
+D=\begin{vmatrix}
+3&1&1&1\\1&3&1&1\\1&1&3&1\\1&1&1&3
+\end{vmatrix}.
+\]
+
+\Solution
+\Think 把每一行的四个数加起来，四个和相同吗？能否用一次列相加把这些和放进第一列？
+\Hint 把其余三列依次加到第一列，再用第一行消去第一列下方的三个数。把一行或一列的倍数加到另一行或列，行列式的值不变。
+\Derive 第一列变成四个 $6$。接着从第二、三、四行各减去第一行，得到
+\[
+D=\begin{vmatrix}
+6&1&1&1\\6&3&1&1\\6&1&3&1\\6&1&1&3
+\end{vmatrix}
+=\begin{vmatrix}
+6&1&1&1\\0&2&0&0\\0&0&2&0\\0&0&0&2
+\end{vmatrix}.
+\]
+\Answer 上三角行列式等于对角元的乘积，故 $D=6\cdot2^3=\boxed{48}$。全程没有交换行列，也没有单独缩放某一行或列，无需再调整符号或倍数。
+
+\Question{12}{三、计算题}{2}{5}{***}
+设
+\[
+D=\begin{vmatrix}
+3&1&-1&2\\-5&1&3&-4\\2&0&1&-1\\1&-5&3&-3
+\end{vmatrix},
+\]
+求 $A_{31}+3A_{32}-2A_{33}+2A_{34}$。
+
+\Solution
+\Think 四个代数余子式的第一个下标都是 $3$。如果把第三行换掉，计算它们时会用到新填的数吗？
+\Hint 每个 $A_{3j}$ 都要删去第三行。把所求式的四个系数写进第三行，再按这一行展开，恰好得到所求式。
+\Derive 记所求值为 $S$。怎样让某一行只剩一个非零元素？先将第一行的两倍加到第二行，得到 $(1,3,1,0)$，再从第二行减去新的第三行。
+\[
+S=\begin{vmatrix}
+3&1&-1&2\\-5&1&3&-4\\1&3&-2&2\\1&-5&3&-3
+\end{vmatrix}
+=\begin{vmatrix}
+3&1&-1&2\\0&0&3&0\\1&3&-2&2\\1&-5&3&-3
+\end{vmatrix}
+=-3\begin{vmatrix}3&1&2\\1&3&2\\1&-5&-3\end{vmatrix}.
+\]
+最后一步的负号来自 $(-1)^{2+3}$。按第一行展开三阶行列式，得
+\[
+3(-9+10)-(-3-2)+2(-5-3)=3+5-16=-8.
+\]
+\Answer $S=(-3)(-8)=\boxed{24}$。直接计算原卷第三行的四个代数余子式也得 $16,8,-40,-48$，代入可得 $16+24+80-96=24$。
+
+\Question{13}{三、计算题}{3}{5}{**}
+设
+\[
+A=\begin{pmatrix}2&0&-1\\1&3&2\end{pmatrix},\qquad
+B=\begin{pmatrix}1&7&-1\\4&2&3\\2&0&1\end{pmatrix},
+\]
+试求 $(AB)^T$。
+
+\Solution
+\Think $A$ 有两行，$B$ 有三列。相乘后有几行几列？转置后呢？
+\Hint $AB$ 的每一行都是 $B$ 的三行按相应系数相加。第一行的系数是 $2,0,-1$，所以可跳过 $B$ 的第二行。
+\Derive 先按行计算这个 $2\times3$ 的乘积。
+\[
+\begin{aligned}
+(AB)_{1,\cdot}&=2(1,7,-1)-(2,0,1)=(0,14,-3),\\
+(AB)_{2,\cdot}&=(1,7,-1)+3(4,2,3)+2(2,0,1)=(17,13,10).
+\end{aligned}
+\]
+将上面两行依次写成两列，得
+\[
+AB=\begin{pmatrix}0&14&-3\\17&13&10\end{pmatrix},\qquad
+\boxed{(AB)^T=\begin{pmatrix}0&17\\14&13\\-3&10\end{pmatrix}}.
+\]
+\Answer 结果为 $3\times2$ 矩阵。用 $B^TA^T$ 核对第二行第一列，得 $7\cdot2+2\cdot0+0\cdot(-1)=14$。
+
+\Question{14}{三、计算题}{4}{5}{**}
+解矩阵方程：
+\[
+X\begin{pmatrix}2&5\\1&3\end{pmatrix}
+=\begin{pmatrix}4&-6\\2&1\end{pmatrix}.
+\]
+
+\Solution
+\Think 系数矩阵在 $X$ 的哪一侧？要让它和自己的逆紧挨着，应从哪一侧乘上逆矩阵？
+\Hint 把方程写成 $XA=B$。先检查 $|A|$ 是否非零，再设法把左边变成 $X(AA^{-1})$。
+\Derive $|A|=2\cdot3-5\cdot1=1$，所以 $A$ 可逆。交换两个对角元，给非对角元变号，再除以行列式，得到
+\[
+A^{-1}=\begin{pmatrix}3&-5\\-1&2\end{pmatrix}.
+\]
+在方程两边同时右乘 $A^{-1}$，得
+\[
+X=BA^{-1}=\begin{pmatrix}4&-6\\2&1\end{pmatrix}
+\begin{pmatrix}3&-5\\-1&2\end{pmatrix}
+=\begin{pmatrix}12+6&-20-12\\6-1&-10+2\end{pmatrix}
+=\boxed{\begin{pmatrix}18&-32\\5&-8\end{pmatrix}}.
+\]
+\Answer 代回原式，$XA=\begin{pmatrix}36-32&90-96\\10-8&25-24\end{pmatrix}=\begin{pmatrix}4&-6\\2&1\end{pmatrix}$，与右端一致。
+
+\Question{15}{四、证明题}{1}{4}{**}
+设方阵 $A$ 满足 $A^k=O$（$k$ 为正整数），证明
+\[
+(E-A)^{-1}=E+A+A^2+\cdots+A^{k-1}.
+\]
+
+\Solution
+\Think 将右侧的和乘以 $A$，每项的次数会怎样变化？和原来的各项相比，哪些项可以抵消？
+\Hint 先试 $k=3$。$(E+A+A^2)-(A+A^2+A^3)$ 只留下首尾两项，接着考虑一般的 $k$。
+\Derive 令 $S=\sum_{j=0}^{k-1}A^j$，其中 $A^0=E$。由分配律，
+\[
+(E-A)S=S-AS
+=\sum_{j=0}^{k-1}A^j-\sum_{j=1}^{k}A^j
+=E-A^k=E.
+\]
+反过来乘会怎样？每个 $A^j$ 都满足 $A^jA=AA^j=A^{j+1}$，故 $SA=AS$，从而 $S(E-A)=E$。
+\Answer 两个方向的乘积都是 $E$，所以 $\boxed{(E-A)^{-1}=S}$。当 $k=1$ 时 $A=O$，此时和式只有一项 $E$，结论仍成立。
+
+\Question{16}{四、证明题}{2}{4}{***}
+设方阵 $A$ 满足 $A^2-3A-2E=0$，证明 $A+E$ 可逆，并求 $(A+E)^{-1}$。
+
+\Solution
+\Think 已知等式可以消去 $A^2$。如果把 $A+E$ 乘以 $cE-A$，能否选一个数 $c$，让乘积里的一次项也消失？
+\Hint 先把 $A^2$ 换成 $3A+2E$，再收集 $A$ 和 $E$ 的系数。只要乘积是单位矩阵的非零倍数，就能将它调整成 $E$。
+\Derive 注意 $AE=EA=A$，故
+\[
+\begin{aligned}
+(A+E)(cE-A)&=-A^2+(c-1)A+cE\\
+&=-(3A+2E)+(c-1)A+cE\\
+&=(c-4)A+(c-2)E.
+\end{aligned}
+\]
+取 $c=4$，乘积为 $2E$。由于两个因子都是 $A$ 与 $E$ 的线性组合，它们可交换，故
+\[
+(A+E)\frac{4E-A}{2}=\frac{4E-A}{2}(A+E)=E.
+\]
+\Answer 这同时证明了 $A+E$ 可逆，且 $\boxed{(A+E)^{-1}=\frac{4E-A}{2}}$。
+
+\end{document}

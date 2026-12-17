@@ -1,5 +1,7 @@
 # 工具
 
+1115 与 1122 期中卷使用 PDF 技能、ctex、Tectonic 和 PyMuPDF，根据本地 Markdown 核对题面。
+
 同济线代 261216 合卷使用 PDF 技能、markdown-it-py、ctex、Tectonic 和 PyMuPDF，题面取自已校对的本地 Markdown。
 
 线性代数 302 真题复习卷使用逐年题面、配套解析和前两章已校对题面核对来源。使用 PDF 技能、ctex、Tectonic、SymPy 和 PyMuPDF 编写和验证双版试卷。
