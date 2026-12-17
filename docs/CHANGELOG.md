@@ -1013,6 +1013,6 @@
   - `output/线性代数302真题复习卷/` 下的 `review.sty`、三卷正文、三个 A4 入口及六份 PDF。
   - `README.md`、`memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`1d201aab3df138b1cfb7198e36e47914b27cc500 feat: add three linear algebra past exam review papers`。
 
 ---
