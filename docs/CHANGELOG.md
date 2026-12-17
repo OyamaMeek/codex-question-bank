@@ -1033,3 +1033,20 @@
 - **Git 提交**：`ab375bc8c0a0d3478eeadd325f5fbe245ad54e71 docs: record combined Tongji linear algebra exams for 261216`。
 
 ---
+
+## [2026-12-17 11:59] 同济线代 261216 合卷适配 iPad 横屏
+
+- **需求/问题描述**：
+  > 使用适合 iPad 阅读的 4:3 横屏版式。
+
+- **实际实现的功能与改动**：
+  - 原路径更新单份 PDF，将正文增至 16.5 pt，按选项宽度分栏，第 106 页题图与选项左右并排。
+  - 189 页均为 800 × 600 bp，最小演算留白 188.1 bp。204 个书签、1,164 个数学表达式与 23 项仓库测试通过检查，编译日志无缺字和溢出。
+
+- **涉及文件**：
+  - `references/数学/线代/同济线代/261216/同济线代261216考研真题与同步测试.pdf` 仅保存在本地。
+  - `memory/gotchas.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
+
+- **Git 提交**：待提交。
+
+---
