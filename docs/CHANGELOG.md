@@ -996,6 +996,6 @@
   - 本地 `references/数学/高数/261212/` 下的 `高数261212.tex`、`A4/高数261212.pdf`、`iPad/高数261212.pdf`。
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`a20d89f0fd12c44de101431e98b2a6adb36e7101 docs: record past exams first in calculus 261212`。
 
 ---
