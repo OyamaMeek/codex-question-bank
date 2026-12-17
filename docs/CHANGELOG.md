@@ -1065,6 +1065,6 @@
   - `output/线性代数试卷/线性代数期中1122.tex`、`output/线性代数试卷/线性代数期中1122（A4）.tex` 及 A4、iPad 成品。
   - `README.md`、`memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`8b455f0f20fdb6243bb2c6bb4cc2044d4784cf88 feat: typeset 1115 and 1122 midterms for iPad`。
 
 ---
