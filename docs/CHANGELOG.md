@@ -1030,6 +1030,6 @@
   - `references/数学/线代/同济线代/261216/同济线代261216考研真题与同步测试.pdf` 仅保存在本地。
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交。
+- **Git 提交**：`ab375bc8c0a0d3478eeadd325f5fbe245ad54e71 docs: record combined Tongji linear algebra exams for 261216`。
 
 ---
