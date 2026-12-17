@@ -1047,6 +1047,6 @@
   - `references/数学/线代/同济线代/261216/同济线代261216考研真题与同步测试.pdf` 仅保存在本地。
   - `memory/gotchas.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交。
+- **Git 提交**：`19acfe2de161e22efc58b5ef3da500264acb7b19 docs: record iPad layout for 261216 linear algebra exams`。
 
 ---
