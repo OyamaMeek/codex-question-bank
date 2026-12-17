@@ -1,0 +1,205 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol]{ctexart}
+\def\Volume{一}
+\usepackage{review}
+\begin{document}
+
+\Question{1}{2026 年数学二第 9 题}{**}
+设矩阵
+\[
+ A=\begin{pmatrix}1&0&1\\0&0&1\\1&1&3\\1&1&1\end{pmatrix},
+ \qquad C=\begin{pmatrix}2&0\\1&1\\1&1\\a&b\end{pmatrix}.
+\]
+若存在矩阵 $B$ 满足 $AB=C$，则（\quad）。
+\Choices{$a=-1,\ b=-1$}{$a=2,\ b=2$}{$a=-1,\ b=2$}{$a=2,\ b=-1$}
+
+\Solution
+\Think 要求 $C$ 的末行。观察 $A$ 的第三行和第四行，哪几个位置相同？两行的差是第几行的倍数？
+\Hint 用 $R_i$ 表示 $A$ 的第 $i$ 行。右乘同一个 $B$ 时，行之间的加减和数乘关系仍然成立。
+\Derive 因为 $R_3-R_4=(0,0,2)=2R_2$，所以
+\[
+ R_4B=(R_3-2R_2)B=R_3B-2R_2B.
+\]
+由 $AB=C$，每个 $R_iB$ 正是 $C$ 的第 $i$ 行。代入得
+\[
+ (a,b)=(1,1)-2(1,1)=(-1,-1).
+\]
+这样的 $B$ 确实存在吗？从第二行先读出 $B$ 的第三行为 $(1,1)$，再从第一行和第四行依次求得前两行。
+\Answer 选 \textbf{A}。取 $B=\begin{pmatrix}1&-1\\-3&-1\\1&1\end{pmatrix}$，相乘得到题设四行。其余选项至少有一项坐标为 $2$，不满足行间关系。
+
+\Question{2}{2019 年数学二第 7 题}{**}
+设 $A$ 是 $4$ 阶矩阵，$A^*$ 是 $A$ 的伴随矩阵。若线性方程组 $Ax=0$ 的基础解系中只有 $2$ 个向量，则 $r(A^*)=$（\quad）。
+\Choices{$0$}{$1$}{$2$}{$3$}
+
+\Solution
+\Think 有四个未知量，齐次通解中有两个独立参数。$A$ 有多少个主元？$A^*$ 的每个元素又是由几阶行列式算出的？
+\Hint 基础解系含 $n-r(A)$ 个向量。矩阵的秩等于非零子式的最高阶数，子式指选取同样多的行和列组成的行列式。
+\Derive 由 $4-r(A)=2$，得 $r(A)=2$。计算任一代数余子式时，要删去一行一列，剩下三阶行列式。三阶超过了秩，因此
+\[
+ A_{ij}=(-1)^{i+j}M_{ij}=0\qquad(1\le i,j\le4).
+\]
+将这些代数余子式排好再转置，仍是零矩阵。
+\Answer 选 \textbf{A}，$r(A^*)=0$。其余三项都要求至少有一个非零列，与所有元素为零矛盾。仅由 $|A|=0$ 还得不到这一结论，秩为 $3$ 时就有非零三阶子式。
+
+\Question{3}{2014 年数学二第 7 题}{***}
+行列式
+\[
+\begin{vmatrix}
+0&a&b&0\\a&0&0&b\\0&c&d&0\\c&0&0&d
+\end{vmatrix}=\text{（\qquad）。}
+\]
+\Choices{$(ad-bc)^2$}{$-(ad-bc)^2$}{$a^2d^2-b^2c^2$}{$b^2c^2-a^2d^2$}
+
+\Solution
+\Think 哪两行的零元素位置相同？把它们排到最上方后，应该把哪两列放在左边？
+\Hint 第一行、第三行都只用到第二列、第三列。每交换一次相邻的行或列，行列式变号一次。
+\Derive 交换第 $2,3$ 行，再把原第 $1$ 列依次与右邻交换两次。行序变成 $1,3,2,4$，列序变成 $2,3,1,4$。共交换三次，故原式为
+\[
+ (-1)^3
+ \begin{vmatrix}a&b&0&0\\c&d&0&0\\0&0&a&b\\0&0&c&d\end{vmatrix}
+ =-\begin{vmatrix}a&b\\c&d\end{vmatrix}^2=-(ad-bc)^2.
+\]
+最后一步利用分块对角行列式等于各对角块的行列式之积。
+\Answer 选 \textbf{B}。取 $a=d=2,\ b=c=1$，结果为 $-9$。A、C、D 分别给出 $9,15,-15$。展开平方时还会出现交叉项 $2abcd$。
+
+\Question{4}{2023 年数学二第 8 题}{****}
+设 $A,B$ 为 $n$ 阶可逆矩阵，$E$ 为 $n$ 阶单位矩阵，$M^*$ 为矩阵 $M$ 的伴随矩阵，则 $\begin{pmatrix}A&E\\O&B\end{pmatrix}^{*}=$（\quad）。
+\Choices
+{$\begin{pmatrix}|A|B^*&-B^*A^*\\O&|B|A^*\end{pmatrix}$}
+{$\begin{pmatrix}|A|B^*&-A^*B^*\\O&|B|A^*\end{pmatrix}$}
+{$\begin{pmatrix}|B|A^*&-B^*A^*\\O&|A|B^*\end{pmatrix}$}
+{$\begin{pmatrix}|B|A^*&-A^*B^*\\O&|A|B^*\end{pmatrix}$}
+
+\Solution
+\Think 把题中的分块矩阵记为 $M$。如果先猜一个逆矩阵，乘积的右上角应当等于哪个块？
+\Hint 分块上三角矩阵满足 $|M|=|A||B|\ne0$。先让两个对角块相乘得到单位矩阵，留一个未知块 $X$。
+\Derive 按行乘列，有
+\[
+ M\begin{pmatrix}A^{-1}&X\\O&B^{-1}\end{pmatrix}
+ =\begin{pmatrix}E&AX+B^{-1}\\O&E\end{pmatrix}.
+\]
+要使右上块为零，在 $AX=-B^{-1}$ 两边同左乘 $A^{-1}$，得 $X=-A^{-1}B^{-1}$。乘积已是单位矩阵，右因子就是 $M^{-1}$。于是
+\[
+ M^*=|M|M^{-1}=
+ \begin{pmatrix}|B|A^*&-A^*B^*\\O&|A|B^*\end{pmatrix}.
+\]
+\Answer 选 \textbf{D}。A、B 的对角块次序不符。C 把右上块的乘法顺序颠倒，题设没有保证可交换。验算 D 的右上块得 $-AA^*B^*+|A|B^*=O$。
+
+\Question{5}{2012 年数学二第 14 题}{**}
+设 $A$ 为 $3$ 阶矩阵，$|A|=3$，$A^*$ 为 $A$ 的伴随矩阵，若交换 $A$ 的第 $1$ 行与第 $2$ 行得矩阵 $B$，则 $|BA^*|=\blank$。
+\Solution
+\Think 若先求 $AA^*$，把左因子换成 $B$，乘积的哪两行跟着互换？每行各有几个公因子 $3$ 可以提出？
+\Hint 交换左因子的两行，等价于交换乘积的这两行。由 $AA^*=|A|E$，先写出乘积本身。
+\Derive $AA^*=3E$。在它的第一、二行互换后得到
+\[
+ BA^*=\begin{pmatrix}0&3&0\\3&0&0\\0&0&3\end{pmatrix},
+ \qquad |BA^*|=3^3\begin{vmatrix}0&1&0\\1&0&0\\0&0&1\end{vmatrix}=-27.
+\]
+每行都提出一个 $3$，总共三个。交换一次行带来一个负号。
+\Answer 填 $\boxed{-27}$。也可由 $|A||A^*|=|3E|=27$ 得 $|A^*|=9$。再乘 $|B|=-3$，结果一致。
+
+\Question{6}{2025 年数学二第 16 题}{***}
+设矩阵 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$，若 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，且 $\alpha_1+\alpha_2=\alpha_3+\alpha_4$，则方程组 $Ax=\alpha_1+4\alpha_4$ 的通解为 \blank。
+\Solution
+\Think 在 $Ax$ 中，$x$ 的四个分量分别给哪一列作系数？照着右端能写出一个解吗？再加上什么向量能保持右端不变？
+\Hint 将题给的列关系移到同一边。把得到的四个系数排成一列，就能构造一个齐次解。
+\Derive 取 $x_0=(1,0,0,4)\T$，则 $Ax_0=\alpha_1+4\alpha_4$。又有
+\[
+ A(1,1,-1,-1)\T=\alpha_1+\alpha_2-\alpha_3-\alpha_4=0.
+\]
+一个非零齐次解够吗？前三列无关，第四列由前三列表示，所以 $r(A)=3$。齐次解空间的维数是 $4-3=1$，上述非零向量即构成基础解系。任何解 $x$ 都满足 $A(x-x_0)=0$。
+\Answer 通解为
+\[
+ \boxed{x=(1,0,0,4)\T+t(1,1,-1,-1)\T,\quad t\in\mathbb R}.
+\]
+把 $t$ 的系数乘以 $A$ 后为零，故所有取值都满足原式。
+
+\Question{7}{2013 年数学二第 14 题}{****}
+设 $A=(a_{ij})$ 是 $3$ 阶非零矩阵，$|A|$ 为 $A$ 的行列式，$A_{ij}$ 为 $a_{ij}$ 的代数余子式。若 $a_{ij}+A_{ij}=0$（$i,j=1,2,3$），则 $|A|=\blank$。
+\Solution
+\Think 已知至少一个元素非零。如果选一条含有这个元素的行，沿它展开，三个乘积的符号分别怎样？行列式可能等于零吗？
+\Hint $A_{ij}$ 与 $a_{ij}$ 下标相同，恰好能直接配对。先用一行判断符号，再考虑怎样把九个关系合成矩阵等式。
+\Derive 令 $d=|A|$。选含非零元素的第 $i$ 行，由实数平方和的性质，
+\[
+ d=\sum_{j=1}^3a_{ij}A_{ij}=-\sum_{j=1}^3a_{ij}^2<0.
+\]
+若假设 $d=0$，这个展开式对每一行都成立，就会迫使三行全零，与题设矛盾。仅凭 $A\ne O$ 本身无法排除奇异矩阵。
+
+代数余子式按原位置排成 $C=(A_{ij})=-A$，转置才得到 $A^*=C\T=-A\T$。由 $AA^*=dE$ 两边取行列式，
+\[
+ d\cdot(-d)=d^3,\qquad d^2(d+1)=0.
+\]
+\Answer 填 $\boxed{-1}$。已证 $d<0$，可以排除零根。取 $A=-E$，有 $A^*=E$，满足全部元素关系且行列式为 $-1$。
+
+\Question{8}{2015 年数学一第 13 题}{****}
+$n$ 阶行列式
+\[
+\begin{vmatrix}
+ 2&0&\cdots&0&2\\
+ -1&2&\cdots&0&2\\
+ \vdots&\vdots&\ddots&\vdots&\vdots\\
+ 0&0&\cdots&2&2\\
+ 0&0&\cdots&-1&2
+\end{vmatrix}=\blank
+\]
+\Solution
+\Think 先算二阶、三阶的值。第一列只有两项非零，删去第二行和第一列后，剩下的第一行是什么样？
+\Hint 记原式为 $D_n$。第 $(2,1)$ 项的元素和展开符号均为负。请在它的余子式中再沿第一行展开一次。
+\Derive $D_2=2\cdot2-2(-1)=6$。对 $n\ge3$，第一项给出 $2D_{n-1}$。第二项前系数为 $(-1)(-1)^{2+1}=1$。余子式首行为 $(0,\ldots,0,2)$，删去这一行和末列后是对角元全为 $-1$ 的上三角阵。因此
+\[
+ D_n=2D_{n-1}+2(-1)^{1+(n-1)}(-1)^{n-2}=2D_{n-1}+2.
+\]
+怎样消掉常数项？相邻两式相减，令 $\Delta_k=D_k-D_{k-1}$。直接算 $D_3=2(4+2)+2=14$，得 $\Delta_3=8$。对 $k\ge4$，$\Delta_k=2\Delta_{k-1}$，故 $\Delta_k=2^k$（$k\ge3$）。
+\[
+ D_n-D_2=\sum_{k=3}^n(D_k-D_{k-1})=\sum_{k=3}^n2^k=2^{n+1}-8.
+\]
+\Answer 填 $\boxed{2^{n+1}-2}$。求和从 $D_3-D_2$ 开始，左端留下 $D_n-D_2$。代入 $n=2,3$ 分别得 $6,14$，一阶时也给出 $2$。
+
+\Question{9}{2010 年数学二第 22 题}{****}
+设
+\[
+ A=\begin{pmatrix}\lambda&1&1\\0&\lambda-1&0\\1&1&\lambda\end{pmatrix},
+ \qquad b=\begin{pmatrix}a\\1\\1\end{pmatrix}.
+\]
+已知线性方程组 $Ax=b$ 存在两个不同的解。
+
+（I）求 $\lambda,a$。
+
+（II）求方程组 $Ax=b$ 的通解。
+\Solution
+\Think 如果 $u,v$ 是两个不同的解，$A(u-v)$ 等于什么？这说明 $A$ 能否有逆矩阵？
+\Hint $u-v$ 非零。先从第二行展开行列式，找出所有可能的 $\lambda$，再把候选值代回原方程检查是否有解。
+\Derive （I）$A(u-v)=b-b=0$，故 $A$ 不可逆。于是
+\[
+ 0=|A|=(\lambda-1)(\lambda^2-1).
+\]
+当 $\lambda=1$ 时，第二式为 $0=1$，无解。当 $\lambda=-1$ 时，第二式给出 $x_2=-\frac{1}{2}$，第三式给出 $x_1-x_3=\frac{3}{2}$。第一式要求 $a=-x_1+x_2+x_3=-2$。
+
+（II）还能任取几个分量？$x_2$ 已定，$x_1$ 由 $x_3$ 确定，第一式已自动成立。令 $x_3=t$ 即得全部解。
+\Answer $\boxed{\lambda=-1,\ a=-2}$，通解为
+\[
+ x=\left(\frac{3}{2},-\frac{1}{2},0\right)\T+t(1,0,1)\T,\qquad t\in\mathbb R.
+\]
+取 $t=0,1$ 得两个不同的解。两者相减所得的向量是齐次解，且第一列与第三列互为相反数，正好验证这个方向。
+
+\Question{10}{2013 年数学二第 22 题}{****}
+设 $A=\begin{pmatrix}1&a\\1&0\end{pmatrix}$，$B=\begin{pmatrix}0&1\\1&b\end{pmatrix}$。当 $a,b$ 为何值时，存在矩阵 $C$ 使得 $AC-CA=B$，并求所有矩阵 $C$。
+\Solution
+\Think 把 $C$ 的四个元素分别写出。先算 $AC$ 和 $CA$ 的两个对角元，做差后它们的和能告诉你哪个参数？
+\Hint 左乘与右乘的次序要保留。再观察两个非对角元，能否用其中一个把另一个中的 $w-x$ 换掉？
+\Derive 令 $C=\begin{pmatrix}x&y\\z&w\end{pmatrix}$。相乘后相减得
+\[
+ \begin{pmatrix}x+az&y+aw\\x&y\end{pmatrix}
+ -\begin{pmatrix}x+y&ax\\z+w&az\end{pmatrix}
+ =\begin{pmatrix}az-y&y+a(w-x)\\x-z-w&y-az\end{pmatrix}.
+\]
+对角元之和为零，故 $b=0$，左上角给出 $y=az$。左下角给出 $w-x=-1-z$，代入右上角得
+\[
+ 1=az+a(-1-z)=a(z-1-z)=-a.
+\]
+故 $a=-1$，此时 $y=-z,\ x=w+z+1$，$z,w$ 再无约束。
+\Answer 当且仅当 $\boxed{a=-1,\ b=0}$ 时有解。取任意实数 $s,t$，所有解为
+\[
+ C=\begin{pmatrix}s+t+1&-t\\t&s\end{pmatrix}.
+\]
+代回上式，两个对角元均为零，两个非对角元均为 $1$，因此每组参数都可用。
+\end{document}

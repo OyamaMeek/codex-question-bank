@@ -1,5 +1,7 @@
 # 工具
 
+线性代数 302 真题复习卷使用逐年题面、配套解析和前两章已校对题面核对来源。使用 PDF 技能、ctex、Tectonic、SymPy 和 PyMuPDF 编写和验证双版试卷。
+
 同济高数 261212 使用 PDF 技能、markdown-it-py、Tectonic、ctex、KaTeX、mpmath 和 PyMuPDF 转换及检查试卷，交付保存在本地题源目录。
 
 工科数分复习卷用数学二逐年 Markdown 核对题源，复用分节真题集的 LaTeX 题面与解析。使用 frontend-design 与 PDF 技能，采用 KaTeX、Tectonic 和 PyMuPDF 验证公式、分页及页眉文字与线条的距离。
