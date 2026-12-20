@@ -1,0 +1,32 @@
+\ProvidesPackage{comprehensive}
+\RequirePackage{review}
+\renewcommand{\NextQuestion}{%
+  \ifnum\CurrentNumber<17\relax
+    \quad\hyperlink{q\number\numexpr\CurrentNumber+1\relax.0}{下一题}%
+  \fi}
+\newcommand{\PointValue}[1]{%
+  \ifnum#1<\FirstLong\relax 4\else
+    \ifnum\FirstLong=12\relax
+      \ifnum#1<14 8\else 10\fi
+    \else
+      \ifnum#1<16 10\else 11\fi
+    \fi
+  \fi}
+\renewcommand{\Question}[3]{%
+  \clearpage
+  \def\CurrentNumber{#1}%
+  \pdfbookmark[0]{第 #1 题　#2}{q#1}%
+  \fontsize{13}{20}\selectfont
+  {\bfseries 第\Volume 卷\qquad
+  \ifnum#1<\FirstBlank\relax 一、单项选择题\else
+  \ifnum#1<\FirstLong\relax 二、填空题\else 三、解答题\fi\fi
+  \hfill\small 全卷 100 分\quad 本题 \PointValue{#1}\ 分}\par
+  \vspace{5bp}
+  {\Large\bfseries 第 #1 题}\quad{\small\color{muted}#2\enspace\textnormal{#3}}\hfill
+  {\small\color{accent}\hyperlink{a#1}{查看解析}\NextQuestion}\par\medskip
+  \fontsize{14}{21}\selectfont
+  \renewcommand{\arraystretch}{.9}
+}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}

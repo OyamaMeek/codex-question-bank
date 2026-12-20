@@ -1,5 +1,7 @@
 # 工具
 
+线代数学二全量组卷使用 PyMuPDF 按书签读取本地做题本并核对授权的原题图，使用 SymPy、ctex、Tectonic 和 PDF 文字与坐标检查。原题图仅存本地。
+
 1115 与 1122 期中卷使用 PDF 技能、ctex、Tectonic 和 PyMuPDF，根据本地 Markdown 核对题面。
 
 同济线代 261216 合卷使用 PDF 技能、markdown-it-py、ctex、Tectonic 和 PyMuPDF，题面取自已校对的本地 Markdown。
