@@ -1099,6 +1099,6 @@
   - `output/工科数分302真题复习卷/` 下的十四卷 Markdown、十幅 SVG、A4 与 iPad 合卷。
   - `README.md`、`docs/工科数分302真题索引.md`、`docs/CHANGELOG.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`5978b6e7de61c64b2c5c272bff35996fd3f5fbc3 feat: expand engineering analysis review to 14 papers covering 234 questions`。
 
 ---
