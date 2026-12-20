@@ -1102,3 +1102,20 @@
 - **Git 提交**：`5978b6e7de61c64b2c5c272bff35996fd3f5fbc3 feat: expand engineering analysis review to 14 papers covering 234 questions`。
 
 ---
+
+## [2026-12-21 07:51] 工科数分 302 第一至十一卷混排
+
+- **需求/问题描述**：
+  > 将第一至六卷和第七至十一卷的题目混合组卷。
+
+- **实际实现的功能与改动**：
+  - 按题型重新分配 183 题。前十一卷各覆盖四章、14–15 个年份，每卷 3 道常微分方程题和 6–7 道积分题。保留原题量、分值与卷首页码，更新卷末复查、双版 PDF 及逐年索引。
+  - 按年份与原题号核对全部 234 题、解析及位置。后三卷 Markdown 未变，合卷最后 102 页文字未变。两版各 468 页，页眉间距、手写留白、书签和双向链接通过检查。KaTeX 检查 1,339 个公式，仓库 23 项测试通过。
+
+- **涉及文件**：
+  - `output/工科数分302真题复习卷/` 的第一至十一卷 Markdown 和两版 PDF。
+  - `docs/工科数分302真题索引.md`、`README.md`、`docs/CHANGELOG.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`。
+
+- **Git 提交**：待提交
+
+---
