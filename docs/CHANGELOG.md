@@ -1082,6 +1082,6 @@
   - `output/线性代数302真题复习卷/` 卷二至六正文、卷四至六 A4 入口、`comprehensive.sty` 及两种纸型的十份 PDF。
   - `README.md`、`docs/线性代数302真题索引.md`、`docs/CHANGELOG.md`、`.gitignore` 和 `memory/` 五份记录。
 
-- **Git 提交**：待提交
+- **Git 提交**：`4a30fdd9310a009c634b389b8d8b1e119f38d20c feat: complete six-chapter linear algebra papers for 2009–2026`。
 
 ---
