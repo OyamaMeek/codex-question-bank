@@ -1116,6 +1116,6 @@
   - `output/工科数分302真题复习卷/` 的第一至十一卷 Markdown 和两版 PDF。
   - `docs/工科数分302真题索引.md`、`README.md`、`docs/CHANGELOG.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`5b05689159daad6e5dbc459c314f64f729596a6b feat: mix all four chapters across the first eleven analysis papers`。
 
 ---
