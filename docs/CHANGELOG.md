@@ -1150,6 +1150,6 @@
   - `output/C语言程序设计2模拟卷/C语言程序设计2模拟卷二.tex` 及同目录 `iPad/` 下的两份 PDF。
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`e172acd7e10b0dd84d481c7a70ca04f3e37ce6aa feat: deepen the second C mock exam with boundary cases and array exercises`。
 
 ---
