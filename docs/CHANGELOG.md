@@ -1133,6 +1133,6 @@
   - `output/C语言程序设计2模拟卷/` 下两份独立 TeX 和 `iPad/` 下两份 PDF。
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
 
-- **Git 提交**：待提交
+- **Git 提交**：`dd63b7c3995cb8734641ba0c7adf67cde10b9055 feat: add two original C programming mock exams for iPad`。
 
 ---
