@@ -1,118 +1,526 @@
-% 使用 XeLaTeX 编译两次，或使用 Tectonic 编译。
+% 使用 Tectonic 或 XeLaTeX 编译两次。
 \documentclass[UTF8,fontset=fandol]{ctexart}
-\usepackage[paperwidth=800bp,paperheight=600bp,hmargin=46bp,top=30bp,bottom=26bp]{geometry}
-\usepackage{xcolor,fancyvrb}
+\usepackage[paperwidth=800bp,paperheight=600bp,left=30bp,right=30bp,top=22bp,bottom=20bp]{geometry}
+\usepackage{xcolor,listings,upquote,tabularx,array,calc,lastpage}
 \usepackage[unicode,hidelinks]{hyperref}
-\newcommand{\paperid}{卷二}
-\hypersetup{pdftitle={C 语言程序设计 2 · 原创模拟\paperid},pdfdisplaydoctitle=true,pdfstartview=Fit,bookmarksopen=false}
-\definecolor{ink}{HTML}{152D41}
-\definecolor{blue}{HTML}{20549A}
-\definecolor{green}{HTML}{006859}
-\definecolor{graytext}{HTML}{52667A}
-\linespread{1}
-\setmonofont{lmmono10-regular.otf}
+
+\newcommand{\PaperName}{原创模拟卷二}
+\newcommand{\PaperSubtitle}{侧重条件求值、类型截断、宏展开、数组与文件状态追踪及数组建模编程的进阶自测。}
+\hypersetup{
+  pdftitle={C 语言程序设计 2 \PaperName},
+  pdfdisplaydoctitle=true,
+  pdfstartview=Fit,
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}
+
+\setmonofont[Ligatures={},BoldFont=lmmonolt10-bold.otf]{lmmono10-regular.otf}
+
+% Color system — Systems Editorial Manual
+\definecolor{Ink}{HTML}{16202A}
+\definecolor{Cobalt}{HTML}{1B4D7E}
+\definecolor{Pine}{HTML}{1B6B56}
+\definecolor{Slate}{HTML}{5A6B7C}
+\definecolor{Rule}{HTML}{D5DFE8}
+\definecolor{Surface}{HTML}{F4F7FA}
+\definecolor{PromptTint}{HTML}{EEF6F3}
+\definecolor{CodeInline}{HTML}{173F6B}
+\definecolor{CodeKw}{HTML}{164677}
+\definecolor{CodeStr}{HTML}{1D6350}
+\definecolor{CodePre}{HTML}{684A78}
+\definecolor{CodeCom}{HTML}{6C7D8C}
+\colorlet{Accent}{Cobalt}
+
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{7bp}
-\newcommand{\codesize}{\fontsize{16bp}{20bp}\selectfont}
-\DefineVerbatimEnvironment{C}{Verbatim}{fontsize=\codesize,frame=leftline,framesep=9bp,xleftmargin=12bp,rulecolor=\color{accent!45}}
-\DefineVerbatimEnvironment{options}{Verbatim}{fontsize=\codesize,xleftmargin=10bp}
-\newcounter{itemno}
-\newcommand{\numid}{\ifnum\value{itemno}<10 0\fi\arabic{itemno}}
-\newcommand{\sizebody}{\fontsize{19bp}{29bp}\selectfont}
-\newcommand{\smtext}{\fontsize{13bp}{17bp}\selectfont\sffamily}
-\newcommand{\header}[1]{%
-  {\smtext\color{graytext}C 语言程序设计 2\quad / \quad 原创模拟\paperid
-  \hfill C11\quad · \quad 满分 100 分\quad · \quad \thepage\ / 76\par}
-  {\color{accent}\hrule height 1bp}
-  {\color{accent}\sffamily\bfseries\fontsize{22bp}{27bp}\selectfont
-  第 \numid\ 题\quad #1\par}
-  \color{ink}\sizebody}
-\newcommand{\Q}[1]{%
-  \clearpage\stepcounter{itemno}\colorlet{accent}{blue}%
-  \ifnum\value{itemno}<11 \def\kind{判断题}\def\pts{1}\def\hint{A 对\quad B 错}%
-  \else\ifnum\value{itemno}<31 \def\kind{单选题}\def\pts{1.5}\def\hint{选出唯一正确项}%
-  \else\ifnum\value{itemno}<33 \def\kind{程序阅读题}\def\pts{4}\def\hint{选择程序输出}%
-  \else\ifnum\value{itemno}<36 \def\kind{程序填空题}\def\pts{\ifnum\value{itemno}=35 6\else 8\fi}\def\hint{每空单选，2 分}%
-  \else\def\kind{编程题}\def\pts{10}\def\hint{写出完整程序}\fi\fi\fi\fi
-  \pdfbookmark[1]{第 \numid 题 · \kind}{q\numid}%
-  \header{\kind\quad{\smtext\pts\ 分\qquad\hint}\hfill{\smtext 原创\,\normalfont\texttt{#1}}}}
-\newcommand{\answer}[1]{%
-  \par\vfill{\smtext\color{graytext}默认已包含所需头文件，输入符合题设。\hfill
-  \hyperlink{a\numid.2}{查看答案}\ifnum\value{itemno}<38\qquad
-  \hyperlink{q\ifnum\value{itemno}<9 0\fi\the\numexpr\value{itemno}+1\relax.1}{跳至下题}\fi\par}
-  \clearpage\colorlet{accent}{green}%
-  \pdfbookmark[2]{第 \numid 题 · 答案}{a\numid}%
-  \header{答案与解析\hfill #1}}
+\setlength{\parskip}{5bp}
+\setlength{\emergencystretch}{18bp}
+\color{Ink}
+
+\makeatletter
+\def\verbatim@font{\ttfamily\color{CodeInline}}
+\makeatother
+
+% Grid geometry (usable width = 740bp)
+\newlength{\ColGap}
+\setlength{\ColGap}{22bp}
+\newlength{\ColW}
+\setlength{\ColW}{\dimexpr(\textwidth-\ColGap)/2\relax}
+
+% C11 listings environments
+\lstdefinestyle{cbase}{
+  language=C,
+  columns=fixed,
+  basewidth=0.525em,
+  keepspaces=true,
+  upquote=true,
+  showstringspaces=false,
+  tabsize=4,
+  aboveskip=4bp,
+  belowskip=4bp,
+  backgroundcolor=\color{Surface},
+  frame=leftline,
+  framerule=2bp,
+  framesep=6bp,
+  xleftmargin=8bp,
+  xrightmargin=2bp,
+  rulecolor=\color{Accent},
+  keywordstyle=\bfseries\color{CodeKw},
+  morekeywords={size_t,FILE,NULL,EOF},
+  stringstyle=\color{CodeStr},
+  commentstyle=\color{CodeCom},
+  directivestyle=\color{CodePre},
+  literate=
+    {-}{{-}}1
+    {*}{{*}}1
+    {__(1)__}{{\textbf{\color{Cobalt}\underline{\,(1)\,}}}}7
+    {__(2)__}{{\textbf{\color{Cobalt}\underline{\,(2)\,}}}}7
+    {__(3)__}{{\textbf{\color{Cobalt}\underline{\,(3)\,}}}}7
+    {__(4)__}{{\textbf{\color{Cobalt}\underline{\,(4)\,}}}}7,
+}
+\lstnewenvironment{C}[1][]{%
+  \lstset{style=cbase,basicstyle=\ttfamily\fontsize{10.8bp}{14.2bp}\selectfont,#1}%
+}{}
+\lstnewenvironment{CNum}[1][]{%
+  \lstset{style=cbase,basicstyle=\ttfamily\fontsize{11.6bp}{15.6bp}\selectfont,
+    numbers=left,numberstyle=\sffamily\fontsize{8.5bp}{10bp}\selectfont\color{Slate},
+    numbersep=9bp,xleftmargin=22bp,#1}%
+}{}
+\lstnewenvironment{SampleIO}[1][]{%
+  \lstset{language={},columns=fixed,basewidth=0.525em,keepspaces=true,upquote=true,
+    showstringspaces=false,aboveskip=3bp,belowskip=5bp,
+    backgroundcolor=\color{Surface},frame=leftline,framerule=1.5bp,
+    framesep=6bp,xleftmargin=7.5bp,xrightmargin=2bp,rulecolor=\color{Slate!55},
+    basicstyle=\ttfamily\fontsize{11.2bp}{15bp}\selectfont\color{Ink},#1}%
+}{}
+
+% Page header & footer
+\newcommand{\PageHeader}[4]{%
+  \clearpage
+  \colorlet{Accent}{#1}%
+  \hypertarget{#4}{}%
+  {\color{Accent}\hrule height 2.5bp}%
+  \vspace{5bp}%
+  {\sffamily\fontsize{11bp}{14bp}\selectfont
+    {\bfseries\fontsize{13bp}{16bp}\selectfont\color{Accent}#2}%
+    \hspace{10bp}{\color{Slate}#3}%
+    \hfill
+    {\color{Slate}C 语言程序设计 2\hspace{8bp}\PaperName\hspace{14bp}}%
+    {\bfseries\color{Ink}\thepage}{\color{Slate}\,/\,\pageref*{LastPage}}\par}%
+  \vspace{4bp}%
+  {\color{Rule}\hrule height 0.5bp}%
+  \vspace{8bp}%
+}
+
+\newcommand{\PageFooter}[4]{%
+  \par\vfill
+  {\color{Rule}\hrule height 0.5bp}%
+  \vspace{5bp}%
+  {\sffamily\fontsize{10.5bp}{13bp}\selectfont
+    \hyperlink{cover}{\color{Slate}目录}%
+    \if\relax\detokenize{#1}\relax\else\hspace{14bp}{\color{Slate}#1}\fi
+    \hfill
+    \hyperlink{#2}{\bfseries\color{Accent}#3}%
+    \if\relax\detokenize{#4}\relax\else\hspace{16bp}\hyperlink{#4}{\color{Slate}下一题页}\fi
+    \par}%
+}
+
+% Badges, checkboxes, question headers
+\newcommand{\NumBadge}[1]{%
+  \setlength{\fboxsep}{2.2bp}%
+  \colorbox{Accent}{\makebox[19bp][c]{\sffamily\bfseries\fontsize{10.5bp}{12bp}\selectfont\color{white}#1}}%
+}
+\newcommand{\TickBox}{%
+  \raisebox{-0.8bp}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.65bp}%
+    \fcolorbox{Slate!75}{white}{\rule{0pt}{7.5bp}\rule{7.5bp}{0pt}}}%
+}
+\newcommand{\TFHead}[2]{%
+  {\noindent\NumBadge{#1}\hspace{6bp}%
+  {\ttfamily\fontsize{9.5bp}{11bp}\selectfont\color{Slate}#2}%
+  \hfill
+  {\sffamily\fontsize{10bp}{12bp}\selectfont\color{Slate}\TickBox\hspace{3bp}A 对\hspace{9bp}\TickBox\hspace{3bp}B 错}\par}%
+  \vspace{3bp}%
+}
+\newcommand{\MCHead}[2]{%
+  {\noindent\NumBadge{#1}\hspace{6bp}%
+  {\ttfamily\fontsize{9.5bp}{11bp}\selectfont\color{Slate}#2}%
+  \hfill
+  {\sffamily\fontsize{10bp}{12bp}\selectfont\color{Slate}1.5 分\hspace{8bp}(\hspace{1.8em})}\par}%
+  \vspace{4bp}%
+}
+\newcommand{\SingleQHead}[4]{%
+  {\noindent\setlength{\fboxsep}{3bp}%
+  \colorbox{Cobalt}{\makebox[24bp][c]{\sffamily\bfseries\fontsize{12bp}{14bp}\selectfont\color{white}#1}}%
+  \hspace{9bp}{\sffamily\bfseries\fontsize{15bp}{18bp}\selectfont\color{Ink}#2}%
+  \hfill
+  {\sffamily\fontsize{11bp}{14bp}\selectfont\color{Slate}#3\hspace{12bp}原创\hspace{3bp}{\ttfamily#4}}\par}%
+  \vspace{6bp}%
+}
+\newcommand{\AnsHead}[2]{%
+  {\noindent\NumBadge{#1}\hspace{7bp}%
+  \setlength{\fboxsep}{2.2bp}%
+  \colorbox{PromptTint}{\sffamily\bfseries\fontsize{10.5bp}{12bp}\selectfont\color{Pine}\hspace{3bp}#2\hspace{3bp}}\par}%
+  \vspace{3.5bp}%
+}
+\newcommand{\SingleAnsHead}[3]{%
+  {\noindent\setlength{\fboxsep}{3bp}%
+  \colorbox{Pine}{\makebox[24bp][c]{\sffamily\bfseries\fontsize{12bp}{14bp}\selectfont\color{white}#1}}%
+  \hspace{9bp}{\sffamily\bfseries\fontsize{15bp}{18bp}\selectfont\color{Ink}#2}%
+  \hfill
+  \setlength{\fboxsep}{3bp}%
+  \colorbox{PromptTint}{\sffamily\bfseries\fontsize{11.5bp}{14bp}\selectfont\color{Pine}\hspace{5bp}#3\hspace{5bp}}\par}%
+  \vspace{7bp}%
+}
+
+% Guiding question band (verbatim-safe)
+\newsavebox{\ThinkBoxSave}
+\newenvironment{Think}[1][\linewidth]{%
+  \par\vspace{1.5bp}%
+  \begin{lrbox}{\ThinkBoxSave}%
+  \begin{minipage}{\dimexpr#1-17bp\relax}%
+  \raggedright\fontsize{10.8bp}{14.8bp}\selectfont\color{Ink}%
+  {\sffamily\bfseries\fontsize{9.5bp}{12bp}\selectfont\color{Pine}先想}\hspace{5bp}%
+}{%
+  \end{minipage}\end{lrbox}%
+  \noindent{\setlength{\fboxsep}{0pt}%
+  \colorbox{PromptTint}{%
+    {\color{Pine}\vrule width 2.5bp}%
+    \hspace{7.5bp}%
+    \raisebox{0pt}[\dimexpr\ht\ThinkBoxSave+4bp\relax][\dimexpr\dp\ThinkBoxSave+4bp\relax]{\usebox{\ThinkBoxSave}}%
+    \hspace{7bp}}}%
+  \par\vspace{3.5bp}%
+}
+
+% Two-column split with exact-height vertical rule (global box save across env group)
+\newsavebox{\SplitL}
+\newsavebox{\SplitR}
+\newsavebox{\SplitLtmp}
+\newsavebox{\SplitRtmp}
+\newlength{\SplitH}
+\newenvironment{LeftCol}[1][\ColW]{%
+  \begin{lrbox}{\SplitLtmp}\begin{minipage}[t]{#1}\vspace{0pt}\raggedright
+}{%
+  \end{minipage}\end{lrbox}\global\setbox\SplitL=\box\SplitLtmp
+}
+\newenvironment{RightCol}[1][\ColW]{%
+  \begin{lrbox}{\SplitRtmp}\begin{minipage}[t]{#1}\vspace{0pt}\raggedright
+}{%
+  \end{minipage}\end{lrbox}\global\setbox\SplitR=\box\SplitRtmp
+}
+\newcommand{\RenderSplit}[1][0pt]{%
+  \setlength{\SplitH}{\dp\SplitL}%
+  \ifdim\dp\SplitR>\SplitH\setlength{\SplitH}{\dp\SplitR}\fi
+  \ifdim#1>\SplitH\setlength{\SplitH}{#1}\fi
+  \noindent\usebox{\SplitL}%
+  \hspace{10.75bp}%
+  \raisebox{-\SplitH}[0pt][0pt]{\color{Rule}\vrule width 0.5bp height \SplitH}%
+  \hspace{10.75bp}%
+  \usebox{\SplitR}\par
+}
+\newcommand{\RowSep}{\vspace{7bp}{\color{Rule}\hrule height 0.5bp}\vspace{8bp}}
+
+% Options formatting
+\newcommand{\OptKey}[1]{{\sffamily\bfseries\color{Cobalt}#1.}}
+\newcommand{\OptGrid}[4]{%
+  \par\vspace{4bp}%
+  \noindent{\fontsize{11.4bp}{15.2bp}\selectfont
+  \begin{tabularx}{\linewidth}{@{}p{0.48\linewidth}@{\hspace{8bp}}X@{}}
+    \OptKey{A}\hspace{4bp}\texttt{#1} & \OptKey{B}\hspace{4bp}\texttt{#2} \\[3.5bp]
+    \OptKey{C}\hspace{4bp}\texttt{#3} & \OptKey{D}\hspace{4bp}\texttt{#4}
+  \end{tabularx}}\par
+}
+\newcommand{\OptCards}[4]{%
+  \par\vspace{2bp}%
+  {\sffamily\fontsize{10bp}{12bp}\selectfont\color{Slate}选项（勾画唯一正确项）}\par\vspace{4bp}%
+  \noindent{\fontsize{12bp}{16bp}\selectfont
+  \begin{tabular}{@{}l@{}}
+    \TickBox\hspace{6bp}\OptKey{A}\hspace{6bp}\texttt{#1} \\[6bp]
+    \TickBox\hspace{6bp}\OptKey{B}\hspace{6bp}\texttt{#2} \\[6bp]
+    \TickBox\hspace{6bp}\OptKey{C}\hspace{6bp}\texttt{#3} \\[6bp]
+    \TickBox\hspace{6bp}\OptKey{D}\hspace{6bp}\texttt{#4}
+  \end{tabular}}\par
+}
+
+% Fill-in-the-blank option rows
+\newcommand{\BlankTag}[1]{%
+  \setlength{\fboxsep}{1.8bp}%
+  \colorbox{Surface}{\makebox[22bp][c]{\sffamily\bfseries\fontsize{10bp}{11.5bp}\selectfont\color{Cobalt}(#1)}}%
+}
+\newcommand{\AnsBlank}[1]{%
+  \noindent{\setlength{\fboxsep}{1.8bp}%
+  \colorbox{PromptTint}{\sffamily\bfseries\fontsize{10.5bp}{12bp}\selectfont\color{Pine}(#1)}}\hspace{5bp}%
+}
+\newcommand{\FillRow}[5]{%
+  \par\noindent{\fontsize{11.5bp}{14.5bp}\selectfont
+  \begin{tabularx}{\textwidth}{@{}p{30bp}@{\hspace{4bp}}p{168bp}@{\hspace{6bp}}p{168bp}@{\hspace{6bp}}p{168bp}@{\hspace{6bp}}X@{}}
+    \BlankTag{#1} & \OptKey{A}\hspace{4bp}\texttt{#2} & \OptKey{B}\hspace{4bp}\texttt{#3} & \OptKey{C}\hspace{4bp}\texttt{#4} & \OptKey{D}\hspace{4bp}\texttt{#5}
+  \end{tabularx}}\par\vspace{1.5bp}%
+}
+\newcommand{\FillRowTwo}[5]{%
+  \par\noindent{\fontsize{11.5bp}{14.5bp}\selectfont
+  \begin{tabularx}{\textwidth}{@{}p{30bp}@{\hspace{4bp}}p{342bp}@{\hspace{12bp}}X@{}}
+    \BlankTag{#1} & \OptKey{A}\hspace{4bp}\texttt{#2} & \OptKey{B}\hspace{4bp}\texttt{#3} \\[2bp]
+                  & \OptKey{C}\hspace{4bp}\texttt{#4} & \OptKey{D}\hspace{4bp}\texttt{#5}
+  \end{tabularx}}\par\vspace{2bp}%
+}
+\newcommand{\FillAnswerStrip}[1]{%
+  \par\vspace{4bp}%
+  {\color{Rule}\hrule height 0.5bp}\vspace{4bp}%
+  {\sffamily\fontsize{10.5bp}{13bp}\selectfont\color{Slate}作答记录\hspace{14bp}#1\par}%
+}
+
+% Scratchpad helpers
+\newcommand{\TraceScratch}[1]{%
+  \par\vspace{12bp}%
+  {\color{Rule}\hrule height 0.5bp}\vspace{5bp}%
+  {\sffamily\fontsize{10bp}{12bp}\selectfont\color{Slate}变量追踪与草稿区}\par
+  \newcount\scratchi\scratchi=0
+  \loop\ifnum\scratchi<#1
+    \vspace{26bp}{\color{Rule!70}\hrule height 0.4bp}%
+    \advance\scratchi by 1
+  \repeat
+}
+\newcommand{\CodeWorkArea}{%
+  \par\vspace{8bp}%
+  {\color{Rule}\hrule height 0.6bp}\vspace{5bp}%
+  {\sffamily\fontsize{10.5bp}{13bp}\selectfont\color{Slate}程序编写区（请写出完整 C11 代码）}\par
+}
+
+% Typographic trace tables
+\newenvironment{TraceTable}[1]{%
+  \par\vspace{3bp}%
+  \begingroup
+  \renewcommand{\arraystretch}{1.18}%
+  \setlength{\tabcolsep}{6bp}%
+  \ttfamily\fontsize{10bp}{13bp}\selectfont
+  \begin{tabular}{@{}#1@{}}
+  \hline
+}{%
+  \\\hline
+  \end{tabular}%
+  \endgroup\par\vspace{3bp}%
+}
+\newenvironment{TraceTableSm}[1]{%
+  \par\vspace{2bp}%
+  \begingroup
+  \renewcommand{\arraystretch}{1.14}%
+  \setlength{\tabcolsep}{4.5bp}%
+  \ttfamily\fontsize{9.2bp}{12bp}\selectfont
+  \begin{tabular}{@{}#1@{}}
+  \hline
+}{%
+  \\\hline
+  \end{tabular}%
+  \endgroup\par\vspace{2bp}%
+}
+\newcommand{\TraceHead}[1]{\sffamily\bfseries\fontsize{9bp}{11.5bp}\selectfont\color{Slate}#1}
+
+% Cover helpers
+\newcommand{\CoverBullet}[1]{%
+  \par\noindent\raisebox{2bp}{\color{Cobalt}\rule{4bp}{4bp}}\hspace{8bp}%
+  \begin{minipage}[t]{\dimexpr\linewidth-12bp\relax}\raggedright\fontsize{12bp}{18bp}\selectfont\color{Ink}#1\end{minipage}\par\vspace{3bp}%
+}
+\newcommand{\CoverSecRow}[5]{%
+  \hyperlink{#1}{\sffamily\bfseries\color{Cobalt}#2} &
+  \hyperlink{#1}{\sffamily\color{Ink}#3} &
+  \hyperlink{#1}{\sffamily\color{Ink}#4} &
+  \hyperlink{#1}{\sffamily\color{Slate}#5} &
+  \hyperlink{#1}{\sffamily\bfseries\color{Cobalt}P.\pageref*{#1}} \\
+}
+
 \begin{document}
 
-\Q{***}
-循环退出时，\verb|sum| 为 4，\verb|n| 为 3。判断这两个结果是否都正确。
-\begin{C}
+% ==================== PAGE 1: COVER ====================
+\hypertarget{cover}{}
+\pdfbookmark[0]{卷首概览}{bm-cover}
+{\color{Cobalt}\hrule height 4bp}
+\vspace{16bp}
+
+\begin{LeftCol}[412bp]
+  {\sffamily\bfseries\fontsize{13bp}{16bp}\selectfont\color{Cobalt}C 语言程序设计 2\par}
+  \vspace{8bp}
+  {\sffamily\bfseries\fontsize{34bp}{42bp}\selectfont\color{Ink}\PaperName\par}
+  \vspace{10bp}
+  {\color{Cobalt}\rule{42bp}{2.5bp}\par}
+  \vspace{12bp}
+  {\fontsize{13.5bp}{21bp}\selectfont\color{Slate}\PaperSubtitle\par}
+  \vspace{22bp}
+  {\color{Rule}\hrule height 0.6bp}
+  \vspace{10bp}
+  \noindent\begin{tabularx}{\linewidth}{@{}X|X|X|X@{}}
+    {\sffamily\fontsize{9.5bp}{12bp}\selectfont\color{Slate}语言标准}\\[-1bp]{\sffamily\bfseries\fontsize{14bp}{18bp}\selectfont\color{Ink}C11} &
+    \hspace{6bp}{\sffamily\fontsize{9.5bp}{12bp}\selectfont\color{Slate}卷面满分}\\[-1bp]\hspace{6bp}{\sffamily\bfseries\fontsize{14bp}{18bp}\selectfont\color{Ink}100 分} &
+    \hspace{6bp}{\sffamily\fontsize{9.5bp}{12bp}\selectfont\color{Slate}题目总数}\\[-1bp]\hspace{6bp}{\sffamily\bfseries\fontsize{14bp}{18bp}\selectfont\color{Ink}38 题} &
+    \hspace{6bp}{\sffamily\fontsize{9.5bp}{12bp}\selectfont\color{Slate}建议时长}\\[-1bp]\hspace{6bp}{\sffamily\bfseries\fontsize{14bp}{18bp}\selectfont\color{Ink}120 分钟}
+  \end{tabularx}
+  \vspace{10bp}
+  {\color{Rule}\hrule height 0.6bp}
+  \vspace{22bp}
+  {\sffamily\bfseries\fontsize{12bp}{15bp}\selectfont\color{Ink}作答说明\par}
+  \vspace{4bp}
+  \CoverBullet{客观题与片段代码默认已包含所需标准头文件，输入均符合题设范围。}
+  \CoverBullet{判断题每页 4 题（末组 2 题），单选题每页 2 题；程序阅读、程序填空与编程题均为每页 1 题。}
+  \CoverBullet{每组或每道试题的紧邻下一页为对应答案与引导式解析，点击页脚可跳过解析直达下一题页。}
+  \CoverBullet{编程题仅使用基本数据类型、条件与循环、普通数组、函数及标准输入输出。}
+\end{LeftCol}
+\begin{RightCol}[306bp]
+  {\setlength{\fboxsep}{0pt}%
+  \colorbox{Surface}{%
+    \begin{minipage}{\linewidth}
+      {\color{Cobalt}\hrule height 2bp}
+      \vspace{12bp}
+      \hspace{14bp}\begin{minipage}{\dimexpr\linewidth-28bp\relax}
+        {\sffamily\bfseries\fontsize{13bp}{16bp}\selectfont\color{Ink}试卷结构与快速跳转\par}
+        \vspace{3bp}
+        {\sffamily\fontsize{10bp}{13bp}\selectfont\color{Slate}点击任意大题可直接跳转至起始页\par}
+        \vspace{10bp}
+        {\renewcommand{\arraystretch}{1.65}\setlength{\tabcolsep}{3.5bp}\fontsize{10.5bp}{13bp}\selectfont
+        \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+          \hline
+          \TraceHead{题型} & \TraceHead{题号} & \TraceHead{分值} & \TraceHead{版式} & \TraceHead{页码} \\\hline
+          \CoverSecRow{sec-tf}{一、判断题}{1--10}{10 分}{4 题/页}
+          \CoverSecRow{sec-mc}{二、单选题}{11--30}{30 分}{2 题/页}
+          \CoverSecRow{sec-read}{三、程序阅读}{31--32}{8 分}{1 题/页}
+          \CoverSecRow{sec-fill}{四、程序填空}{33--35}{22 分}{1 题/页}
+          \CoverSecRow{sec-code}{五、编程题}{36--38}{30 分}{1 题/页}
+          \hline
+          {\sffamily\bfseries\color{Ink}合计} & {\sffamily\bfseries 38 题} & {\sffamily\bfseries 100 分} & & {\sffamily\bfseries \pageref*{LastPage} 页} \\
+        \end{tabularx}}
+        \vspace{14bp}
+      \end{minipage}\hspace{14bp}
+    \end{minipage}}}
+  \vspace{18bp}
+  {\sffamily\fontsize{10.5bp}{15bp}\selectfont\color{Slate}
+    \raisebox{1bp}{\color{Cobalt}\rule{10bp}{6bp}}\hspace{5bp}蓝色顶栏为试题页\hspace{18bp}%
+    \raisebox{1bp}{\color{Pine}\rule{10bp}{6bp}}\hspace{5bp}松绿顶栏为解析页\par}
+  \vspace{14bp}
+  \noindent\hyperlink{sec-tf}{%
+    \setlength{\fboxsep}{7bp}%
+    \colorbox{Cobalt}{\makebox[\dimexpr\linewidth-14bp\relax][c]{\sffamily\bfseries\fontsize{12bp}{14bp}\selectfont\color{white}开始作答（进入第 1 题）}}}
+\end{RightCol}
+\RenderSplit[425bp]
+
+\par\vfill
+{\color{Rule}\hrule height 0.5bp}
+\vspace{5bp}
+{\sffamily\fontsize{10.5bp}{13bp}\selectfont\color{Slate}iPad 4:3 横屏手写版\hfill C 语言程序设计 2\hspace{8bp}\PaperName\hspace{14bp}{\bfseries\color{Ink}1}\,/\,\pageref*{LastPage}\par}
+
+% ==================== SECTION 1: 判断题 (1-10) ====================
+\PageHeader{Cobalt}{一、判断题}{第 1--4 题\quad 每题 1 分\quad 共 10 分}{sec-tf}
+\label{sec-tf}
+\pdfbookmark[0]{一、判断题（1--10 题）}{bm-sec-tf}
+\pdfbookmark[1]{第 1--4 题}{bm-q-tf1}
+
+\begin{LeftCol}
+  \fontsize{12bp}{17.2bp}\selectfont
+  \TFHead{1}{***}
+  循环退出时，\verb|sum| 为 4，\verb|n| 为 3。判断这两个结果是否都正确。
+  \begin{C}
 int n = 1, sum = 0;
 do {
     if (n == 2) continue;
     sum += n;
 } while (++n < 5 && sum < 4);
-\end{C}
-\answer{B · 错}
-遇到 \verb|continue| 后，下一步是直接进入循环体开头，还是先检查循环条件？
-
-在这个循环里，跳过本轮剩余语句后仍要计算末尾的条件。每次判断都先给 \verb|n| 加一。
-\begin{C}
-n (in)     sum (after body)     n (after ++n)     repeat
-   1              1                    2            yes
-   2              1                    3            yes
-   3              4                    4            no
-\end{C}
-最后一轮先得到和 4。随后自增仍会发生，左侧比较成立，右侧比较失败。退出时两个变量都是 4。
-
-\Q{***}
-函数 \verb|memcmp| 按指定字节数比较两段内存，相同则返回 0。执行后 \verb|same| 为 1，但只有 \verb|a| 能直接作为以空字符结尾的字符串传给 \verb|strlen|。
-\begin{C}
+  \end{C}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.2bp}\selectfont
+  \TFHead{2}{***}
+  函数 \verb|memcmp| 按指定字节数比较两段内存，相同则返回 0。执行后 \verb|same| 为 1，但只有 \verb|a| 能直接作为以空字符结尾的字符串传给 \verb|strlen|。
+  \begin{C}
 char a[4] = "map";
 char b[3] = "map";
 int same = (memcmp(a, b, sizeof b) == 0);
-\end{C}
-\answer{A · 对}
-逐格写下两个数组，哪个数组有位置存放第 4 个字节？
-
-C11 允许用恰好能容纳全部可见字符的数组接收字符串初值。数组 \verb|a| 存放 m、a、p 和结束符，数组 \verb|b| 只有 m、a、p。
-
-\verb|memcmp| 按指定的字节数比较，三对字节完全相同，返回 0，于是 \verb|same| 为 1。\verb|strlen| 需要读到结束符，在 \verb|b| 内找不到它，不能据此推断长度为 3。
-
-\Q{***}
-以下两种累加方式加入的总量都是 0.5。执行后，\verb|m| 比 \verb|n| 大 1。
-\begin{C}
+  \end{C}
+\end{RightCol}
+\RenderSplit[200bp]
+\RowSep
+\begin{LeftCol}
+  \fontsize{12bp}{17.2bp}\selectfont
+  \TFHead{3}{***}
+  以下两种累加方式加入的总量都是 0.5。执行后，\verb|m| 比 \verb|n| 大 1。
+  \begin{C}
 int m = -7, n = -7;
 m += 0.25;
 m += 0.25;
 n += 0.50;
-\end{C}
-\answer{A · 对}
-第一次给 \verb|m| 赋值后，下一条语句读到的是 $-6.75$ 还是 $-6$？
-
-每次复合赋值都先执行浮点加法，然后把结果存回整数变量。转换向零截断，因此第一次把 $-6.75$ 存成 $-6$，第二次把 $-5.75$ 存成 $-5$。
-
-\verb|n| 只写回一次，$-6.5$ 存成 $-6$。最后 $-5-(-6)=1$。若两个变量都改用 \verb|double|，这组数据的两种加法就会得到同一个结果。
-
-\Q{***}
-执行后，\verb|cols| 为 4，且行号 \verb|row| 已从 0 增加到 1。
-\begin{C}
+  \end{C}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.2bp}\selectfont
+  \TFHead{4}{***}
+  执行后，\verb|cols| 为 4，且行号 \verb|row| 已从 0 增加到 1。
+  \begin{C}
 int a[3][4] = {{0}};
 int row = 0;
 size_t cols = sizeof a[row++] / sizeof a[0][0];
-\end{C}
-\answer{B · 错}
-分子里下标表达式的类型是什么？确定这个类型的大小需要执行自增吗？
+  \end{C}
+\end{RightCol}
+\RenderSplit[190bp]
+\PageFooter{判断下列各题说法是否正确（A 对 / B 错）}{a-tf-1}{查看本页解析}{q-tf-2}
 
-\verb|a[row++]| 的类型是含 4 个整数的数组。它直接作为 \verb|sizeof| 的操作数，仍按整行求大小。除以单个整数所占的字节数，确实得到 4。
+\PageHeader{Pine}{一、判断题}{第 1--4 题答案与解析}{a-tf-1}
+\pdfbookmark[1]{第 1--4 题解析}{bm-a-tf1}
 
-这里的行宽是常量，求大小不需要计算下标，\verb|row++| 没有执行。最终行号仍为 0。两个结论中只有前一个成立。
+\begin{LeftCol}
+  \fontsize{11.5bp}{16.2bp}\selectfont\setlength{\parskip}{3.5bp}
+  \AnsHead{1}{B 错}
+  \begin{Think}
+  遇到 \verb|continue| 后，下一步是直接进入循环体开头，还是先检查循环条件？
+  \end{Think}
+  在这个循环里，跳过本轮剩余语句后仍要计算末尾的条件。每次判断都先给 \verb|n| 加一。
+  \begin{TraceTableSm}{cccc}
+    \TraceHead{n (in)} & \TraceHead{sum (after body)} & \TraceHead{n (after ++n)} & \TraceHead{repeat} \\\hline
+    1 & 1 & 2 & yes \\
+    2 & 1 & 3 & yes \\
+    3 & 4 & 4 & no
+  \end{TraceTableSm}
+  最后一轮先得到和 4。随后自增仍会发生，左侧比较成立，右侧比较失败。退出时两个变量都是 4。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{11.5bp}{16.2bp}\selectfont\setlength{\parskip}{3.5bp}
+  \AnsHead{2}{A 对}
+  \begin{Think}
+  逐格写下两个数组，哪个数组有位置存放第 4 个字节？
+  \end{Think}
+  C11 允许用恰好能容纳全部可见字符的数组接收字符串初值。数组 \verb|a| 存放 m、a、p 和结束符，数组 \verb|b| 只有 m、a、p。
 
-\Q{***}
-按 C11 编译，这段程序合法，且输出 11。
-\begin{C}
+  \verb|memcmp| 按指定的字节数比较，三对字节完全相同，返回 0，于是 \verb|same| 为 1。\verb|strlen| 需要读到结束符，在 \verb|b| 内找不到它，不能据此推断长度为 3。
+\end{RightCol}
+\RenderSplit[210bp]
+\RowSep
+\begin{LeftCol}
+  \fontsize{11.5bp}{16.2bp}\selectfont\setlength{\parskip}{3.5bp}
+  \AnsHead{3}{A 对}
+  \begin{Think}
+  第一次给 \verb|m| 赋值后，下一条语句读到的是 $-6.75$ 还是 $-6$？
+  \end{Think}
+  每次复合赋值都先执行浮点加法，然后把结果存回整数变量。转换向零截断，因此第一次把 $-6.75$ 存成 $-6$，第二次把 $-5.75$ 存成 $-5$。
+
+  \verb|n| 只写回一次，$-6.5$ 存成 $-6$。最后 $-5-(-6)=1$。若两个变量都改用 \verb|double|，这组数据的两种加法就会得到同一个结果。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{11.5bp}{16.2bp}\selectfont\setlength{\parskip}{3.5bp}
+  \AnsHead{4}{B 错}
+  \begin{Think}
+  分子里下标表达式的类型是什么？确定这个类型的大小需要执行自增吗？
+  \end{Think}
+  \verb|a[row++]| 的类型是含 4 个整数的数组。它直接作为 \verb|sizeof| 的操作数，仍按整行求大小。除以单个整数所占的字节数，确实得到 4。
+
+  这里的行宽是常量，求大小不需要计算下标，\verb|row++| 没有执行。最终行号仍为 0。两个结论中只有前一个成立。
+\end{RightCol}
+\RenderSplit[195bp]
+\PageFooter{}{sec-tf}{返回本页题目}{q-tf-2}
+
+% --- 判断题 5-8 ---
+\PageHeader{Cobalt}{一、判断题}{第 5--8 题\quad 每题 1 分\quad 共 10 分}{q-tf-2}
+\pdfbookmark[1]{第 5--8 题}{bm-q-tf2}
+
+\begin{LeftCol}
+  \fontsize{12bp}{17bp}\selectfont
+  \TFHead{5}{***}
+  按 C11 编译，这段程序合法，且输出 11。
+  \begin{C}[basicstyle=\ttfamily\fontsize{10.4bp}{13.6bp}\selectfont]
 #include <stdio.h>
 int main(void) {
     int step(int);
@@ -122,122 +530,183 @@ int main(void) {
 int step(int x) {
     return 2 * x + 1;
 }
-\end{C}
-\answer{A · 对}
-在 \verb|main| 里面，紧跟 \verb|int step(int)| 的是分号还是函数体？
-
-分号结束的是函数声明，它告诉编译器参数和返回值的类型。带花括号的函数定义位于 \verb|main| 结束之后，处在文件作用域。
-
-在调用表达式里，先用 2 求得 $2\times2+1=5$，再把 5 作为外层实参，得到 11。把整个函数定义移进 \verb|main| 内才会违反标准 C 的规则。
-
-\Q{****}
-下面的循环从后往前统计末尾连续的零。循环结束时，\verb|z| 为 2，且 \verb|p| 指向这两个零中靠左的一个。
-\begin{C}
+  \end{C}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17bp}\selectfont
+  \TFHead{6}{****}
+  下面的循环从后往前统计末尾连续的零。循环结束时，\verb|z| 为 2，且 \verb|p| 指向这两个零中靠左的一个。
+  \begin{C}
 int a[] = {7, 3, 0, 0};
 int *p = a + 4;
 int z = 0;
 while (p > a && *--p == 0)
     ++z;
-\end{C}
-\answer{B · 错}
-最后一次比较不相等时，指针是否已经移动？
-
-\verb|p| 最初指向末尾之后。前两次先移到下标 3 和 2，再取出 0，计数达到 2。第三次仍满足 \verb|p > a|，先移到下标 1，读到 3 才结束。
-
-因此 \verb|p| 留在 3 所在的位置，首个零的地址是 \verb|p+1|。若数组全为零，指针到达首元素后左侧条件会阻止下一次前移。
-
-\Q{***}
-下列两次宏调用的实参相同。因为定义 \verb|NEXT| 时步长为 2，所以 \verb|a| 和 \verb|b| 都会初始化为 5。
-\begin{C}
+  \end{C}
+\end{RightCol}
+\RenderSplit[205bp]
+\RowSep
+\begin{LeftCol}
+  \fontsize{12bp}{17bp}\selectfont
+  \TFHead{7}{***}
+  下列两次宏调用的实参相同。因为定义 \verb|NEXT| 时步长为 2，所以 \verb|a| 和 \verb|b| 都会初始化为 5。
+  \begin{C}
 #define STEP 2
 #define NEXT(x) ((x) + STEP)
 int a = NEXT(3);
 #undef STEP
 #define STEP 5
 int b = NEXT(3);
-\end{C}
-\answer{B · 错}
-预处理器保存宏的替换内容时，会把其中的 \verb|STEP| 固定成当时的数值吗？
-
-替换内容里保留着名字 \verb|STEP|。每次展开 \verb|NEXT(3)| 后，预处理器还会重新扫描替换得到的记号。
-
-第一次步长为 2，得到 \verb|((3) + 2)|，结果为 5。
-
-第二次步长为 5，得到 \verb|((3) + 5)|，结果为 8。
-
-\Q{****}
-以下代码执行后，\verb|a.name| 为 \verb|Eat|，\verb|b.name| 为 \verb|cat|。两个结构体中的指针仍指向同一处。
-\begin{C}
+  \end{C}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17bp}\selectfont
+  \TFHead{8}{****}
+  以下代码执行后，\verb|a.name| 为 \verb|Eat|，\verb|b.name| 为 \verb|cat|。两个结构体中的指针仍指向同一处。
+  \begin{C}
 struct Tag { char name[4]; char *p; };
 struct Tag a = {"bat", NULL};
 a.p = a.name;
 struct Tag b = a;
 b.name[0] = 'c';
 b.p[0] = 'E';
-\end{C}
-\answer{A · 对}
-复制结构体时，指针会自动改为指向副本里的数组吗？
+  \end{C}
+\end{RightCol}
+\RenderSplit[205bp]
+\PageFooter{判断下列各题说法是否正确（A 对 / B 错）}{a-tf-2}{查看本页解析}{q-tf-3}
 
-数组成员会复制各个字符，因此两个数组最初都保存 \verb|bat|。指针成员复制的是地址，两个地址都指向 \verb|a.name| 的首字符。
+\PageHeader{Pine}{一、判断题}{第 5--8 题答案与解析}{a-tf-2}
+\pdfbookmark[1]{第 5--8 题解析}{bm-a-tf2}
 
-第一处写入直接修改副本中的数组，得到 \verb|cat|。第二处通过指针改到原对象中的数组，得到 \verb|Eat|。若希望副本指向自己的数组，复制后还要显式执行 \verb|b.p = b.name;|。
+\begin{LeftCol}
+  \fontsize{11.5bp}{16.2bp}\selectfont\setlength{\parskip}{3.5bp}
+  \AnsHead{5}{A 对}
+  \begin{Think}
+  在 \verb|main| 里面，紧跟 \verb|int step(int)| 的是分号还是函数体？
+  \end{Think}
+  分号结束的是函数声明，它告诉编译器参数和返回值的类型。带花括号的函数定义位于 \verb|main| 结束之后，处在文件作用域。
 
-\Q{***}
-文本文件只含一行 \verb|Hi| 及换行符。\verb|fp| 初始位于文件开头，读操作和定位均无错误。执行后，\verb|before|、\verb|after| 和 \verb|c| 的值依次为 1、0 和字符 \verb|'H'|。
-\begin{C}
+  在调用表达式里，先用 2 求得 $2\times2+1=5$，再把 5 作为外层实参，得到 11。把整个函数定义移进 \verb|main| 内才会违反标准 C 的规则。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{11.5bp}{16.2bp}\selectfont\setlength{\parskip}{3.5bp}
+  \AnsHead{6}{B 错}
+  \begin{Think}
+  最后一次比较不相等时，指针是否已经移动？
+  \end{Think}
+  \verb|p| 最初指向末尾之后。前两次先移到下标 3 和 2，再取出 0，计数达到 2。第三次仍满足 \verb|p > a|，先移到下标 1，读到 3 才结束。
+
+  因此 \verb|p| 留在 3 所在的位置，首个零的地址是 \verb|p+1|。若数组全为零，指针到达首元素后左侧条件会阻止下一次前移。
+\end{RightCol}
+\RenderSplit[200bp]
+\RowSep
+\begin{LeftCol}
+  \fontsize{11.5bp}{16.2bp}\selectfont\setlength{\parskip}{3.5bp}
+  \AnsHead{7}{B 错}
+  \begin{Think}
+  预处理器保存宏的替换内容时，会把其中的 \verb|STEP| 固定成当时的数值吗？
+  \end{Think}
+  替换内容里保留着名字 \verb|STEP|。每次展开 \verb|NEXT(3)| 后，预处理器还会重新扫描替换得到的记号。
+
+  第一次步长为 2，得到 \verb|((3) + 2)|，结果为 5。
+
+  第二次步长为 5，得到 \verb|((3) + 5)|，结果为 8。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{11.5bp}{16.2bp}\selectfont\setlength{\parskip}{3.5bp}
+  \AnsHead{8}{A 对}
+  \begin{Think}
+  复制结构体时，指针会自动改为指向副本里的数组吗？
+  \end{Think}
+  数组成员会复制各个字符，因此两个数组最初都保存 \verb|bat|。指针成员复制的是地址，两个地址都指向 \verb|a.name| 的首字符。
+
+  第一处写入直接修改副本中的数组，得到 \verb|cat|。第二处通过指针改到原对象中的数组，得到 \verb|Eat|。若希望副本指向自己的数组，复制后还要显式执行 \verb|b.p = b.name;|。
+\end{RightCol}
+\RenderSplit[205bp]
+\PageFooter{}{q-tf-2}{返回本页题目}{q-tf-3}
+
+% --- 判断题 9-10 ---
+\PageHeader{Cobalt}{一、判断题}{第 9--10 题\quad 每题 1 分\quad 共 10 分}{q-tf-3}
+\pdfbookmark[1]{第 9--10 题}{bm-q-tf3}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \TFHead{9}{***}
+  文本文件只含一行 \verb|Hi| 及换行符。\verb|fp| 初始位于文件开头，读操作和定位均无错误。执行后，\verb|before|、\verb|after| 和 \verb|c| 的值依次为 1、0 和字符 \verb|'H'|。
+  \begin{C}
 int c;
 while ((c = fgetc(fp)) != EOF) { }
 int before = feof(fp) != 0;
 rewind(fp);
 int after = feof(fp) != 0;
 c = fgetc(fp);
-\end{C}
-\answer{A · 对}
-读完换行符后还会尝试读取吗？回到开头又会怎样影响文件结束标志？
-
-循环在读完换行符后再尝试一次读取，此时才因到达末尾而返回 \verb|EOF|。于是 \verb|feof(fp)| 的结果非零，与 0 比较得到 1。
-
-\verb|rewind| 把文件位置移回开头，同时清除文件结束标志。第二次检查得到 0，重新读取的第一个字符是 H。
-
-\Q{***}
-以下循环统计开头连续出现的 2。若把逻辑与左右两个条件互换，循环仍能安全地得到相同结果。
-\begin{C}
+  \end{C}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \TFHead{10}{***}
+  以下循环统计开头连续出现的 2。若把逻辑与左右两个条件互换，循环仍能安全地得到相同结果。
+  \begin{C}
 int a[] = {2, 2, 2, 2};
 int i = 0, count = 0;
 while (i < 4 && a[i] == 2) {
     ++count;
     ++i;
 }
-\end{C}
-\answer{B · 错}
-最后一个元素被计入后，下一次条件判断会用到哪个下标？
+  \end{C}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{判断下列各题说法是否正确（A 对 / B 错）}{a-tf-3}{查看本页解析}{sec-mc}
 
-原程序中，前四轮结束后 \verb|i| 和 \verb|count| 都等于 4。下一次先检查范围，左边为假，右边不再求值，循环安全地结束。
+\PageHeader{Pine}{一、判断题}{第 9--10 题答案与解析}{a-tf-3}
+\pdfbookmark[1]{第 9--10 题解析}{bm-a-tf3}
 
-若交换顺序，就会先读取 \verb|a[4]|，产生越界访问，行为未定义。即使某次测试碰巧输出 4，也无法证明程序正确。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{9}{A 对}
+  \begin{Think}
+  读完换行符后还会尝试读取吗？回到开头又会怎样影响文件结束标志？
+  \end{Think}
+  循环在读完换行符后再尝试一次读取，此时才因到达末尾而返回 \verb|EOF|。于是 \verb|feof(fp)| 的结果非零，与 0 比较得到 1。
 
-\Q{***}
-计时器允许出现负偏移量。把整数秒数 $t$（$-180\le t\le180$）写成 $60m+s$，要求 $0\le s<60$。当余数为负时，哪段代码能同时满足这两个条件？
-\begin{C}
+  \verb|rewind| 把文件位置移回开头，同时清除文件结束标志。第二次检查得到 0，重新读取的第一个字符是 H。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{10}{B 错}
+  \begin{Think}
+  最后一个元素被计入后，下一次条件判断会用到哪个下标？
+  \end{Think}
+  原程序中，前四轮结束后 \verb|i| 和 \verb|count| 都等于 4。下一次先检查范围，左边为假，右边不再求值，循环安全地结束。
+
+  若交换顺序，就会先读取 \verb|a[4]|，产生越界访问，行为未定义。即使某次测试碰巧输出 4，也无法证明程序正确。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-tf-3}{返回本页题目}{sec-mc}
+
+% ==================== SECTION 2: 单选题 (11-30) ====================
+\PageHeader{Cobalt}{二、单选题}{第 11--12 题\quad 每题 1.5 分\quad 共 30 分}{sec-mc}
+\label{sec-mc}
+\pdfbookmark[0]{二、单选题（11--30 题）}{bm-sec-mc}
+\pdfbookmark[1]{第 11--12 题}{bm-q-mc1}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{11}{***}
+  计时器允许出现负偏移量。把整数秒数 $t$（$-180\le t\le180$）写成 $60m+s$，要求 $0\le s<60$。当余数为负时，哪段代码能同时满足这两个条件？
+  \begin{C}
 int m = t / 60, s = t % 60;
 if (s < 0) {
     ______
 }
-\end{C}
-\begin{options}
-A. ++m; s += 60;                 B. --m; s = -s;
-C. --m; s += 60;                 D. s += 60;
-\end{options}
-\answer{C}
-先试 $t=-137$。在 C11 中，整数除法的商向零截断，最初得到的商和余数各是多少？
-
-商为 $-2$，余数为 $-17$。给余数加 60 后得到 43，总量也会随之增大 60，因此分钟数必须减 1。还原得 $60\times(-3)+43=-137$。
-
-一般地，负余数在 $-59$ 到 $-1$ 之间，加 60 后一定合格，且 $60(m-1)+(s+60)=60m+s$。A 和 D 会改变总秒数。B 在本例中还原得到 $-163$，也不符合要求。
-
-\Q{***}
-标签中的数字按出现次序依次乘以 1、2、3 等权重。程序输出的数字个数和校验位是什么？
-\begin{C}
+  \end{C}
+  \OptGrid{++m; s += 60;}{--m; s = -s;}{--m; s += 60;}{s += 60;}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{12}{***}
+  标签中的数字按出现次序依次乘以 1、2、3 等权重。程序输出的数字个数和校验位是什么？
+  \begin{C}
 char tag[] = "70-24";
 int k = 0, total = 0;
 for (int i = 0; tag[i]; ++i) {
@@ -245,92 +714,127 @@ for (int i = 0; tag[i]; ++i) {
     total += (tag[i] - '0') * (++k);
 }
 printf("%d %d", k, total % 10);
-\end{C}
-\begin{options}
-A. 3 3           B. 4 9           C. 4 5           D. 4 3
-\end{options}
-\answer{B}
-字符 0 的贡献是零，它还会占用一个权重吗？分隔符又怎样处理？
+  \end{C}
+  \OptGrid{3 3}{4 9}{4 5}{4 3}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-1}{查看本页解析}{q-mc-2}
 
-读到字符 0 时会执行自增，权重从 1 变成 2。连字符使本轮直接跳到循环更新，只有下标前进，权重不变。
-\begin{C}
-digit         7     0     2     4
-weight        1     2     3     4
-total         7     7    13    29
-\end{C}
-共 4 个数字，29 的个位为 9。A 漏掉 0，C 把原下标加一当作权重，D 直接累加了数字。
+\PageHeader{Pine}{二、单选题}{第 11--12 题答案与解析}{a-mc-1}
+\pdfbookmark[1]{第 11--12 题解析}{bm-a-mc1}
 
-\Q{****}
-仓库每次尝试取货都先检查余量。以下循环退出时，打印的两个值是什么？
-\begin{C}
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{11}{选 C}
+  \begin{Think}
+  先试 $t=-137$。在 C11 中，整数除法的商向零截断，最初得到的商和余数各是多少？
+  \end{Think}
+  商为 $-2$，余数为 $-17$。给余数加 60 后得到 43，总量也会随之增大 60，因此分钟数必须减 1。还原得 $60\times(-3)+43=-137$。
+
+  一般地，负余数在 $-59$ 到 $-1$ 之间，加 60 后一定合格，且 $60(m-1)+(s+60)=60m+s$。A 和 D 会改变总秒数。B 在本例中还原得到 $-163$，也不符合要求。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{12}{选 B}
+  \begin{Think}
+  字符 0 的贡献是零，它还会占用一个权重吗？分隔符又怎样处理？
+  \end{Think}
+  读到字符 0 时会执行自增，权重从 1 变成 2。连字符使本轮直接跳到循环更新，只有下标前进，权重不变。
+  \begin{TraceTable}{lrrrr}
+    \TraceHead{digit}  & 7 & 0 & 2  & 4  \\\hline
+    \TraceHead{weight} & 1 & 2 & 3  & 4  \\
+    \TraceHead{total}  & 7 & 7 & 13 & 29
+  \end{TraceTable}
+  共 4 个数字，29 的个位为 9。A 漏掉 0，C 把原下标加一当作权重，D 直接累加了数字。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{sec-mc}{返回本页题目}{q-mc-2}
+
+% --- 单选题 13-14 ---
+\PageHeader{Cobalt}{二、单选题}{第 13--14 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-2}
+\pdfbookmark[1]{第 13--14 题}{bm-q-mc2}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{13}{****}
+  仓库每次尝试取货都先检查余量。以下循环退出时，打印的两个值是什么？
+  \begin{C}
 int left = 9, rounds = 0;
 while (left-- > 0 && ++rounds < 4)
     left -= 2;
 printf("%d %d", left, rounds);
-\end{C}
-\begin{options}
-A. 0 3           B. 0 4           C. -1 4          D. -1 3
-\end{options}
-\answer{D}
-最后一次检查时，即使比较失败，左边的自减还会执行吗？
-
-每次左侧都拿自减前的值比较。前三次条件成立，循环体又各减去 2。
-\begin{C}
-test    left(in)   left(after --)    rounds    left(out)
- 1          9              8            1          6
- 2          6              5            2          3
- 3          3              2            3          0
- 4          0             -1            3         -1
-\end{C}
-第 4 次用旧值 0 比较，左侧为假，右侧自增被跳过。A 漏算最后一次自减，C 多执行了右侧自增，B 同时犯了这两个错误。
-
-\Q{***}
-一条记录用短横线分隔日期和批号。程序从字符串中读取部分字段，输出什么？
-\begin{C}
+  \end{C}
+  \OptGrid{0 3}{0 4}{-1 4}{-1 3}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{14}{***}
+  一条记录用短横线分隔日期和批号。程序从字符串中读取部分字段，输出什么？
+  \begin{C}[basicstyle=\ttfamily\fontsize{10.1bp}{13.8bp}\selectfont]
 int day = 0, id = 0;
 char mark = '?';
 int n = sscanf("07-302K", "%2d-%*2d%d%c", &day, &id, &mark);
 printf("%d %d %d %c", n, day, id, mark);
-\end{C}
-\begin{options}
-A. 3 7 2 K        B. 4 7 2 K        C. 3 7 302 K       D. 2 7 0 ?
-\end{options}
-\answer{A}
-格式中的星号会让转换停止，还是让程序读走字符却不保存？
+  \end{C}
+  \OptGrid{3 7 2 K}{4 7 2 K}{3 7 302 K}{2 7 0 ?}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-2}{查看本页解析}{q-mc-3}
 
-第一个整数转换最多取两位，读到 07，按十进制存为 7。短横线按原样匹配。接着 \verb|%*2d| 读取 30，不使用实参，也不计入成功赋值次数。
+\PageHeader{Pine}{二、单选题}{第 13--14 题答案与解析}{a-mc-2}
+\pdfbookmark[1]{第 13--14 题解析}{bm-a-mc2}
 
-余下 \verb|2K|，整数和字符各赋值一次。三次赋值成功，排除 B、D。C 忽略了已经被读走的两位数字。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{13}{选 D}
+  \begin{Think}
+  最后一次检查时，即使比较失败，左边的自减还会执行吗？
+  \end{Think}
+  每次左侧都拿自减前的值比较。前三次条件成立，循环体又各减去 2。
+  \begin{TraceTableSm}{rrrrr}
+    \TraceHead{test} & \TraceHead{left(in)} & \TraceHead{after --} & \TraceHead{rounds} & \TraceHead{left(out)} \\\hline
+    1 & 9 & 8  & 1 & 6  \\
+    2 & 6 & 5  & 2 & 3  \\
+    3 & 3 & 2  & 3 & 0  \\
+    4 & 0 & -1 & 3 & -1
+  \end{TraceTableSm}
+  第 4 次用旧值 0 比较，左侧为假，右侧自增被跳过。A 漏算最后一次自减，C 多执行了右侧自增，B 同时犯了这两个错误。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{14}{选 A}
+  \begin{Think}
+  格式中的星号会让转换停止，还是让程序读走字符却不保存？
+  \end{Think}
+  第一个整数转换最多取两位，读到 07，按十进制存为 7。短横线按原样匹配。接着 \verb|%*2d| 读取 30，不使用实参，也不计入成功赋值次数。
 
-\Q{****}
-两个宏分别用于加一和乘三。下面把它们按不同顺序嵌套，程序实际打印什么？
-\begin{C}
+  余下 \verb|2K|，整数和字符各赋值一次。三次赋值成功，排除 B、D。C 忽略了已经被读走的两位数字。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-2}{返回本页题目}{q-mc-3}
+
+% --- 单选题 15-16 ---
+\PageHeader{Cobalt}{二、单选题}{第 15--16 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-3}
+\pdfbookmark[1]{第 15--16 题}{bm-q-mc3}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{15}{****}
+  两个宏分别用于加一和乘三。下面把它们按不同顺序嵌套，程序实际打印什么？
+  \begin{C}
 #define NEXT(x) x + 1
 #define TRIPLE(y) (3 * y)
 int a = TRIPLE(NEXT(2));
 int b = NEXT(TRIPLE(2)) * 2;
 printf("%d %d", a, b);
-\end{C}
-\begin{options}
-A. 7 14          B. 7 8           C. 9 14          D. 9 8
-\end{options}
-\answer{B}
-先把宏调用写成普通表达式。哪个乘号只乘到了加号一侧的数？
-\begin{C}
-int a = (3 * 2 + 1);
-int b = (3 * 2) + 1 * 2;
-\end{C}
-第一行先乘后加，得到 7。第二行中，末尾的乘号只作用于 1，得到 $6+2=8$。
-
-A、C 把第二行的加法放到了乘法之前，C、D 在第一行也先算了加法。若希望两个结果分别为 9 和 14，可以这样补齐括号。
-\begin{C}
-#define NEXT(x) ((x) + 1)
-#define TRIPLE(y) (3 * (y))
-\end{C}
-
-\Q{***}
-在循环内使用 \verb|switch| 时，以下程序打印什么？
-\begin{C}
+  \end{C}
+  \OptGrid{7 14}{7 8}{9 14}{9 8}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{16}{***}
+  在循环内使用 \verb|switch| 时，以下程序打印什么？
+  \begin{C}
 int s = 0, hits = 0;
 for (int i = 0; i < 6; ++i) {
     switch (i % 3) {
@@ -341,114 +845,184 @@ for (int i = 0; i < 6; ++i) {
     ++hits;
 }
 printf("%d %d", s, hits);
-\end{C}
-\begin{options}
-A. -4 4          B. -4 6          C. 0 1           D. -4 2
-\end{options}
-\answer{A}
-两个跳转语句分别把执行位置移到哪里？哪些轮次能到达计数语句？
+  \end{C}
+  \OptGrid{-4 4}{-4 6}{0 1}{-4 2}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-3}{查看本页解析}{q-mc-4}
 
-余数为 0 时，\verb|break| 仅退出选择结构，轮次 0、3 会执行计数。余数为 1 时，\verb|continue| 直接转到循环更新，轮次 1、4 跳过计数。轮次 2、5 走默认分支，也会计数。
+\PageHeader{Pine}{二、单选题}{第 15--16 题答案与解析}{a-mc-3}
+\pdfbookmark[1]{第 15--16 题解析}{bm-a-mc3}
 
-所以 $s=0-2+3-5=-4$，计数为 4。B 计入了被跳过的两轮，C 过早终止循环，D 漏掉了执行 \verb|break| 的两轮。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{15}{选 B}
+  \begin{Think}
+  先把宏调用写成普通表达式。哪个乘号只乘到了加号一侧的数？
+  \end{Think}
+  \begin{C}
+int a = (3 * 2 + 1);
+int b = (3 * 2) + 1 * 2;
+  \end{C}
+  第一行先乘后加，得到 7。第二行中，末尾的乘号只作用于 1，得到 $6+2=8$。
 
-\Q{****}
-每一行都叠加上一行按列逆序排列的值。下列代码打印的最后一行是什么？
-\begin{C}
+  A、C 把第二行的加法放到了乘法之前，C、D 在第一行也先算了加法。若希望两个结果分别为 9 和 14，可以这样补齐括号：
+  \begin{C}
+#define NEXT(x) ((x) + 1)
+#define TRIPLE(y) (3 * (y))
+  \end{C}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{16}{选 A}
+  \begin{Think}
+  两个跳转语句分别把执行位置移到哪里？哪些轮次能到达计数语句？
+  \end{Think}
+  余数为 0 时，\verb|break| 仅退出选择结构，轮次 0、3 会执行计数。余数为 1 时，\verb|continue| 直接转到循环更新，轮次 1、4 跳过计数。轮次 2、5 走默认分支，也会计数。
+
+  所以 $s=0-2+3-5=-4$，计数为 4。B 计入了被跳过的两轮，C 过早终止循环，D 漏掉了执行 \verb|break| 的两轮。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-3}{返回本页题目}{q-mc-4}
+
+% --- 单选题 17-18 ---
+\PageHeader{Cobalt}{二、单选题}{第 17--18 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-4}
+\pdfbookmark[1]{第 17--18 题}{bm-q-mc4}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{17}{****}
+  每一行都叠加上一行按列逆序排列的值。下列代码打印的最后一行是什么？
+  \begin{C}
 int m[3][3] = {{2, 3}, {4}, {1, 0, 7}};
 for (int i = 1; i < 3; ++i)
     for (int j = 0; j < 3; ++j)
         m[i][j] += m[i-1][2-j];
 printf("%d %d %d", m[2][0], m[2][1], m[2][2]);
-\end{C}
-\begin{options}
-A. 1 0 11        B. 7 3 7         C. 5 3 9         D. 3 3 11
-\end{options}
-\answer{D}
-第二行括号中只写了一个数。补齐这一行后，第三行应该用更新前还是更新后的第二行？
-
-首行是 \verb|2 3 0|，第二行是 \verb|4 0 0|。先把首行逆序，第二行变成 \verb|4 3 2|。接着逆序取这三个新值，得到 \verb|2 3 4|，加到 \verb|1 0 7| 上。
-
-A 用了旧的第二行，B 两次都按同列相加，C 只在第一次逆序。两次都逆序，才会得到 \verb|3 3 11|。
-
-\Q{***}
-字符串按两个冒号分为三段。程序先保存分隔符的位置，再改写分隔符。输出是什么？
-\begin{C}
+  \end{C}
+  \OptGrid{1 0 11}{7 3 7}{5 3 9}{3 3 11}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{18}{***}
+  字符串按两个冒号分为三段。程序先保存分隔符的位置，再改写分隔符。输出是什么？
+  \begin{C}
 char s[] = "AB:cd:789";
 char *p = strchr(s, ':');
 char *q = strchr(p + 1, ':');
 *p = '\0';
 *q = '\0';
 printf("%zu %td %s", strlen(s), q - p, q + 1);
-\end{C}
-\begin{options}
-A. 2 2 789       B. 9 3 789       C. 2 3 789       D. 2 3 cd
-\end{options}
-\answer{C}
-插入结束符以后，已经保存的两个指针是否仍然指向原来的数组位置？
+  \end{C}
+  \OptGrid{2 2 789}{9 3 789}{2 3 789}{2 3 cd}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-4}{查看本页解析}{q-mc-5}
 
-它们仍指向下标 2 和 5。第一段遇到下标 2 的结束符就停止，长度为 2。两个分隔符相距 $5-2=3$ 个位置，这比中间那段的字符数多 1。
+\PageHeader{Pine}{二、单选题}{第 17--18 题答案与解析}{a-mc-4}
+\pdfbookmark[1]{第 17--18 题解析}{bm-a-mc4}
 
-最后一个实参指向下标 6，输出第三段 \verb|789|。A 把指针差当成第二段长度，B 仍用原串长度，D 从第一个分隔符后开始打印。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{17}{选 D}
+  \begin{Think}
+  第二行括号中只写了一个数。补齐这一行后，第三行应该用更新前还是更新后的第二行？
+  \end{Think}
+  首行是 \verb|2 3 0|，第二行是 \verb|4 0 0|。先把首行逆序，第二行变成 \verb|4 3 2|。接着逆序取这三个新值，得到 \verb|2 3 4|，加到 \verb|1 0 7| 上。
 
-\Q{****}
-下面两次移动指针后，打印的三个整数是什么？
-\begin{C}
+  A 用了旧的第二行，B 两次都按同列相加，C 只在第一次逆序。两次都逆序，才会得到 \verb|3 3 11|。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{18}{选 C}
+  \begin{Think}
+  插入结束符以后，已经保存的两个指针是否仍然指向原来的数组位置？
+  \end{Think}
+  它们仍指向下标 2 和 5。第一段遇到下标 2 的结束符就停止，长度为 2。两个分隔符相距 $5-2=3$ 个位置，这比中间那段的字符数多 1。
+
+  最后一个实参指向下标 6，输出第三段 \verb|789|。A 把指针差当成第二段长度，B 仍用原串长度，D 从第一个分隔符后开始打印。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-4}{返回本页题目}{q-mc-5}
+
+% --- 单选题 19-20 ---
+\PageHeader{Cobalt}{二、单选题}{第 19--20 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-5}
+\pdfbookmark[1]{第 19--20 题}{bm-q-mc5}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{19}{****}
+  下面两次移动指针后，打印的三个整数是什么？
+  \begin{C}
 int a[] = {4, 1, 6, 2, 8};
 int *p = a + 1, *q = p + 2;
 int v = *p++;
 *--q += v;
 printf("%d %d %d", v, *p, p == q);
-\end{C}
-\begin{options}
-A. 1 7 1         B. 1 6 0         C. 6 12 1        D. 1 7 0
-\end{options}
-\answer{A}
-一个指针先取旧地址再移动，另一个先移动再取值。它们最后分别位于哪个下标？
-
-\verb|*p++| 等价于 \verb|*(p++)|。它从下标 1 取出 1，然后把指针移到下标 2。另一指针从下标 3 先退到 2，再把该元素从 6 增加到 7。
-
-两个指针最终相等，因此最后输出 1。C 把后缀自增当成了前缀自增，B、D 都没有识别出两个指针最终访问同一个元素。
-
-\Q{****}
-程序将每组连续相同的数压缩为一个，并用 \verb|w| 记录结果长度。下列输出是什么？
-\begin{C}
+  \end{C}
+  \OptGrid{1 7 1}{1 6 0}{6 12 1}{1 7 0}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{20}{****}
+  程序将每组连续相同的数压缩为一个，并用 \verb|w| 记录结果长度。下列输出是什么？
+  \begin{C}
 int a[] = {4, 4, 7, 4, 4, 2, 2};
 int w = 1;
 for (int r = 1; r < 7; ++r)
     if (a[r] != a[w-1]) a[w++] = a[r];
 printf("%d %d %d %d", w, a[2], a[3], a[4]);
-\end{C}
-\begin{options}
-A. 3 2 0 0       B. 4 4 2 0       C. 4 7 4 4       D. 4 4 2 4
-\end{options}
-\answer{D}
-后面再次出现的 4 和最开始的 4 属于同一组吗？压缩结束时，程序改写到了哪里？
+  \end{C}
+  \OptGrid{3 2 0 0}{4 4 2 0}{4 7 4 4}{4 4 2 4}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-5}{查看本页解析}{q-mc-6}
 
-首项已经保留。读下标 2、3、5 时，分别把 7、4、2 写入下标 1、2、3，其余轮次没有写入。最后四个有效元素为 \verb|4 7 4 2|。
+\PageHeader{Pine}{二、单选题}{第 19--20 题答案与解析}{a-mc-5}
+\pdfbookmark[1]{第 19--20 题解析}{bm-a-mc5}
 
-数组本身仍有七个位置，下标 4 还保留原值 4。A 把相隔的两组 4 合并了，B 假定尾部自动清零，C 读取的是改写前的元素。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{19}{选 A}
+  \begin{Think}
+  一个指针先取旧地址再移动，另一个先移动再取值。它们最后分别位于哪个下标？
+  \end{Think}
+  \verb|*p++| 等价于 \verb|*(p++)|。它从下标 1 取出 1，然后把指针移到下标 2。另一指针从下标 3 先退到 2，再把该元素从 6 增加到 7。
 
-\Q{****}
-实参 \verb|a|、\verb|b| 都是 0 至 100 的整数。下面哪一个条件与 \verb|f(a,b) - g(a,b) == 1| 完全等价？
-\begin{C}
+  两个指针最终相等，因此最后输出 1。C 把后缀自增当成了前缀自增，B、D 都没有识别出两个指针最终访问同一个元素。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{20}{选 D}
+  \begin{Think}
+  后面再次出现的 4 和最开始的 4 属于同一组吗？压缩结束时，程序改写到了哪里？
+  \end{Think}
+  首项已经保留。读下标 2、3、5 时，分别把 7、4、2 写入下标 1、2、3，其余轮次没有写入。最后四个有效元素为 \verb|4 7 4 2|。
+
+  数组本身仍有七个位置，下标 4 还保留原值 4。A 把相隔的两组 4 合并了，B 假定尾部自动清零，C 读取的是改写前的元素。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-5}{返回本页题目}{q-mc-6}
+
+% --- 单选题 21-22 ---
+\PageHeader{Cobalt}{二、单选题}{第 21--22 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-6}
+\pdfbookmark[1]{第 21--22 题}{bm-q-mc6}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{21}{****}
+  实参 \verb|a|、\verb|b| 都是 0 至 100 的整数。下面哪一个条件与 \verb|f(a,b) - g(a,b) == 1| 完全等价？
+  \begin{C}
 int f(int a, int b) { return (a + b) / 2; }
 int g(int a, int b) { return a / 2 + b / 2; }
-\end{C}
-\begin{options}
-A. (a + b) % 2 == 0             B. (a + b) % 2 == 1
-C. a % 2 && b % 2               D. a % 2 || b % 2
-\end{options}
-\answer{C}
-各自先除以 2，会丢掉几个余数？两个余数何时能合成一个完整的 2？
-
-写成 $a=2u+r$、$b=2v+s$，其中 $r,s$ 各取 0 或 1。分别做整数除法，得到 $g=u+v$。若先相加再除，则还要对 $r+s$ 做一次整数除法。
-
-只有两个数都是奇数时，余数之和才达到 2，此时 $f=g+1$。例如 3 和 5 得到 4 与 3。用 2 和 4 可排除 A，用 2 和 3 可排除 B、D。
-
-\Q{****}
-递归函数在调用自身的前后分别判断末位。完整输出是什么？
-\begin{C}
+  \end{C}
+  \OptGrid{(a + b) \% 2 == 0}{(a + b) \% 2 == 1}{a \% 2 \&\& b \% 2}{a \% 2 || b \% 2}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{22}{****}
+  递归函数在调用自身的前后分别判断末位。完整输出是什么？
+  \begin{C}
 #include <stdio.h>
 void show(int n) {
     if (n == 0) return;
@@ -461,20 +1035,47 @@ int main(void) {
     show(24153);
     putchar('\n');
 }
-\end{C}
-\begin{options}
-A. 35142         B. 35124         C. 15324         D. 24153
-\end{options}
-\answer{B}
-先把每层保存的末位写下来。哪些数字进入时就打印，哪些要等递归返回？
+  \end{C}
+  \OptGrid{35142}{35124}{15324}{24153}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-6}{查看本页解析}{q-mc-7}
 
-参数依次为 24153、2415、241、24、2、0。前五层的末位依次为 3、5、1、4、2。进入时只打印奇数，首先得到 \verb|351|。
+\PageHeader{Pine}{二、单选题}{第 21--22 题答案与解析}{a-mc-6}
+\pdfbookmark[1]{第 21--22 题解析}{bm-a-mc6}
 
-参数为 0 时直接返回，逐层回到末位为 2、4、1、5、3 的位置。只打印偶数，接上 \verb|24|。A 忽略了返回顺序，C 颠倒了奇数顺序，D 直接照抄了原数。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{21}{选 C}
+  \begin{Think}
+  各自先除以 2，会丢掉几个余数？两个余数何时能合成一个完整的 2？
+  \end{Think}
+  写成 $a=2u+r$、$b=2v+s$，其中 $r,s$ 各取 0 或 1。分别做整数除法，得到 $g=u+v$。若先相加再除，则还要对 $r+s$ 做一次整数除法。
 
-\Q{****}
-同一函数第一次接收两个不同地址，第二次接收同一个地址两次。输出是什么？
-\begin{C}
+  只有两个数都是奇数时，余数之和才达到 2，此时 $f=g+1$。例如 3 和 5 得到 4 与 3。用 2 和 4 可排除 A，用 2 和 3 可排除 B、D。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{22}{选 B}
+  \begin{Think}
+  先把每层保存的末位写下来。哪些数字进入时就打印，哪些要等递归返回？
+  \end{Think}
+  参数依次为 24153、2415、241、24、2、0。前五层的末位依次为 3、5、1、4、2。进入时只打印奇数，首先得到 \verb|351|。
+
+  参数为 0 时直接返回，逐层回到末位为 2、4、1、5、3 的位置。只打印偶数，接上 \verb|24|。A 忽略了返回顺序，C 颠倒了奇数顺序，D 直接照抄了原数。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-6}{返回本页题目}{q-mc-7}
+
+% --- 单选题 23-24 ---
+\PageHeader{Cobalt}{二、单选题}{第 23--24 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-7}
+\pdfbookmark[1]{第 23--24 题}{bm-q-mc7}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{23}{****}
+  同一函数第一次接收两个不同地址，第二次接收同一个地址两次。输出是什么？
+  \begin{C}
 #include <stdio.h>
 int mix(int *p, int *q) {
     int old = *p;
@@ -488,22 +1089,14 @@ int main(void) {
     int v = mix(&x, &x);
     printf("%d %d %d %d\n", x, y, u, v);
 }
-\end{C}
-\begin{options}
-A. 7 7 5 7       B. 2 7 2 2       C. 0 7 5 0       D. 2 7 5 2
-\end{options}
-\answer{D}
-第二次调用中，执行减法之前，\verb|*q| 的值是否已经被上一句改变？
-
-第一次暂存 3，把 $x$ 增加到 5，再从 $y$ 中减去 3 得到 7。返回的整数 5 被复制到 \verb|u|，以后再改 $x$ 不会影响它。
-
-第二次暂存 5。两个指针都指向 $x$，加法使它变成 7，减法从这个新值中减掉暂存的 5，得到 2，最后返回 2。
-
-A 漏掉了对同一变量的减法，B 把返回值当成了地址，C 忽略了减法前已经加过 2。
-
-\Q{***}
-函数既通过指针更新坐标，又返回一个结构体。程序打印什么？
-\begin{C}
+  \end{C}
+  \OptGrid{7 7 5 7}{2 7 2 2}{0 7 5 0}{2 7 5 2}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{24}{***}
+  函数既通过指针更新坐标，又返回一个结构体。程序打印什么？
+  \begin{C}
 #include <stdio.h>
 struct Point { int x, y; };
 struct Point advance(struct Point *p) {
@@ -517,59 +1110,108 @@ int main(void) {
     struct Point b = advance(&a);
     printf("%d %d %d %d\n", a.x, a.y, b.x, b.y);
 }
-\end{C}
-\begin{options}
-A. 2 5 2 7       B. 7 5 2 7       C. 7 7 7 7       D. 7 5 2 5
-\end{options}
-\answer{B}
-执行第一条赋值后，有几份独立的坐标？每次写入改的是哪一份？
+  \end{C}
+  \OptGrid{2 5 2 7}{7 5 2 7}{7 7 7 7}{7 5 2 5}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-7}{查看本页解析}{q-mc-8}
 
-局部结构体最初是原坐标的副本，二者都为 $(2,5)$。通过指针修改横坐标，原对象变成 $(7,5)$。把新的横坐标 7 写入副本的纵坐标，副本变成 $(2,7)$。
+\PageHeader{Pine}{二、单选题}{第 23--24 题答案与解析}{a-mc-7}
+\pdfbookmark[1]{第 23--24 题解析}{bm-a-mc7}
 
-返回的是更新后的副本。A 忽略了指针写入，C 把副本当作了原对象，D 忽略了对副本纵坐标的更新。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{23}{选 D}
+  \begin{Think}
+  第二次调用中，执行减法之前，\verb|*q| 的值是否已经被上一句改变？
+  \end{Think}
+  第一次暂存 3，把 $x$ 增加到 5，再从 $y$ 中减去 3 得到 7。返回的整数 5 被复制到 \verb|u|，以后再改 $x$ 不会影响它。
 
-\Q{***}
-以下程序在标签数组中选择一项。输出的下标和标签分别是什么？
-\begin{C}
+  第二次暂存 5。两个指针都指向 $x$，加法使它变成 7，减法从这个新值中减掉暂存的 5，得到 2，最后返回 2。
+
+  A 漏掉了对同一变量的减法，B 把返回值当成了地址，C 忽略了减法前已经加过 2。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{24}{选 B}
+  \begin{Think}
+  执行第一条赋值后，有几份独立的坐标？每次写入改的是哪一份？
+  \end{Think}
+  局部结构体最初是原坐标的副本，二者都为 $(2,5)$。通过指针修改横坐标，原对象变成 $(7,5)$。把新的横坐标 7 写入副本的纵坐标，副本变成 $(2,7)$。
+
+  返回的是更新后的副本。A 忽略了指针写入，C 把副本当作了原对象，D 忽略了对副本纵坐标的更新。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-7}{返回本页题目}{q-mc-8}
+
+% --- 单选题 25-26 ---
+\PageHeader{Cobalt}{二、单选题}{第 25--26 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-8}
+\pdfbookmark[1]{第 25--26 题}{bm-q-mc8}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{25}{***}
+  以下程序在标签数组中选择一项。输出的下标和标签分别是什么？
+  \begin{C}
 char tag[][4] = {"9", "12", "90", "90", "100"};
 int k = 0;
 for (int i = 1; i < 5; ++i)
     if (strcmp(tag[i], tag[k]) > 0) k = i;
 printf("%d %s", k, tag[k]);
-\end{C}
-\begin{options}
-A. 2 90          B. 3 90          C. 4 100          D. 0 9
-\end{options}
-\answer{A}
-比较 \verb|"9"| 与 \verb|"90"| 时，第一位相同，下一次比较哪两个字符？
-
-\verb|strcmp| 按字符比较。首位 1 小于 9，因此 \verb|"12"| 和 \verb|"100"| 都不能胜过 \verb|"9"|。当首位相同，短串的结束符小于字符 0，所以 \verb|"90"| 更大。
-
-下标 2 第一次胜出，下标 3 与它相等，不满足严格大于。B 在相等时更新了下标，C 按数值比较，D 在首位相同时过早结束了比较。
-
-\Q{****}
-文件中只有一行 \verb|12,8 34/9|，末尾有换行。文件已定位到开头，读取无错误。程序打印什么？
-\begin{C}
+  \end{C}
+  \OptGrid{2 90}{3 90}{4 100}{0 9}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{26}{****}
+  文件中只有一行 \verb|12,8 34/9|，末尾有换行。文件已定位到开头，读取无错误。程序打印什么？
+  \begin{C}
 int a = 0, b = 0;
 int x = fscanf(fp, "%d,%d", &a, &b);
 int y = fscanf(fp, "%d,%d", &a, &b);
 int ch = fgetc(fp);
 printf("%d %d %d %d %c", x, y, a, b, ch);
-\end{C}
-\begin{options}
-A. 2 0 12 8 /                    B. 2 1 34 0 /
-C. 2 1 34 8 /                    D. 2 1 34 8 9
-\end{options}
-\answer{C}
-第二次读取到斜线时，前面的 34 是否已经赋值？不匹配的斜线还在文件流里吗？
+  \end{C}
+  \OptGrid{2 0 12 8 /}{2 1 34 0 /}{2 1 34 8 /}{2 1 34 8 9}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-8}{查看本页解析}{q-mc-9}
 
-第一次读取成功两项，得到 12 和 8。第二次整数转换跳过空格，成功把 34 写入第一个变量。接下来需要逗号，却遇到斜线，匹配在这里停止。
+\PageHeader{Pine}{二、单选题}{第 25--26 题答案与解析}{a-mc-8}
+\pdfbookmark[1]{第 25--26 题解析}{bm-a-mc8}
 
-已完成的赋值保留，所以第二次返回 1，排除 A。第二个变量没有被写入，仍为 8，排除 B。斜线留在输入流中，紧接着的字符读取会取走它，排除 D。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{25}{选 A}
+  \begin{Think}
+  比较 \verb|"9"| 与 \verb|"90"| 时，第一位相同，下一次比较哪两个字符？
+  \end{Think}
+  \verb|strcmp| 按字符比较。首位 1 小于 9，因此 \verb|"12"| 和 \verb|"100"| 都不能胜过 \verb|"9"|。当首位相同，短串的结束符小于字符 0，所以 \verb|"90"| 更大。
 
-\Q{****}
-文本文件依次有三行，第一行为 \verb|abc|，第二行为空行，第三行为 \verb|xy|。每行末尾都有换行符。从文件开头读取且无读错误，程序输出什么？
-\begin{C}
+  下标 2 第一次胜出，下标 3 与它相等，不满足严格大于。B 在相等时更新了下标，C 按数值比较，D 在首位相同时过早结束了比较。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{26}{选 C}
+  \begin{Think}
+  第二次读取到斜线时，前面的 34 是否已经赋值？不匹配的斜线还在文件流里吗？
+  \end{Think}
+  第一次读取成功两项，得到 12 和 8。第二次整数转换跳过空格，成功把 34 写入第一个变量。接下来需要逗号，却遇到斜线，匹配在这里停止。
+
+  已完成的赋值保留，所以第二次返回 1，排除 A。第二个变量没有被写入，仍为 8，排除 B。斜线留在输入流中，紧接着的字符读取会取走它，排除 D。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-8}{返回本页题目}{q-mc-9}
+
+% --- 单选题 27-28 ---
+\PageHeader{Cobalt}{二、单选题}{第 27--28 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-9}
+\pdfbookmark[1]{第 27--28 题}{bm-q-mc9}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{27}{****}
+  文本文件依次有三行，第一行为 \verb|abc|，第二行为空行，第三行为 \verb|xy|。每行末尾都有换行符。从文件开头读取且无读错误，程序输出什么？
+  \begin{C}
 char buf[4];
 int n = 0, k = 0;
 while (fgets(buf, sizeof buf, fp)) {
@@ -577,25 +1219,14 @@ while (fgets(buf, sizeof buf, fp)) {
     if (buf[0] == '\n') ++k;
 }
 printf("%d %d", n, k);
-\end{C}
-\begin{options}
-A. 3 1           B. 4 2           C. 4 1           D. 3 2
-\end{options}
-\answer{B}
-容量为 4 的数组存入三个字母之后，还有位置接收换行符吗？
-
-每次最多读入三个字符，还要留一个位置写结束符。四次成功读取的内容依次如下，引号只表示边界。
-\begin{C}
-1    "abc"
-2    "\n"
-3    "\n"
-4    "xy\n"
-\end{C}
-第 2 次读到的是首行留下的换行符，第 3 次读到的才是真正的空行。两次首字符都是换行符。A、D 把行数当作成功次数，C 只统计了真正的空行。
-
-\Q{****}
-函数在有序数组中缩小查找范围。两次调用传入的标志不同，程序输出什么？
-\begin{C}
+  \end{C}
+  \OptGrid{3 1}{4 2}{4 1}{3 2}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{28}{****}
+  函数在有序数组中缩小查找范围。两次调用传入的标志不同，程序输出什么？
+  \begin{C}[basicstyle=\ttfamily\fontsize{9.8bp}{13.4bp}\selectfont]
 #include <stdio.h>
 int edge(const int a[], int upper) {
     int lo = 0, hi = 6;
@@ -611,43 +1242,69 @@ int main(void) {
     int l = edge(a, 0), r = edge(a, 1);
     printf("%d %d %d\n", l, r, r-l);
 }
-\end{C}
-\begin{options}
-A. 1 4 3         B. 1 3 2         C. 3 4 1         D. 1 1 0
-\end{options}
-\answer{A}
-第一次检查的中点恰好等于目标值。两个标志下，下一次查找分别保留哪一侧？
+  \end{C}
+  \OptGrid{1 4 3}{1 3 2}{3 4 1}{1 1 0}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-9}{查看本页解析}{q-mc-10}
 
-把待查范围记作左闭右开区间。标志为 0 时，等于 3 也会收缩右端。标志为 1 时，等于 3 会把左端移到中点之后。
+\PageHeader{Pine}{二、单选题}{第 27--28 题答案与解析}{a-mc-9}
+\pdfbookmark[1]{第 27--28 题解析}{bm-a-mc9}
 
-标志为 0 时，区间依次为 $[0,6)$、$[0,3)$、$[0,1)$、$[1,1)$。
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{27}{选 B}
+  \begin{Think}
+  容量为 4 的数组存入三个字母之后，还有位置接收换行符吗？
+  \end{Think}
+  每次最多读入三个字符，还要留一个位置写结束符。四次成功读取的内容依次如下，引号只表示边界。
+  \begin{TraceTable}{cl}
+    \TraceHead{次序} & \TraceHead{读入内容} \\\hline
+    1 & "abc" \\
+    2 & "\textbackslash n" \\
+    3 & "\textbackslash n" \\
+    4 & "xy\textbackslash n"
+  \end{TraceTable}
+  第 2 次读到的是首行留下的换行符，第 3 次读到的才是真正的空行。两次首字符都是换行符。A、D 把行数当作成功次数，C 只统计了真正的空行。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{28}{选 A}
+  \begin{Think}
+  第一次检查的中点恰好等于目标值。两个标志下，下一次查找分别保留哪一侧？
+  \end{Think}
+  把待查范围记作左闭右开区间。标志为 0 时，等于 3 也会收缩右端。标志为 1 时，等于 3 会把左端移到中点之后。
 
-标志为 1 时，区间依次为 $[0,6)$、$[4,6)$、$[4,5)$、$[4,4)$。
+  标志为 0 时，区间依次为 $[0,6)$、$[0,3)$、$[0,1)$、$[1,1)$。
 
-左边界是第一个不小于 3 的下标 1，右边界是第一个大于 3 的下标 4。两者相减得到 3 个匹配项。B 把最后一个匹配下标当成右边界，C 停在初次命中处，D 忽略了标志。
+  标志为 1 时，区间依次为 $[0,6)$、$[4,6)$、$[4,5)$、$[4,4)$。
 
-\Q{*****}
-一个检测函数在 10 和 20 之间返回 1，在区间外返回 0。两个端点是否计入未知，因此可能有四种实现。
-\begin{C}
+  左边界是第一个不小于 3 的下标 1，右边界是第一个大于 3 的下标 4。两者相减得到 3 个匹配项。B 把最后一个匹配下标当成右边界，C 停在初次命中处，D 忽略了标志。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-9}{返回本页题目}{q-mc-10}
+
+% --- 单选题 29-30 ---
+\PageHeader{Cobalt}{二、单选题}{第 29--30 题\quad 每题 1.5 分\quad 共 30 分}{q-mc-10}
+\pdfbookmark[1]{第 29--30 题}{bm-q-mc10}
+
+\begin{LeftCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{29}{*****}
+  一个检测函数在 10 和 20 之间返回 1，在区间外返回 0。两个端点是否计入未知，因此可能有四种实现。
+  \begin{C}
 int accepted(int x) {
     return (x > 10) && (x < 20);
 }
-\end{C}
-上面是其中一种，两个比较都可以独立改成含等号的形式。测试时只能看到三个输入的返回值之和，看不到各次的结果。哪组选值能唯一确定实际采用的实现？
-\begin{options}
-A. 9, 10, 11                     B. 10, 15, 20
-C. 19, 20, 21                    D. 10, 10, 20
-\end{options}
-\answer{D}
-只用 10 和 20 各测一次，如果总和是 1，能知道被计入的是哪一个端点吗？
-
-区间内部和外部的数在四种实现下结果固定。A 没有测到 20，C 没有测到 10。B 虽然包含两个端点，但只计左端和只计右端时，总和都为 2。
-
-D 把 10 测两次，把 20 测一次。两个端点均不计、只计右端、只计左端、两端都计时，总和依次为 0、1、2、3。四个结果互不相同，因此只看总和也能区分。
-
-\Q{*****}
-宏的每个参数都加了括号。以下程序连续两次把函数调用作为实参，最后输出什么？
-\begin{C}
+  \end{C}
+  上面是其中一种，两个比较都可以独立改成含等号的形式。测试时只能看到三个输入的返回值之和，看不到各次的结果。哪组选值能唯一确定实际采用的实现？
+  \OptGrid{9, 10, 11}{10, 15, 20}{19, 20, 21}{10, 10, 20}
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12.8bp}{18.8bp}\selectfont
+  \MCHead{30}{*****}
+  宏的每个参数都加了括号。以下程序连续两次把函数调用作为实参，最后输出什么？
+  \begin{C}
 #include <stdio.h>
 #define LARGER(x,y) ((x) > (y) ? (x) : (y))
 int next(void) {
@@ -660,23 +1317,54 @@ int main(void) {
     int c = next();
     printf("%d %d %d\n", a, b, c);
 }
-\end{C}
-\begin{options}
-A. 4 5 6         B. 5 7 8         C. 4 6 7         D. 4 5 7
-\end{options}
-\answer{C}
-先把一次宏调用完整写出。判断条件中出现的函数调用，在选定的分支中还会再执行吗？
-\begin{C}
+  \end{C}
+  \OptGrid{4 5 6}{5 7 8}{4 6 7}{4 5 7}
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{选出唯一正确项}{a-mc-10}{查看本页解析}{sec-read}
+
+\PageHeader{Pine}{二、单选题}{第 29--30 题答案与解析}{a-mc-10}
+\pdfbookmark[1]{第 29--30 题解析}{bm-a-mc10}
+
+\begin{LeftCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{29}{选 D}
+  \begin{Think}
+  只用 10 和 20 各测一次，如果总和是 1，能知道被计入的是哪一个端点吗？
+  \end{Think}
+  区间内部和外部的数在四种实现下结果固定。A 没有测到 20，C 没有测到 10。B 虽然包含两个端点，但只计左端和只计右端时，总和都为 2。
+
+  D 把 10 测两次，把 20 测一次。两个端点均不计、只计右端、只计左端、两端都计时，总和依次为 0、1、2、3。四个结果互不相同，因此只看总和也能区分。
+\end{LeftCol}
+\begin{RightCol}
+  \fontsize{12bp}{17.8bp}\selectfont
+  \AnsHead{30}{选 C}
+  \begin{Think}
+  先把一次宏调用完整写出。判断条件中出现的函数调用，在选定的分支中还会再执行吗？
+  \end{Think}
+  \begin{C}
 ((next()) > (4) ? (next()) : (4))
-\end{C}
-条件先求值，之后只执行选中的分支。第一次调用返回 4，严格大于不成立，取常量 4。第二次判断时返回 5，条件成立，再调用一次得到 6。最后单独调用得到 7。
+  \end{C}
+  条件先求值，之后只执行选中的分支。第一次调用返回 4，严格大于不成立，取常量 4。第二次判断时返回 5，条件成立，再调用一次得到 6。最后单独调用得到 7。
 
-A 把每次宏展开都当成只求值一次，B 在相等时也选了前一支，D 把第二次判断用的 5 当成了分支的返回值。这里的括号控制结合方式，无法保证实参只执行一次。
+  A 把每次宏展开都当成只求值一次，B 在相等时也选了前一支，D 把第二次判断用的 5 当成了分支的返回值。这里的括号控制结合方式，无法保证实参只执行一次。
+\end{RightCol}
+\RenderSplit[445bp]
+\PageFooter{}{q-mc-10}{返回本页题目}{sec-read}
 
-\Q{****}
-\renewcommand{\codesize}{\fontsize{15.5bp}{18bp}\selectfont}
-六次调用结束后，数组中的四个数字和累计的进位次数分别是多少？
-\begin{C}
+% ==================== SECTION 3: 程序阅读题 (31-32, 一面一道) ====================
+\PageHeader{Cobalt}{三、程序阅读题}{每题 4 分\quad 共 8 分\quad 单题专页}{sec-read}
+\label{sec-read}
+\pdfbookmark[0]{三、程序阅读题（31--32 题）}{bm-sec-read}
+\pdfbookmark[1]{第 31 题}{bm-q-31}
+
+\SingleQHead{31}{程序阅读题}{4 分}{****}
+
+\begin{LeftCol}[444bp]
+  \fontsize{13bp}{19.5bp}\selectfont
+  六次调用结束后，数组中的四个数字和累计的进位次数分别是多少？
+  \vspace{4bp}
+  \begin{CNum}[basicstyle=\ttfamily\fontsize{11.5bp}{15.6bp}\selectfont]
 #include <stdio.h>
 int step(int *p) {
     static int prev = 2;
@@ -692,28 +1380,51 @@ int main(void) {
     printf("%d%d%d%d %d\n", a[0], a[1], a[2], a[3], carry);
     return 0;
 }
-\end{C}
-\begin{options}
-A. 0981 2        B. 2382 2        C. 4981 2        D. 2596 1
-\end{options}
-\answer{C}
+  \end{CNum}
+\end{LeftCol}
+\begin{RightCol}[274bp]
+  \OptCards{0981 2}{2382 2}{4981 2}{2596 1}
+  \TraceScratch{6}
+\end{RightCol}
+\RenderSplit[415bp]
+\PageFooter{选出程序输出结果}{a-31}{查看本题解析}{q-32}
+
+\PageHeader{Pine}{三、程序阅读题}{第 31 题答案与解析}{a-31}
+\pdfbookmark[1]{第 31 题解析}{bm-a-31}
+
+\SingleAnsHead{31}{程序阅读题解析}{选 C}
+\fontsize{13bp}{20bp}\selectfont
+\begin{Think}
 第 5 次调用又回到下标 0，此时读到的是 8 还是 0？上一次留下的值又是多少？
+\end{Think}
+\vspace{4bp}
+静态变量只初始化一次。先算和，再保存当前元素的旧值，最后才把个位写回。按这三个动作列出调用过程：
 
-静态变量只初始化一次。先算和，再保存当前元素的旧值，最后才把个位写回。按这三个动作列出调用过程。
-\begin{C}
- i    i%4    *p(in)   prev(in)    t    *p(out)   carry
- 0     0        8         2      10       0        1
- 1     1        1         8       9       9        1
- 2     2        7         1       8       8        1
- 3     3        4         7      11       1        2
- 4     0        0         4       4       4        2
- 5     1        9         0       9       9        2
-\end{C}
+\begin{TraceTable}{rrrrrrr}
+  \TraceHead{i} & \TraceHead{i\%4} & \TraceHead{*p(in)} & \TraceHead{prev(in)} & \TraceHead{t} & \TraceHead{*p(out)} & \TraceHead{carry} \\\hline
+  0 & 0 & 8 & 2 & 10 & 0 & 1 \\
+  1 & 1 & 1 & 8 & 9  & 9 & 1 \\
+  2 & 2 & 7 & 1 & 8  & 8 & 1 \\
+  3 & 3 & 4 & 7 & 11 & 1 & 2 \\
+  4 & 0 & 0 & 4 & 4  & 4 & 2 \\
+  5 & 1 & 9 & 0 & 9  & 9 & 2
+\end{TraceTable}
+
+\vspace{4bp}
 A 停在第 4 次，B 把新个位留给下一轮，D 每次都从 2 开始。实际只有第 1、4 次进位，最终输出 \verb|4981 2|。
+\PageFooter{}{sec-read}{返回本题}{q-32}
 
-\Q{****}
-以下程序在原数组中处理相邻字符。它会输出什么？
-\begin{C}
+% --- 程序阅读题 32 ---
+\PageHeader{Cobalt}{三、程序阅读题}{每题 4 分\quad 共 8 分\quad 单题专页}{q-32}
+\pdfbookmark[1]{第 32 题}{bm-q-32}
+
+\SingleQHead{32}{程序阅读题}{4 分}{****}
+
+\begin{LeftCol}[444bp]
+  \fontsize{13bp}{19.5bp}\selectfont
+  以下程序在原数组中处理相邻字符。它会输出什么？
+  \vspace{4bp}
+  \begin{CNum}[basicstyle=\ttfamily\fontsize{11.6bp}{15.6bp}\selectfont]
 #include <stdio.h>
 int reduce(char s[]) {
     int w = 0, pairs = 0;
@@ -731,28 +1442,50 @@ int main(void) {
     int k = reduce(s);
     printf("%s %d\n", s, k);
 }
-\end{C}
-\begin{options}
-A. raatu 4       B. rtu 5         C. rtu 10        D. raatu 5
-\end{options}
-\answer{B}
+  \end{CNum}
+\end{LeftCol}
+\begin{RightCol}[274bp]
+  \OptCards{raatu 4}{rtu 5}{rtu 10}{raatu 5}
+  \TraceScratch{6}
+\end{RightCol}
+\RenderSplit[415bp]
+\PageFooter{选出程序输出结果}{a-32}{查看本题解析}{sec-fill}
+
+\PageHeader{Pine}{三、程序阅读题}{第 32 题答案与解析}{a-32}
+\pdfbookmark[1]{第 32 题解析}{bm-a-32}
+
+\SingleAnsHead{32}{程序阅读题解析}{选 B}
+\fontsize{13bp}{20bp}\selectfont
+\begin{Think}
 两个 b 相消后，紧接着的 a 应该和哪个字母比较？
+\end{Think}
+\vspace{4bp}
+每轮开始时，前 $w$ 个字符是目前保留下来的结果。若末字符与新字符相同，就把长度减一。否则把新字符放在下标 $w$ 处，并增加长度：
 
-每轮开始时，前 $w$ 个字符是目前保留下来的结果。若末字符与新字符相同，就把长度减一。否则把新字符放在下标 $w$ 处，并增加长度。
-\begin{C}
-read        kept       pairs
-ra          ra           0
-bb          ra           1
-a           r            2
-ss          r            3
-tcc         rt           4
-uxx         rtu          5
-\end{C}
+\begin{TraceTable}{llr}
+  \TraceHead{read} & \TraceHead{kept} & \TraceHead{pairs} \\\hline
+  ra  & ra  & 0 \\
+  bb  & ra  & 1 \\
+  a   & r   & 2 \\
+  ss  & r   & 3 \\
+  tcc & rt  & 4 \\
+  uxx & rtu & 5
+\end{TraceTable}
+
+\vspace{4bp}
 两个 a 原本隔着一对 b，消去 b 后它们也会相消，排除 A、D。共删去 10 个字符，每对只计一次，排除 C。写入位置始终不超过读取位置，后面的原字符不会被提前覆盖。
+\PageFooter{}{q-32}{返回本题}{sec-fill}
 
-\Q{****}
+% ==================== SECTION 4: 程序填空题 (33-35, 一面一道) ====================
+\PageHeader{Cobalt}{四、程序填空题}{每空单选 2 分\quad 共 22 分\quad 单题专页}{sec-fill}
+\label{sec-fill}
+\pdfbookmark[0]{四、程序填空题（33--35 题）}{bm-sec-fill}
+\pdfbookmark[1]{第 33 题}{bm-q-33}
+
+\SingleQHead{33}{程序填空题}{8 分（4 空）}{****}
+\raggedright\fontsize{12.6bp}{18.5bp}\selectfont
 将非空数组中第一次出现的最小值原地移到首位，保持其余元素的相对顺序。例如 \verb|{6,4,2,7,2}| 应变成 \verb|{2,6,4,7,2}|。
-\begin{C}
+\begin{CNum}[basicstyle=\ttfamily\fontsize{11.4bp}{15bp}\selectfont]
 void front(int a[], int n) {
     int k = 0;
     for (int i = 1; i < n; ++i)
@@ -762,27 +1495,44 @@ void front(int a[], int n) {
         a[j] = __(4)__;
     a[0] = v;
 }
-\end{C}
-\begin{options}
-(1)  A. <=        B. <           C. >          D. >=
-(2)  A. a[0]      B. k           C. a[n-1]     D. a[k]
-(3)  A. k         B. k-1         C. n-1        D. 0
-(4)  A. a[0]      B. a[j]        C. a[j-1]     D. a[k]
-\end{options}
-\answer{1-B\quad 2-D\quad 3-A\quad 4-C}
+\end{CNum}
+{\setlength{\parskip}{2bp}\vspace{3bp}
+\FillRow{1}{<=}{<}{>}{>=}
+\FillRow{2}{a[0]}{k}{a[n-1]}{a[k]}
+\FillRow{3}{k}{k-1}{n-1}{0}
+\FillRow{4}{a[0]}{a[j]}{a[j-1]}{a[k]}
+\FillAnswerStrip{(1)\hspace{3.2em}(2)\hspace{3.2em}(3)\hspace{3.2em}(4)\hspace{3.2em}}}
+\PageFooter{每空选出唯一正确项（每空 2 分）}{a-33}{查看本题解析}{q-34}
+
+\PageHeader{Pine}{四、程序填空题}{第 33 题答案与解析}{a-33}
+\pdfbookmark[1]{第 33 题解析}{bm-a-33}
+
+\SingleAnsHead{33}{程序填空题解析}{1-B\quad 2-D\quad 3-A\quad 4-C}
+\raggedright\fontsize{13bp}{20.5bp}\selectfont
+\begin{Think}
 用 \verb|{6,4,2,7,2}| 试一遍。若直接交换首项和最小值，6 和 4 的次序会怎样？
+\end{Think}
+\vspace{5bp}
+\AnsBlank{1}下标 2 和 4 的值相同，后者不能替换前者，所以只在严格更小时更新。若用小于等于，7 会被一并向右移动。
 
-（1）下标 2 和 4 的值相同，后者不能替换前者，所以只在严格更小时更新。若用小于等于，7 会被一并向右移动。
+\vspace{3bp}
+\AnsBlank{2}下标 2 即将被覆盖，先保存该位置的值。这里下标恰巧等于元素值，用 \verb|{8,5,1}| 就能看出保存下标的错误。
 
-（2）下标 2 即将被覆盖，先保存该位置的值。这里下标恰巧等于元素值，用 \verb|{8,5,1}| 就能看出保存下标的错误。
+\vspace{3bp}
+\AnsBlank{3}\AnsBlank{4}从下标 2 开始，先把 4 写到位置 2，再把 6 写到位置 1，最后把 2 放入首位，得到 \verb|{2,6,4,7,2}|。从末尾开始会误动右侧元素。
 
-（3）（4）从下标 2 开始，先把 4 写到位置 2，再把 6 写到位置 1，最后把 2 放入首位，得到 \verb|{2,6,4,7,2}|。从末尾开始会误动右侧元素。
-
+\vspace{3bp}
 若最小值本来就在首位，移动循环一次也不执行，原数组保持不变。
+\PageFooter{}{sec-fill}{返回本题}{q-34}
 
-\Q{****}
+% --- 程序填空题 34 ---
+\PageHeader{Cobalt}{四、程序填空题}{每空单选 2 分\quad 共 22 分\quad 单题专页}{q-34}
+\pdfbookmark[1]{第 34 题}{bm-q-34}
+
+\SingleQHead{34}{程序填空题}{8 分（4 空）}{****}
+\raggedright\fontsize{12.6bp}{18.5bp}\selectfont
 文件从头读起，按时间存有至多 100 对整数，每对是编号和分数，末尾可能只剩一个编号。求指定编号最多连续多少次得分不低于 60。忽略其他编号和残缺记录。没有达标记录时返回 0。
-\begin{C}
+\begin{CNum}[basicstyle=\ttfamily\fontsize{11.4bp}{15bp}\selectfont]
 int longest(FILE *fp, int target) {
     int id = 0, score = 0, run = 0, best = 0;
     while (fscanf(fp, "%d%d", &id, &score) __(1)__) {
@@ -792,27 +1542,44 @@ int longest(FILE *fp, int target) {
     }
     return best;
 }
-\end{C}
-\begin{options}
-(1)  A. > 0        B. == 1       C. == 2         D. > 2
-(2)  A. id!=target B. id==target C. score<60     D. id<target
-(3)  A. 1          B. best+1     C. run          D. run+1
-(4)  A. run!=best  B. run>best   C. run<best     D. run==1
-\end{options}
-\answer{1-C\quad 2-A\quad 3-D\quad 4-B}
-目标编号为 8 时，另一人的低分应不应该让当前连续次数归零？试读这组记录。
-\begin{C}
+\end{CNum}
+{\setlength{\parskip}{2bp}\vspace{3bp}
+\FillRow{1}{> 0}{== 1}{== 2}{> 2}
+\FillRow{2}{id!=target}{id==target}{score<60}{id<target}
+\FillRow{3}{1}{best+1}{run}{run+1}
+\FillRow{4}{run!=best}{run>best}{run<best}{run==1}
+\FillAnswerStrip{(1)\hspace{3.2em}(2)\hspace{3.2em}(3)\hspace{3.2em}(4)\hspace{3.2em}}}
+\PageFooter{每空选出唯一正确项（每空 2 分）}{a-34}{查看本题解析}{q-35}
+
+\PageHeader{Pine}{四、程序填空题}{第 34 题答案与解析}{a-34}
+\pdfbookmark[1]{第 34 题解析}{bm-a-34}
+
+\SingleAnsHead{34}{程序填空题解析}{1-C\quad 2-A\quad 3-D\quad 4-B}
+\raggedright\fontsize{13bp}{20.5bp}\selectfont
+\begin{Think}
+目标编号为 8 时，另一人的低分应不应该让当前连续次数归零？试读下面这组记录。
+\end{Think}
+\begin{SampleIO}
 8 61   9 20   8 60   8 59   8 70   8
-\end{C}
-（1）两个整数均赋值成功才处理。末尾单独的 8 使读取函数返回 1，若继续处理就会沿用上一条的 70。用更短的 \verb|8 60 8| 检验，正确答案是 1，误用旧分数会得到 2。
+\end{SampleIO}
+\vspace{4bp}
+\AnsBlank{1}两个整数均赋值成功才处理。末尾单独的 8 使读取函数返回 1，若继续处理就会沿用上一条的 70。用更短的 \verb|8 60 8| 检验，正确答案是 1，误用旧分数会得到 2。
 
-（2）先跳过其他编号，留下的完整分数依次是 61、60、59、70。自己的 59 必须参与判断，否则前后两段会被错误地连接。
+\vspace{3bp}
+\AnsBlank{2}先跳过其他编号，留下的完整分数依次是 61、60、59、70。自己的 59 必须参与判断，否则前后两段会被错误地连接。
 
-（3）（4）当前次数依次为 1、2、0、1，历史最大值依次为 1、2、2、2。若从历史最高值继续加一，最后会误得 3。若每次不同就更新，最后只剩 1。
+\vspace{3bp}
+\AnsBlank{3}\AnsBlank{4}当前次数依次为 1、2、0、1，历史最大值依次为 1、2、2、2。若从历史最高值继续加一，最后会误得 3。若每次不同就更新，最后只剩 1。
+\PageFooter{}{q-34}{返回本题}{q-35}
 
-\Q{****}
+% --- 程序填空题 35 ---
+\PageHeader{Cobalt}{四、程序填空题}{每空单选 2 分\quad 共 22 分\quad 单题专页}{q-35}
+\pdfbookmark[1]{第 35 题}{bm-q-35}
+
+\SingleQHead{35}{程序填空题}{6 分（3 空）}{****}
+\raggedright\fontsize{12.6bp}{18.5bp}\selectfont
 去掉一个最低分和一个最高分，返回其余分数的算术平均值。最高分或最低分重复时各去掉一次。若全相等，去掉两个不同位置。数组长度为 3 至 100，分数为 $-100$ 至 $100$ 的整数。
-\begin{C}
+\begin{CNum}[basicstyle=\ttfamily\fontsize{11.4bp}{14.8bp}\selectfont]
 double trimmed(const int a[], int n) {
     int lo = __(1)__, hi = lo, sum = 0;
     for (int i = 0; i < n; ++i) {
@@ -823,46 +1590,73 @@ double trimmed(const int a[], int n) {
     int rest = __(2)__;
     return __(3)__;
 }
-\end{C}
-\begin{options}
-(1)  A. a[0]         B. 0            C. 100          D. -100
-(2)  A. sum-hi+lo    B. sum-hi-lo    C. sum-2*hi     D. sum-2*lo
-(3)  A. rest/(n-2)                   B. (double)rest/n-2
-     C. (double)(rest/(n-2))         D. (double)rest/(n-2)
-\end{options}
-\answer{1-A\quad 2-B\quad 3-D}
+\end{CNum}
+{\setlength{\parskip}{2bp}\vspace{3bp}
+\FillRow{1}{a[0]}{0}{100}{-100}
+\FillRow{2}{sum-hi+lo}{sum-hi-lo}{sum-2*hi}{sum-2*lo}
+\FillRowTwo{3}{rest/(n-2)}{(double)rest/n-2}{(double)(rest/(n-2))}{(double)rest/(n-2)}
+\FillAnswerStrip{(1)\hspace{3.6em}(2)\hspace{3.6em}(3)\hspace{3.6em}}}
+\PageFooter{每空选出唯一正确项（每空 2 分）}{a-35}{查看本题解析}{sec-code}
+
+\PageHeader{Pine}{四、程序填空题}{第 35 题答案与解析}{a-35}
+\pdfbookmark[1]{第 35 题解析}{bm-a-35}
+
+\SingleAnsHead{35}{程序填空题解析}{1-A\quad 2-B\quad 3-D}
+\raggedright\fontsize{13bp}{20.5bp}\selectfont
+\begin{Think}
 若全是负分，最高分的初值能取 0 吗？若最高分重复，又应保留几个？
+\end{Think}
+\vspace{5bp}
+\AnsBlank{1}例如 \verb|{-9,-5,-2}|。若以 0 初始化，最高分会错误地保持为 0。最大值和最小值共用初值，取首项能保证初值来自数组。
 
-（1）例如 \verb|{-9,-5,-2}|。若以 0 初始化，最高分会错误地保持为 0。最大值和最小值共用初值，取首项能保证初值来自数组。
+\vspace{3bp}
+\AnsBlank{2}对 \verb|{-4,2,5,5}|，总分为 8。只减去一个最高分和一个最低分，余下 $8-5-(-4)=7$。若四项都是 5，同样会准确减去两份 5。
 
-（2）对 \verb|{-4,2,5,5}|，总分为 8。只减去一个最高分和一个最低分，余下 $8-5-(-4)=7$。若四项都是 5，同样会准确减去两份 5。
+\vspace{3bp}
+\AnsBlank{3}除数为 $n-2$，至少为 1。先把分子转成浮点数再除，样例得到 3.5。A、C 都先做整数除法，只得到 3。B 会先除以 $n$，最后才减去 2。
+\PageFooter{}{q-35}{返回本题}{sec-code}
 
-（3）除数为 $n-2$，至少为 1。先把分子转成浮点数再除，样例得到 3.5。A、C 都先做整数除法，只得到 3。B 会先除以 $n$，最后才减去 2。
+% ==================== SECTION 5: 编程题 (36-38, 一面一道) ====================
+\PageHeader{Cobalt}{五、编程题}{每题 10 分\quad 共 30 分\quad 单题专页}{sec-code}
+\label{sec-code}
+\pdfbookmark[0]{五、编程题（36--38 题）}{bm-sec-code}
+\pdfbookmark[1]{第 36 题 传感器连续突变}{bm-q-36}
 
-\Q{****}
-\textbf{传感器连续突变}\quad 输入读数个数 $n$（$1\le n\le100$）、阈值 $d$（$1\le d\le200$），再按时间顺序输入 $n$ 个整数。有效读数在 $-100$ 到 $100$ 之间，$-999$ 表示缺测。
+\SingleQHead{36}{传感器连续突变}{10 分}{****}
 
-仅当相邻两个读数都有效，且差的绝对值至少为 $d$ 时，记一次突变。不能跨过缺测点比较。定义并调用函数 \verb|jump(x, y, d)|，突变时返回 1，否则返回 0。
+\begin{LeftCol}[456bp]
+  \fontsize{12.6bp}{18.8bp}\selectfont
+  输入读数个数 $n$（$1\le n\le100$）、阈值 $d$（$1\le d\le200$），再按时间顺序输入 $n$ 个整数。有效读数在 $-100$ 到 $100$ 之间，$-999$ 表示缺测。
 
-依次输出突变总次数、最长连续突变段的起始读数编号（从 1 开始）和该段的突变次数，用空格分隔。并列取最早的一段。没有突变则输出 \verb|0 0 0|。
+  \vspace{3bp}
+  仅当相邻两个读数都有效，且差的绝对值至少为 $d$ 时，记一次突变。不能跨过缺测点比较。定义并调用函数 \verb|jump(x, y, d)|，突变时返回 1，否则返回 0。
 
-\begin{minipage}[t]{0.59\linewidth}
-\textbf{样例输入}
-\begin{C}
+  \vspace{3bp}
+  依次输出突变总次数、最长连续突变段的起始读数编号（从 1 开始）和该段的突变次数，用空格分隔。并列取最早的一段。没有突变则输出 \verb|0 0 0|。
+\end{LeftCol}
+\begin{RightCol}[262bp]
+  {\sffamily\bfseries\fontsize{10.5bp}{13bp}\selectfont\color{Slate}样例输入}
+  \begin{SampleIO}
 10 5
 0 5 10 -999 17 12 6 5 0 5
-\end{C}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.35\linewidth}
-\textbf{样例输出}
-\begin{C}
+  \end{SampleIO}
+  \vspace{4bp}
+  {\sffamily\bfseries\fontsize{10.5bp}{13bp}\selectfont\color{Slate}样例输出}
+  \begin{SampleIO}
 6 1 2
-\end{C}
-\end{minipage}
-\answer{参考程序}
-连续两次突变涉及几个读数？若当前是第 $i$ 个读数，起点在哪里？
-\renewcommand{\codesize}{\fontsize{15bp}{17.5bp}\selectfont}
-\begin{C}
+  \end{SampleIO}
+\end{RightCol}
+\RenderSplit
+\CodeWorkArea
+\PageFooter{仅使用基本语法、数组、函数与标准输入输出}{a-36}{查看参考程序}{q-37}
+
+\PageHeader{Pine}{五、编程题}{第 36 题参考程序与解析}{a-36}
+\pdfbookmark[1]{第 36 题参考程序}{bm-a-36}
+
+\SingleAnsHead{36}{传感器连续突变}{参考程序}
+
+\begin{LeftCol}[468bp]
+  \begin{CNum}[basicstyle=\ttfamily\fontsize{11.2bp}{15bp}\selectfont]
 #include <stdio.h>
 #include <stdlib.h>
 int jump(int x, int y, int d) {
@@ -882,33 +1676,61 @@ int main(void) {
     printf("%d %d %d\n", total, start, best);
     return 0;
 }
-\end{C}
-两次突变涉及三个读数，故起点是 $i-\mathrm{len}$。每轮都更新前一个读数，缺测两侧均不计数。样例三段从第 1、5、8 个读数开始，各有两次突变，保留最早的一段。
+  \end{CNum}
+\end{LeftCol}
+\begin{RightCol}[250bp]
+  \fontsize{12.2bp}{18.5bp}\selectfont
+  \begin{Think}
+  连续两次突变涉及几个读数？若当前是第 $i$ 个读数，起点在哪里？
+  \end{Think}
+  \vspace{4bp}
+  {\sffamily\bfseries\fontsize{11bp}{14bp}\selectfont\color{Pine}思路与边界\par}
+  \vspace{2bp}
+  两次突变涉及三个读数，故起点是 $i-\mathrm{len}$。每轮都更新前一个读数，缺测两侧均不计数。样例三段从第 1、5、8 个读数开始，各有两次突变，保留最早的一段。
+\end{RightCol}
+\RenderSplit[360bp]
+\PageFooter{}{sec-code}{返回本题}{q-37}
 
-\Q{****}
-\textbf{包裹改派与撤单}\quad 先输入记录数 $n$（$1\le n\le100$），再按时间顺序输入 $n$ 组整数。每组依次为单号（1 至 100）、区号（1 至 5）和件数（0 至 99）。
+% --- 编程题 37 ---
+\PageHeader{Cobalt}{五、编程题}{每题 10 分\quad 共 30 分\quad 单题专页}{q-37}
+\pdfbookmark[1]{第 37 题 包裹改派与撤单}{bm-q-37}
 
-同一单号可以改区或改件数，以最后一条记录为准。件数为 0 表示撤单，以后再出现正件数则重新生效。请用一维整型数组保存各单的最终状态。
+\SingleQHead{37}{包裹改派与撤单}{10 分}{****}
 
-按区汇总有效件数，输出总件数最多的区号及其总件数，用空格分隔。并列取最小区号。若没有有效订单，输出 \verb|0 0|。
+\begin{LeftCol}[456bp]
+  \fontsize{12.6bp}{18.8bp}\selectfont
+  先输入记录数 $n$（$1\le n\le100$），再按时间顺序输入 $n$ 组整数。每组依次为单号（1 至 100）、区号（1 至 5）和件数（0 至 99）。
 
-\begin{minipage}[t]{0.59\linewidth}
-\textbf{样例输入}
-\begin{C}
+  \vspace{3bp}
+  同一单号可以改区或改件数，以最后一条记录为准。件数为 0 表示撤单，以后再出现正件数则重新生效。请用一维整型数组保存各单的最终状态。
+
+  \vspace{3bp}
+  按区汇总有效件数，输出总件数最多的区号及其总件数，用空格分隔。并列取最小区号。若没有有效订单，输出 \verb|0 0|。
+\end{LeftCol}
+\begin{RightCol}[262bp]
+  {\sffamily\bfseries\fontsize{10.5bp}{13bp}\selectfont\color{Slate}样例输入}
+  \begin{SampleIO}
 6
 8 3 9    2 1 5    8 2 4
 7 2 1    3 3 9    3 3 0
-\end{C}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.35\linewidth}
-\textbf{样例输出}
-\begin{C}
+  \end{SampleIO}
+  \vspace{4bp}
+  {\sffamily\bfseries\fontsize{10.5bp}{13bp}\selectfont\color{Slate}样例输出}
+  \begin{SampleIO}
 1 5
-\end{C}
-\end{minipage}
-\answer{参考程序}
-同一单号改派到另一区时，如何避免给原区多算一次？
-\begin{C}
+  \end{SampleIO}
+\end{RightCol}
+\RenderSplit
+\CodeWorkArea
+\PageFooter{仅使用基本语法、数组、函数与标准输入输出}{a-37}{查看参考程序}{q-38}
+
+\PageHeader{Pine}{五、编程题}{第 37 题参考程序与解析}{a-37}
+\pdfbookmark[1]{第 37 题参考程序}{bm-a-37}
+
+\SingleAnsHead{37}{包裹改派与撤单}{参考程序}
+
+\begin{LeftCol}[468bp]
+  \begin{CNum}[basicstyle=\ttfamily\fontsize{11.5bp}{15.4bp}\selectfont]
 #include <stdio.h>
 int main(void) {
     int zone[101] = {0}, qty[101] = {0}, sum[6] = {0};
@@ -926,34 +1748,61 @@ int main(void) {
     printf("%d %d\n", best, sum[best]);
     return 0;
 }
-\end{C}
-两个数组用同一单号作下标，重复记录直接覆盖，读完再按区累加。样例中 8 号改派，3 号撤单，1 区和 2 区各有 5 件。从小到大检查，只有严格更大才更新，故选 1 区。若全部撤单，初值 0 保持不变。
+  \end{CNum}
+\end{LeftCol}
+\begin{RightCol}[250bp]
+  \fontsize{12.2bp}{18.5bp}\selectfont
+  \begin{Think}
+  同一单号改派到另一区时，如何避免给原区多算一次？
+  \end{Think}
+  \vspace{4bp}
+  {\sffamily\bfseries\fontsize{11bp}{14bp}\selectfont\color{Pine}思路与边界\par}
+  \vspace{2bp}
+  两个数组用同一单号作下标，重复记录直接覆盖，读完再按区累加。样例中 8 号改派，3 号撤单，1 区和 2 区各有 5 件。从小到大检查，只有严格更大才更新，故选 1 区。若全部撤单，初值 0 保持不变。
+\end{RightCol}
+\RenderSplit[360bp]
+\PageFooter{}{q-37}{返回本题}{q-38}
 
-\Q{*****}
-\textbf{平均亮度最高的一层}\quad 输入行数 $r$、列数 $c$（均为 1 至 10），再按行输入 $r\times c$ 个整数亮度值（0 至 255）。最外圈为第 1 层，逐圈向内编号。最后若只剩一行或一列，它单独构成一层。每个位置只计一次。
+% --- 编程题 38 ---
+\PageHeader{Cobalt}{五、编程题}{每题 10 分\quad 共 30 分\quad 单题专页}{q-38}
+\pdfbookmark[1]{第 38 题 平均亮度最高的一层}{bm-q-38}
 
-找出平均亮度最高的一层，不得把平均值取整后再比较。若并列，取最外层。依次输出所选层的层号、亮度总和和元素个数，用空格分隔。
+\SingleQHead{38}{平均亮度最高的一层}{10 分}{*****}
 
-\begin{minipage}[t]{0.59\linewidth}
-\textbf{样例输入}
-\begin{C}
+\begin{LeftCol}[456bp]
+  \fontsize{12.6bp}{18.8bp}\selectfont
+  输入行数 $r$、列数 $c$（均为 1 至 10），再按行输入 $r\times c$ 个整数亮度值（0 至 255）。最外圈为第 1 层，逐圈向内编号。最后若只剩一行或一列，它单独构成一层。每个位置只计一次。
+
+  \vspace{3bp}
+  找出平均亮度最高的一层，不得把平均值取整后再比较。若并列，取最外层。依次输出所选层的层号、亮度总和和元素个数，用空格分隔。
+\end{LeftCol}
+\begin{RightCol}[262bp]
+  {\sffamily\bfseries\fontsize{10.5bp}{13bp}\selectfont\color{Slate}样例输入}
+  \begin{SampleIO}
 5 6
 4 4 4 4 4 4
 4 4 4 4 5 4
 4 4 4 4 4 4
 4 4 4 4 4 4
 4 4 4 4 4 4
-\end{C}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.35\linewidth}
-\textbf{样例输出}
-\begin{C}
+  \end{SampleIO}
+  \vspace{4bp}
+  {\sffamily\bfseries\fontsize{10.5bp}{13bp}\selectfont\color{Slate}样例输出}
+  \begin{SampleIO}
 2 41 10
-\end{C}
-\end{minipage}
-\answer{参考程序}
-一个位置离最近的外边界有几格？这正是它外面完整包着的层数。
-\begin{C}
+  \end{SampleIO}
+\end{RightCol}
+\RenderSplit
+\CodeWorkArea
+\PageFooter{仅使用基本语法、数组、函数与标准输入输出}{a-38}{查看参考程序}{}
+
+\PageHeader{Pine}{五、编程题}{第 38 题参考程序与解析}{a-38}
+\pdfbookmark[1]{第 38 题参考程序}{bm-a-38}
+
+\SingleAnsHead{38}{平均亮度最高的一层}{参考程序}
+
+\begin{LeftCol}[476bp]
+  \begin{CNum}[basicstyle=\ttfamily\fontsize{10.8bp}{14.8bp}\selectfont]
 #include <stdio.h>
 int smaller(int a, int b) { return a < b ? a : b; }
 int main(void) {
@@ -972,6 +1821,19 @@ int main(void) {
     printf("%d %ld %d\n", best+1, sum[best], count[best]);
     return 0;
 }
-\end{C}
-每层使短边缩短两格，短边为奇数时最后一层只有一行或一列。层下标从 0 开始，最多五层。各层个数均为正，交叉相乘可精确比较，严格大于才换层。样例三层的均值为 $4$、$4.1$、$4$，整数除法会误选第 1 层。
+  \end{CNum}
+\end{LeftCol}
+\begin{RightCol}[242bp]
+  \fontsize{12bp}{18bp}\selectfont
+  \begin{Think}
+  一个位置离最近的外边界有几格？这正是它外面完整包着的层数。
+  \end{Think}
+  \vspace{4bp}
+  {\sffamily\bfseries\fontsize{11bp}{14bp}\selectfont\color{Pine}思路与边界\par}
+  \vspace{2bp}
+  每层使短边缩短两格，短边为奇数时最后一层只有一行或一列。层下标从 0 开始，最多五层。各层个数均为正，交叉相乘可精确比较，严格大于才换层。样例三层的均值为 $4$、$4.1$、$4$，整数除法会误选第 1 层。
+\end{RightCol}
+\RenderSplit[360bp]
+\PageFooter{}{q-38}{返回本题}{}
+
 \end{document}
