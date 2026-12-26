@@ -1172,6 +1172,6 @@
   - `output/C语言程序设计2模拟卷/iPad/C语言程序设计模拟卷二.pdf`
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`773f71483d0df390583812b4bb5c96539c8c2b92 feat: redesign C mock exam UI with multi-question objective pages`。
 
 ---
