@@ -1,5 +1,7 @@
 # 工具
 
+C 语言模拟卷使用 textutil、PyMuPDF 和本地 Markdown 核对资料，使用 ctex、Tectonic 编译，使用 Clang 按 C11 验证程序。
+
 线代数学二全量组卷使用 PyMuPDF 按书签读取本地做题本并核对授权的原题图，使用 SymPy、ctex、Tectonic 和 PDF 文字与坐标检查。原题图仅存本地。
 
 1115 与 1122 期中卷使用 PDF 技能、ctex、Tectonic 和 PyMuPDF，根据本地 Markdown 核对题面。

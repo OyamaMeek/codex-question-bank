@@ -1,0 +1,744 @@
+% 使用 XeLaTeX 编译两次，或使用 Tectonic 编译。
+\documentclass[UTF8,fontset=fandol]{ctexart}
+\usepackage[paperwidth=800bp,paperheight=600bp,hmargin=46bp,top=30bp,bottom=26bp]{geometry}
+\usepackage{xcolor,fancyvrb}
+\usepackage[unicode,hidelinks]{hyperref}
+\newcommand{\paperid}{卷一}
+\hypersetup{pdftitle={C 语言程序设计 2 · 原创模拟\paperid},pdfdisplaydoctitle=true,pdfstartview=Fit,bookmarksopen=false}
+\definecolor{ink}{HTML}{152D41}
+\definecolor{blue}{HTML}{20549A}
+\definecolor{green}{HTML}{006859}
+\definecolor{graytext}{HTML}{52667A}
+\linespread{1}
+\setmonofont{lmmono10-regular.otf}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7bp}
+\newcommand{\codesize}{\fontsize{16bp}{20bp}\selectfont}
+\DefineVerbatimEnvironment{C}{Verbatim}{fontsize=\codesize,frame=leftline,framesep=9bp,xleftmargin=12bp,rulecolor=\color{accent!45}}
+\DefineVerbatimEnvironment{options}{Verbatim}{fontsize=\codesize,xleftmargin=10bp}
+\newcounter{itemno}
+\newcommand{\numid}{\ifnum\value{itemno}<10 0\fi\arabic{itemno}}
+\newcommand{\sizebody}{\fontsize{19bp}{29bp}\selectfont}
+\newcommand{\smtext}{\fontsize{13bp}{17bp}\selectfont\sffamily}
+\newcommand{\header}[1]{%
+  {\smtext\color{graytext}C 语言程序设计 2\quad / \quad 原创模拟\paperid
+  \hfill C11\quad · \quad 满分 100 分\quad · \quad \thepage\ / 76\par}
+  {\color{accent}\hrule height 1bp}
+  {\color{accent}\sffamily\bfseries\fontsize{22bp}{27bp}\selectfont
+  第 \numid\ 题\quad #1\par}
+  \color{ink}\sizebody}
+\newcommand{\Q}[1]{%
+  \clearpage\stepcounter{itemno}\colorlet{accent}{blue}%
+  \ifnum\value{itemno}<11 \def\kind{判断题}\def\pts{1}\def\hint{A 对\quad B 错}%
+  \else\ifnum\value{itemno}<31 \def\kind{单选题}\def\pts{1.5}\def\hint{选出唯一正确项}%
+  \else\ifnum\value{itemno}<33 \def\kind{程序阅读题}\def\pts{4}\def\hint{选择程序输出}%
+  \else\ifnum\value{itemno}<36 \def\kind{程序填空题}\def\pts{\ifnum\value{itemno}=35 6\else 8\fi}\def\hint{每空单选，2 分}%
+  \else\def\kind{编程题}\def\pts{10}\def\hint{写出完整程序}\fi\fi\fi\fi
+  \pdfbookmark[1]{第 \numid 题 · \kind}{q\numid}%
+  \header{\kind\quad{\smtext\pts\ 分\qquad\hint}\hfill{\smtext 原创\,\normalfont\texttt{#1}}}}
+\newcommand{\answer}[1]{%
+  \par\vfill{\smtext\color{graytext}默认已包含所需头文件，输入符合题设。\hfill
+  \hyperlink{a\numid.2}{查看答案}\ifnum\value{itemno}<38\qquad
+  \hyperlink{q\ifnum\value{itemno}<9 0\fi\the\numexpr\value{itemno}+1\relax.1}{跳至下题}\fi\par}
+  \clearpage\colorlet{accent}{green}%
+  \pdfbookmark[2]{第 \numid 题 · 答案}{a\numid}%
+  \header{答案与解析\hfill #1}}
+\begin{document}
+
+\Q{*}
+某温度记录器把读数存入整数变量。执行以下语句后，\verb|t| 的值是 $-2$。判断这一说法是否正确。
+\begin{C}
+double raw = -2.875;
+int t = raw;
+\end{C}
+\answer{A · 对}
+负数去掉小数部分后，会向哪个方向移动？
+
+浮点数转为可表示的整数时向零截断。去掉小数部分后得到 $-2$，它比原读数大。若按向下取整处理才会得到 $-3$。
+
+\Q{**}
+以下程序段执行结束时，\verb|k| 的值为 1。
+\begin{C}
+int k = 0, ready = 0;
+if (ready && ++k) ready = 2;
+\end{C}
+\answer{B · 错}
+左边已经是 0，整个逻辑与还有可能成立吗？
+
+逻辑与的左操作数为假时，右操作数不求值。因此自增没有执行，条件也不成立，两个变量都保持为 0。
+
+\Q{*}
+两次调用 \verb|ticket()| 之间没有其他调用。第二次返回的编号与第一次相同。
+\begin{C}
+int ticket(void) {
+    static int id = 40;
+    return ++id;
+}
+\end{C}
+\answer{B · 错}
+函数结束时，局部静态变量的值是否保留？
+
+\verb|id| 只初始化一次。第一次先加一再返回 41，第二次从 41 开始，再加一返回 42。局部作用域限制名字的使用范围，变量本身在两次调用之间仍存在。
+
+\Q{**}
+执行以下代码后，\verb|strlen(tag)| 为 2，且 \verb|tag[3]| 仍为字符 \verb|'7'|。
+\begin{C}
+char tag[] = "AB37";
+tag[2] = '\0';
+\end{C}
+\answer{A · 对}
+插入结束符会清除它后面的字符吗？
+
+数组依次存放 \verb|'A', 'B', '\0', '7', '\0'|。长度函数遇到第一个结束符就停止，直接按下标访问仍可读到后面的字符。
+
+\Q{**}
+执行下列语句后，\verb|x| 和 \verb|y| 的值都变成 12。
+\begin{C}
+int x = 5, y = 8;
+int *p = &x, *q = p;
+p = &y;
+*q += 7;
+\end{C}
+\answer{B · 错}
+复制指针时，\verb|q| 得到的是哪个地址？
+
+初始化时两个指针都指向 \verb|x|。随后只改变了 \verb|p| 的指向。通过 \verb|q| 写入的仍是 \verb|x|，故最后两个值依次为 12 和 8。
+
+\Q{**}
+以下语句合法，并且最后 \verb|a.s[0]| 仍是大写字母 N。
+\begin{C}
+struct Label { char s[5]; };
+struct Label a = {"N3"}, b;
+b = a;
+b.s[0] = 'S';
+\end{C}
+\answer{A · 对}
+数组是结构体内的成员，还是指向外部数据的指针？
+
+同类型结构体可整体赋值。这里数组的各个元素随结构体一起复制，两个对象各有自己的字符数组，所以修改副本后原标签仍为 \verb|N3|。
+
+\Q{**}
+以下循环结束时，\verb|left| 的值恰好为 0。
+\begin{C}
+int left = 10;
+while (left > 0)
+    left -= 4;
+\end{C}
+\answer{B · 错}
+当剩余量为 2 时，循环体还会执行吗？
+
+判断只检查当前值是否大于 0。剩余量依次从 10 变成 6、2、$-2$，下一次判断才退出。循环体共执行三次。
+
+\Q{**}
+下列宏调用在预处理后，初始化 \verb|fee| 的表达式中仍会保留标识符 \verb|BASE|。
+\begin{C}
+#define BASE 6
+#define BILL(n) (BASE + (n))
+int fee = BILL(3);
+\end{C}
+\answer{B · 错}
+替换外层宏后，预处理器还会检查替换出来的记号吗？
+
+先得到 \verb|(BASE + (3))|，重新扫描时又将 \verb|BASE| 展开成 6，编译器看到的是 \verb|(6 + (3))|。
+
+\Q{**}
+文本文件原有一行记录。以下操作均成功，关闭文件后原记录仍保留，新增记录位于文件末尾。
+\begin{C}
+FILE *fp = fopen("run.txt", "a");
+rewind(fp);
+fputs("ok\n", fp);
+fclose(fp);
+\end{C}
+\answer{A · 对}
+重新定位能否改变文件的打开模式？
+
+追加模式要求每次写入都发生在当时的文件末尾。即使调用了 \verb|rewind|，写入时仍会回到末尾，原记录得以保留。
+
+\Q{***}
+下面的代码可以按 C11 编译，且 \verb|r| 初始化为 6。
+\begin{C}
+int twice(int);
+int main(void) {
+    int r = twice(twice(1) + 1);
+    return r != 6;
+}
+int twice(int n) { return n + n; }
+\end{C}
+\answer{A · 对}
+调用点能看到函数的参数和返回类型吗？
+
+开头的函数原型已给出这些信息。内层调用返回 2，加一后把 3 传给外层，得到 6。两次调用嵌套在表达式里，两个函数的定义都位于文件作用域。
+
+\Q{**}
+某店按整箱和散件分别计费。以下代码打印什么？
+\begin{C}
+int n = 17;
+double cost = n / 5 * 2.5 + n % 5;
+printf("%.1f", cost);
+\end{C}
+\begin{options}
+A. 7.5          B. 8.5          C. 9.5          D. 10.5
+\end{options}
+\answer{C}
+先计算完整箱数，哪一步才出现浮点数？
+
+两个整数相除得到 3，余数为 2。整箱费用是 $3\times 2.5=7.5$，加上两件的费用得到 9.5。若直接把除法当成实数运算，会误选 D。
+
+\Q{**}
+执行后，变量 \verb|mark| 的值是多少？
+\begin{C}
+int x = 4, mark = 1;
+switch (x % 3) {
+    case 0: mark += 2; break;
+    case 1: mark *= 3;
+    case 2: mark += 4; break;
+    default: mark = 0;
+}
+\end{C}
+\begin{options}
+A. 7            B. 3            C. 5            D. 0
+\end{options}
+\answer{A}
+找到匹配分支后，哪条语句会让执行离开选择结构？
+
+余数为 1，从第二个分支进入。乘以 3 后没有遇到 \verb|break|，继续加上 4，得到 7。此时退出，不执行默认分支。
+
+\Q{**}
+以下循环结束后，\verb|i| 和 \verb|s| 的值依次是什么？
+\begin{C}
+int i, s = 0;
+for (i = 1; i <= 6; i++) {
+    if (i % 3 == 0) continue;
+    s += i;
+    if (s > 6) break;
+}
+\end{C}
+\begin{options}
+A. 3 6          B. 5 7          C. 5 12         D. 4 7
+\end{options}
+\answer{D}
+跳过一轮和终止循环时，哪一种还会执行更新表达式？
+
+前两轮累加到 3。第三轮跳过加法，仍执行自增。第四轮累加到 7，立即退出，此时下标仍为 4。
+
+\Q{**}
+输入流接下来的字符为 \verb|305X|。执行以下代码会输出什么？
+\begin{C}
+int a, b;
+char c;
+int n = scanf("%2d%d%c", &a, &b, &c);
+printf("%d %d %d %c", n, a, b, c);
+\end{C}
+\begin{options}
+A. 2 30 5 X      B. 3 30 5 X      C. 3 3 05 X      D. 3 30 0 5
+\end{options}
+\answer{B}
+第一个转换最多消耗几个字符？
+
+宽度 2 让第一次整数转换只取 30，第二次读取 5，字符转换读取 X。三个变量都赋值成功，因此返回值为 3。
+
+\Q{***}
+下面的宏把读数加倍。实际打印的整数是多少？
+\begin{C}
+#define DOUBLE(x) x + x
+int k = 3;
+printf("%d", 2 * DOUBLE(k + 1));
+\end{C}
+\begin{options}
+A. 11           B. 12           C. 14           D. 16
+\end{options}
+\answer{A}
+把实参逐字代入两处，再找乘号的右操作数。
+
+展开为 \verb|2 * k + 1 + k + 1|。乘法只作用于第一个 \verb|k|，结果为 $6+1+3+1=11$。
+
+\Q{**}
+以下程序段把相邻读数相减。执行后数组的内容是什么？
+\begin{C}
+int a[] = {2, 5, 9, 14};
+for (int i = 1; i < 4; ++i)
+    a[i] -= a[i-1];
+\end{C}
+\begin{options}
+A. 2 3 4 5       B. 2 3 6 5       C. 2 3 6 8       D. 2 5 4 5
+\end{options}
+\answer{C}
+计算第三个数时，第二个数还是 5 吗？
+
+从左到右原地更新，第二个数变为 $5-2=3$，第三个数变为 $9-3=6$，最后得到 $14-6=8$。首元素保持为 2。
+
+\Q{**}
+每行代表一天，三列分别代表三个班次。以下代码统计出的总数是多少？
+\begin{C}
+int a[3][3] = {{1,4,3}, {2,5,7}, {9,6,8}};
+int s = 0;
+for (int i = 0; i < 3; ++i)
+    s += a[i][2-i];
+\end{C}
+\begin{options}
+A. 14           B. 17           C. 15           D. 12
+\end{options}
+\answer{B}
+行号每增加 1，列号怎么变化？
+
+访问顺序为右上角、中心、左下角，对应下标依次为 $(0,2)$、$(1,1)$、$(2,0)$。相加得到 $3+5+9=17$。
+
+\Q{**}
+以下代码输出哪一段文字？
+\begin{C}
+char line[12] = "sun";
+strcat(line, "rise");
+line[4] = '\0';
+puts(line + 1);
+\end{C}
+\begin{options}
+A. sunr         B. unri         C. nrise        D. unr
+\end{options}
+\answer{D}
+输出从哪个下标开始，在哪个下标停止？
+
+拼接得到 \verb|sunrise|。下标 4 被改成结束符，输出从下标 1 开始，所以只打印下标 1、2、3 的字符，随后换行。
+
+\Q{***}
+执行下列代码后，哪一项依次给出了 \verb|x|、\verb|*p| 和 \verb|a[1]|？
+\begin{C}
+int a[] = {3, 8, 4};
+int *p = a;
+int x = *p++;
+(*p)++;
+\end{C}
+\begin{options}
+A. 3 9 9        B. 4 8 8        C. 8 9 9        D. 3 8 9
+\end{options}
+\answer{A}
+两个后缀自增的操作对象分别是谁？
+
+第一处等价于 \verb|*(p++)|，用旧指针读出 3，再让指针移到第二个元素。第二处给该元素加一，8 变为 9。最后两个表达式读取同一位置。
+
+\Q{**}
+要让函数将调用者的计数值减少 1，且保持非负，应选用哪次调用？
+\begin{C}
+void take(int *n) {
+    if (*n > 0) --*n;
+}
+int main(void) {
+    int stock = 5, *p = &stock;
+    /* call here */
+    return 0;
+}
+\end{C}
+\begin{options}
+A. take(stock);    B. take(*p);    C. take(p);    D. take(&p);
+\end{options}
+\answer{C}
+形参需要几层指针？
+
+\verb|p| 的类型是 \verb|int *|，指向库存变量。解引用后可以直接把库存从 5 改为 4。A、B 传入整数，D 传入指针变量的地址，类型为 \verb|int **|。
+
+\Q{***}
+函数调用 \verb|trace(5)| 将按什么顺序输出数字？
+\begin{C}
+void trace(int n) {
+    if (n <= 0) return;
+    printf("%d", n);
+    trace(n - 2);
+    printf("%d", n);
+}
+\end{C}
+\begin{options}
+A. 531          B. 531135       C. 53135        D. 135531
+\end{options}
+\answer{B}
+最深一层打印 1 后，还有哪几层在等待执行第二个输出？
+
+进入各层时依次打印 5、3、1。参数变成 $-1$ 后直接返回。随后按相反顺序回到 1、3、5 所在的调用，每层再输出一次。
+
+\Q{**}
+按以下定义，计算第二张订单的总价应使用哪个表达式？
+\begin{C}
+struct Order { int units, price; };
+struct Order a[] = {{2,7}, {3,9}};
+struct Order *p = a;
+\end{C}
+\begin{options}
+A. p->units * p->price           B. p[1].units * p->price
+C. p->units * (p+1)->price       D. p[1].units * (p+1)->price
+\end{options}
+\answer{D}
+两个因子都来自第二个结构体吗？
+
+\verb|p[1]| 和 \verb|*(p+1)| 指代同一张订单，数量为 3，单价为 9，总价为 27。A 使用第一张订单，B、C 分别混入了第一张的单价和数量。
+
+\Q{**}
+文件中的全部文本为 \verb|12 8 end 5|。已成功打开文件并将位置置于开头。下列代码打印什么？
+\begin{C}
+int x, n = 0;
+while (fscanf(fp, "%d", &x) == 1)
+    ++n;
+printf("%d %d", n, x);
+\end{C}
+\begin{options}
+A. 2 8          B. 3 5          C. 2 0          D. 4 5
+\end{options}
+\answer{A}
+遇到单词时，整数转换能完成一次赋值吗？
+
+前两次成功，最后一次写入的是 8。第三次在字母 e 处匹配失败，返回 0，变量保持原值。循环随即停止，后面的 5 没有被读到。
+
+\Q{**}
+以下函数要判断一个整数是否能同时被 2 和 3 整除，能则返回 1，否则返回 0。哪一项可以填入空白处？
+\begin{C}
+int pack(int n) {
+    return ______;
+}
+\end{C}
+\begin{options}
+A. n % 2 == 0 || n % 3 == 0     B. n % 2 && n % 3
+C. !(n % 2 || n % 3)            D. n % 2 == n % 3
+\end{options}
+\answer{C}
+把两个余数看作真假值，什么时候它们的逻辑或为假？
+
+只有两个余数都为 0 时，逻辑或才为假，再取反便为真。用 4 检验可排除 A，用 6 可排除 B。输入 1 时两个余数相等却都不为零，因此排除 D。
+
+\Q{***}
+下列程序段输出什么？
+\begin{C}
+int a = 5, b = 2;
+double u = (double)(a / b);
+double v = (double)a / b;
+printf("%.1f", v - u);
+\end{C}
+\begin{options}
+A. 0.0          B. 0.5          C. 1.0          D. 2.5
+\end{options}
+\answer{B}
+强制类型转换是在除法之前还是之后生效？
+
+第一式括号内先做整数除法，结果转为 2.0。第二式先将 5 转成浮点数，商为 2.5。相减得到 0.5。
+
+\Q{**}
+某一行文本的开头为 \verb|xy z|，紧接一个换行符。以下两次读取后打印什么？假设读取成功。
+\begin{C}
+char buf[4];
+fgets(buf, sizeof buf, stdin);
+int c = getchar();
+printf("%zu:%c", strlen(buf), c);
+\end{C}
+\begin{options}
+A. 2:z          B. 3:x          C. 4:z          D. 3:z
+\end{options}
+\answer{D}
+容量为 4 时，能保存多少个从输入流读来的字符？
+
+必须给结束符留一个位置。第一次读入 x、y 和空格，字符串长度为 3。紧随其后的 z 由第二次读取取走。
+
+\Q{***}
+以下函数返回的值是多少？
+\begin{C}
+int count(void) {
+    int n = 0;
+    for (int i = 1; i <= 4; i++)
+        for (int j = 0; j < i; j++)
+            if ((i+j) % 2 == 0) ++n;
+    return n;
+}
+\end{C}
+\begin{options}
+A. 4            B. 5            C. 6            D. 10
+\end{options}
+\answer{A}
+固定一行后，哪些列号与行号同奇偶？
+
+行号 1 时仅有列号 0，不计数。行号 2 时计入 0，行号 3 时计入 1，行号 4 时计入 0 和 2。合计 $0+1+1+2=4$ 次。
+
+\Q{**}
+以下函数要接收一个每行有 4 个整数的二维数组。哪个形参可以配合给出的函数体与调用？
+\begin{C}
+int read_cell(______ ) { return a[1][2]; }
+int main(void) {
+    int grid[3][4] = {{0}};
+    return read_cell(grid);
+}
+\end{C}
+\begin{options}
+A. int **a       B. int *a        C. int a[][4]    D. int a[][3]
+\end{options}
+\answer{C}
+实参数组的第一个元素是什么类型？
+
+每个元素是一整行，即含 4 个整数的数组。传入的是指向这种行的指针。C 调整后正是该类型。A 需要指针的指针，B 只有一层整数下标，D 的行宽不符。
+
+\Q{**}
+以下函数要返回两个整数中离零更近的一个，距离相同时返回第一个。输入均在 $-100$ 到 $100$ 之间。应填入哪个条件？
+\begin{C}
+int near_zero(int a, int b) {
+    return ______ ? a : b;
+}
+\end{C}
+\begin{options}
+A. a < b          B. abs(a) < abs(b)
+C. a <= b         D. abs(a) <= abs(b)
+\end{options}
+\answer{D}
+用一对互为相反数的输入，怎样区分严格小于和小于等于？
+
+距离由绝对值给出。输入 3 和 $-3$ 时必须选 3，故相等也要走前一支。B 在此时选第二个，A、C 直接比较原数也会选错。
+
+\Q{***}
+以下代码输出的两个整数依次是什么？
+\begin{C}
+int a = 4;
+{
+    int a = 7;
+    a -= 2;
+    printf("%d ", a);
+}
+printf("%d", a);
+\end{C}
+\begin{options}
+A. 5 5          B. 5 4          C. 7 2          D. 2 4
+\end{options}
+\answer{B}
+内层花括号中的名字对应哪个变量？
+
+内层定义了另一个同名变量，减法使它从 7 变成 5。离开该块后，外层变量重新可见，它的值一直是 4。
+
+\Q{***}
+阅读程序，选择输出结果。
+\begin{C}
+#include <stdio.h>
+int emit(int *p, int gap) {
+    int old = *p;
+    *p += gap;
+    return old;
+}
+int main(void) {
+    int x = 2, sum = 0;
+    for (int i = 1; i <= 3; i++)
+        sum += emit(&x, i);
+    printf("%d %d\n", x, sum);
+    return 0;
+}
+\end{C}
+\begin{options}
+A. 8 16         B. 2 6          C. 8 10         D. 5 10
+\end{options}
+\answer{C}
+每次函数调用产生两个结果。哪一个留在变量里，哪一个交给累加器？
+
+\verb|old| 记录进入函数时的值，随后通过指针更新原变量。按调用次序列出两个值。
+\begin{C}
+i     old     x     sum
+1      2      3       2
+2      3      5       5
+3      5      8      10
+\end{C}
+最后打印的是更新后的 8 和三个旧值的和 10。若累加更新后的值，则会误选 A。
+
+\Q{***}
+阅读程序，选择输出结果。
+\begin{C}
+#include <stdio.h>
+int main(void) {
+    char s[] = "b:ad::c";
+    int k = 0, flag = 1;
+    for (int i = 0; s[i]; ++i) {
+        if (s[i] == ':') flag = 1;
+        else if (flag) {
+            s[k++] = s[i];
+            flag = 0;
+        }
+    }
+    s[k] = '\0';
+    puts(s);
+    return 0;
+}
+\end{C}
+\begin{options}
+A. bac          B. badc         C. bdc          D. ac
+\end{options}
+\answer{A}
+什么情况下会允许写入下一个字母？
+
+初始允许写入，读到 b 后关闭。冒号再次开启写入，因此保留 a，跳过 d。连续两个冒号只会把同一个标记设为 1，随后保留 c。
+
+写入位置始终没有超过读取位置。最后在下标 3 补结束符，得到 \verb|bac|。
+
+\Q{***}
+找出数组中最后一个严格大于阈值的元素下标。若不存在则返回 $-1$。对任意非空数组都应成立。
+\begin{C}
+int last(const int a[], int n, int limit) {
+    int pos = __(1)__;
+    for (int i = 0; __(2)__; ++i)
+        if (__(3)__) pos = __(4)__;
+    return pos;
+}
+\end{C}
+\begin{options}
+(1)  A. 0          B. -1          C. n           D. 1
+(2)  A. i < n-1    B. i > n       C. i <= n      D. i < n
+(3)  A. a[i]>limit B. a[i]>=limit C. i>limit     D. a[i]<limit
+(4)  A. a[i]       B. i+1         C. i           D. n-i
+\end{options}
+\answer{1-B\quad 2-D\quad 3-A\quad 4-C}
+若整个数组都没有合格值，应让哪个初值一直保留？
+
+（1）用 $-1$ 表示未找到。（2）从下标 0 开始一直检查到 $n-1$，条件为 \verb|i < n|。
+
+（3）比较元素值并排除等于阈值的情况。（4）每次满足条件就用当前下标覆盖旧记录，最终留下最后一次的位置。
+
+例如数组为 \verb|{9,5,7,5}|，阈值为 5，记录依次为 $-1,0,2$，返回 2。
+
+\Q{****}
+统计字符串中连续数字段的个数。例如 \verb|a12b003-7| 有 3 段。空串返回 0。
+\begin{C}
+int groups(const char s[]) {
+    int inside = 0, n = 0;
+    for (int i = 0; __(1)__; ++i) {
+        int digit = (s[i] >= '0' && __(2)__);
+        if (digit && __(3)__) ++n;
+        inside = __(4)__;
+    }
+    return n;
+}
+\end{C}
+\begin{options}
+(1)  A. s[i]       B. i>0        C. !s[i]       D. s[i]!='0'
+(2)  A. s[i]<'9'   B. s[i]>'9'   C. s[i]<='9'   D. s[i]=='0'
+(3)  A. inside     B. !inside    C. n==0        D. i==0
+(4)  A. 0          B. 1          C. !digit      D. digit
+\end{options}
+\answer{1-A\quad 2-C\quad 3-B\quad 4-D}
+同一段里的第二个数字为什么不能再计一次？
+
+（1）用当前字符判断是否到达串尾。字符 \verb|'0'| 本身也是数字，不能当作结束符。（2）上界要包含字符 9。
+
+（3）当前是数字且前一位不在数字段内，才是新段的开头。（4）本轮结束时保存当前判断结果，供下一轮使用。
+
+用 \verb|009x9| 检验，只有下标 0 和 4 使计数增加。
+
+\Q{***}
+一批货物用数量和单价表示。函数通过指针写回总件数，并返回总金额。约定非负数据及所有计算结果均在 \verb|int| 范围内，输出指针有效且指向独立变量。
+\begin{C}
+struct Lot { int qty, price; };
+int bill(const struct Lot a[], int n, int *count) {
+    int money = 0;
+    __(1)__;
+    for (int i = 0; i < n; ++i) {
+        __(2)__;
+        money += __(3)__;
+    }
+    return money;
+}
+\end{C}
+\begin{options}
+(1)  A. count=0     B. *count=1    C. *count=0    D. n=0
+(2)  A. *count+=a[i].qty           B. (*count)++
+     C. *count=a[i].qty            D. *count+=a[i].price
+(3)  A. a[i].qty    B. a[i].qty*a[i].price
+     C. a[i].price  D. a[i].qty+a[i].price
+\end{options}
+\answer{1-C\quad 2-A\quad 3-B}
+函数需要交给调用者两个结果，哪一个通过指针送回？
+
+（1）总件数由指针写回，因此要把它指向的整数清零。（2）每一批累加数量，不能只统计批次或覆盖原值。
+
+（3）一批的金额等于数量乘以单价，再把各批金额相加。
+
+若有两批货物 \verb|{2,5}| 和 \verb|{3,4}|，最终写回 5，返回 $10+12=22$。
+
+\Q{***}
+\textbf{分段计费}
+
+停车前 15 分钟免费。超过 15 分钟的部分，每开始一个 30 分钟的时段收费 3 元，每次停车最多收 24 元。
+
+读入一次停车的整数分钟数 $m$（$0\le m\le1440$）。定义并调用函数 \verb|int fee(int m)|，输出应付的整数元数。
+
+\textbf{样例}\quad 输入 \verb|46|，输出 \verb|6|。
+\answer{参考程序}
+扣掉免费时间后，怎样让多出的 1 分钟也占一个时段？
+\begin{C}
+#include <stdio.h>
+int fee(int m) {
+    if (m <= 15) return 0;
+    int blocks = (m - 15 + 29) / 30;
+    int cost = 3 * blocks;
+    return cost > 24 ? 24 : cost;
+}
+int main(void) {
+    int m;
+    scanf("%d", &m);
+    printf("%d\n", fee(m));
+    return 0;
+}
+\end{C}
+正整数加 29 再除以 30 即向上取整。45 分钟收 3 元，46 分钟收 6 元。最后限制总额，长时间停车也只收 24 元。
+
+\Q{****}
+\textbf{最长升温记录}
+
+先输入天数 $n$（$1\le n\le100$），再输入 $n$ 个整数温度，范围为 $-50$ 至 $50$。求最长的连续严格升温区间，输出起始日和天数，以空格分隔。日期从 1 开始，单独一天也算一段。若有并列，取开始最早的一段。
+
+\textbf{样例输入}
+\begin{C}
+8
+3 4 6 6 8 9 1 2
+\end{C}
+\textbf{样例输出}\quad \verb|1 3|
+\answer{参考程序}
+相邻两天一样暖时，当前连续天数应该变成多少？
+\begin{C}
+#include <stdio.h>
+int main(void) {
+    int n, a[100], len = 1, best = 1, start = 1;
+    scanf("%d", &n);
+    for (int i = 0; i < n; ++i) scanf("%d", &a[i]);
+    for (int i = 1; i < n; ++i) {
+        len = a[i] > a[i-1] ? len + 1 : 1;
+        if (len > best) {
+            best = len;
+            start = i + 2 - len;
+        }
+    }
+    printf("%d %d\n", start, best);
+    return 0;
+}
+\end{C}
+相等或下降都从当天重新计数。当天是第 $i+1$ 天，向前数 $len-1$ 天就是起点。只在更长时更新，保留最早的并列记录。
+
+\Q{****}
+\textbf{压缩空格}
+
+输入一行最多 100 个字符的文本，内容只含英文字母和普通空格，行末换行符不计入长度。删除首尾空格，把单词之间连续的空格压缩成一个。输出整理后的一行。空行或全空格行输出一个换行符。
+
+要求逐字符读取，不使用额外的字符数组。
+
+\textbf{样例}\quad 引号只表示边界，不属于输入或输出。
+\begin{C}
+"  red   fox  runs  "
+"red fox runs"
+\end{C}
+\answer{参考程序}
+读到空格时，怎样知道后面是否还会出现单词？
+\begin{C}
+#include <stdio.h>
+int main(void) {
+    int c, seen = 0, pending = 0;
+    while ((c = getchar()) != EOF && c != '\n') {
+        if (c == ' ') {
+            pending = seen;
+        } else {
+            if (pending) putchar(' ');
+            putchar(c);
+            seen = 1;
+            pending = 0;
+        }
+    }
+    putchar('\n');
+    return 0;
+}
+\end{C}
+首个字母之前忽略空格。之后遇到空格先记下，等到下一个字母才补一个空格。若直接到行末，就只输出换行符。
+\end{document}

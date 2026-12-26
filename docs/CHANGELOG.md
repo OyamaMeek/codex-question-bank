@@ -1119,3 +1119,20 @@
 - **Git 提交**：`5b05689159daad6e5dbc459c314f64f729596a6b feat: mix all four chapters across the first eleven analysis papers`。
 
 ---
+
+## [2026-12-26 14:20] C 语言程序设计 2 原创模拟卷
+
+- **需求/问题描述**：
+  > 参考 C 资料编写两套新题，每题一页，下一页给答案，保留 TeX 和 iPad 横屏 PDF。
+
+- **实际实现的功能与改动**：
+  - 沿用原卷五类题型和分值，每卷 38 题、100 分。题页可直接进入解析或跳至下一题。
+  - 比对本地 176 条题目，核对两卷各 76 页的尺寸、配对、书签、跳转及文字边界。Clang 验证 40 道单选及 40 组阅读、填空和编程用例，仓库 23 项测试通过。
+
+- **涉及文件**：
+  - `output/C语言程序设计2模拟卷/` 下两份独立 TeX 和 `iPad/` 下两份 PDF。
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`。
+
+- **Git 提交**：待提交
+
+---
