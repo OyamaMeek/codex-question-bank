@@ -1,0 +1,35 @@
+\ProvidesPackage{finalreview}
+\RequirePackage{comprehensive}
+\renewcommand{\NextQuestion}{%
+  \ifnum\CurrentNumber<22\relax
+    \quad\hyperlink{q\number\numexpr\CurrentNumber+1\relax.0}{下一题}%
+  \fi}
+\renewcommand{\PointValue}[1]{%
+  \ifnum#1<13 3\else\ifnum#1<21 6\else\ifnum#1=21 11\else 5\fi\fi\fi}
+\newcommand{\PaperSection}[1]{%
+  \ifdefined\Supplement
+    补充卷\quad
+    \ifnum#1<14 一、单项选择题\else
+    \ifnum#1<16 二、填空题\else
+    \ifnum#1<20 三、解答题\else 四、拓展自测\fi\fi\fi
+    \hfill\small 专项练习\quad 不计分%
+  \else
+    期末模拟\quad
+    \ifnum#1<7 一、单项选择题\else
+    \ifnum#1<13 二、填空题\else
+    \ifnum#1<21 三、计算题\else
+    \ifnum#1=21 四、综合题\else 五、证明题\fi\fi\fi\fi
+    \hfill\small 全卷 100 分\quad 本题 \PointValue{#1}\ 分%
+  \fi}
+\renewcommand{\Question}[3]{%
+  \clearpage
+  \def\CurrentNumber{#1}%
+  \pdfbookmark[0]{第 #1 题　#2}{q#1}%
+  \fontsize{13}{20}\selectfont
+  {\bfseries 第\Volume 卷\quad\PaperSection{#1}}\par
+  \vspace{5bp}
+  {\Large\bfseries 第 #1 题}\quad{\small\color{muted}#2\enspace\textnormal{#3}}\hfill
+  {\small\color{accent}\hyperlink{a#1}{查看解析}\NextQuestion}\par\medskip
+  \fontsize{14}{21}\selectfont
+  \renewcommand{\arraystretch}{.9}
+}
