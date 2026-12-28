@@ -1190,6 +1190,6 @@
   - `README.md`、`docs/线性代数302真题索引.md`、`docs/CHANGELOG.md`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`daaf585e38b9891764bcc674afb83aec9735f2fe feat: organize linear algebra papers 3–6 around the December 27 final review`。
 
 ---
