@@ -1208,6 +1208,6 @@
   - `README.md`、`docs/工科数分302真题索引.md`、`docs/CHANGELOG.md`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`305bfcdc4a8e1cf86eb0dd257cb21835ad3e724a feat: 按期末重点重排工科数分 302 真题并分别导出十四卷`。
 
 ---
